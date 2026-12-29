@@ -286,8 +286,7 @@ export function AudioPanel() {
                 <span>
                   Дуу хайхыг идэвхжүүлэхийн тулд администратор үнэгүй{' '}
                   <strong>Freesound</strong> түлхүүрийг AI тохиргоонд нэмнэ (эсвэл{' '}
-                  <code className="rounded bg-black/20 px-1">FREESOUND_API_KEY</code>). Results are
-                  Creative Commons 0 by default. The Sound library above works without any key.
+                  <code className="rounded bg-black/20 px-1">FREESOUND_API_KEY</code>). Үндсэн лиценз нь Creative Commons 0. Дээрх дууны санг түлхүүргүй ашиглана.
                 </span>
               </span>
             </div>

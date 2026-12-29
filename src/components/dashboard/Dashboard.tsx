@@ -230,7 +230,7 @@ function apiErrorToast(error: unknown, fallbackTitle: string) {
       error.code === 'DB_NOT_MIGRATED'
         ? ' — run  npm run db:setup  once'
         : error.code === 'DB_UNREACHABLE'
-          ? ' — check DATABASE_URL (see /api/health)'
+          ? ' — DATABASE_URL тохиргоог шалгана уу (/api/health)'
           : error.fix
             ? ` — ${error.fix}`
             : ''
@@ -685,7 +685,7 @@ export function Dashboard() {
                           try {
                             const adopted = await adoptAllDesigns()
                             await refresh()
-                            toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
+                            toast({ title: `${adopted} дизайныг таны бүртгэлд шилжүүллээ` })
                           } catch {
                             toast({ title: 'Дизайнуудыг бүртгэлд шилжүүлж чадсангүй', variant: 'destructive' })
                           } finally {
@@ -693,7 +693,7 @@ export function Dashboard() {
                           }
                         }}
                       >
-                        <FolderInput size={14} /> {adopting ? 'Шилжүүлж байна…' : `Save my designs to this account (${mineCount})`}
+                        <FolderInput size={14} /> {adopting ? 'Шилжүүлж байна…' : `Дизайнуудаа энэ бүртгэлд хадгалах (${mineCount})`}
                       </DropdownMenuItem>
                     )}
                     {legacyCount > 0 && (
@@ -711,7 +711,7 @@ export function Dashboard() {
                           try {
                             const adopted = await adoptAllDesigns(true)
                             await Promise.all([refreshAuth(), refresh()])
-                            toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
+                            toast({ title: `${adopted} дизайныг таны бүртгэлд шилжүүллээ` })
                           } catch {
                             toast({ title: 'Дизайнуудыг бүртгэлд шилжүүлж чадсангүй', variant: 'destructive' })
                           } finally {
@@ -936,8 +936,8 @@ export function Dashboard() {
                   <p className="font-semibold text-amber-200">Өгөгдлийн санг шалгана уу</p>
                   <p className="text-white/70 mt-1">
                     Өгөгдлийн санг тохируулсны дараа дизайн, загвар хадгалах боломжтой.
-                    Run <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">npm run db:setup</code> in the project
-                    (migrations + template seed), then reload. Full diagnosis:{' '}
+                    Төслийн хавтсанд <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">npm run db:setup</code> командыг ажиллуулж,
+                    өгөгдлийн сан болон загваруудаа бэлдээд хуудсаа дахин ачаална уу. Дэлгэрэнгүй мэдээлэл{' '}
                     <a href="/api/health" target="_blank" rel="noreferrer" className="underline text-amber-200 hover:text-amber-100">
                       /api/health
                     </a>
@@ -1096,7 +1096,7 @@ export function Dashboard() {
                                   const r = await adoptDesign(d.id)
                                   if (r.ok) {
                                     await refresh()
-                                    toast({ title: `“${d.name}” moved into your account` })
+                                    toast({ title: `“${d.name}” дизайныг таны бүртгэлд шилжүүллээ` })
                                   } else {
                                     toast({ title: r.error ?? 'Дизайныг хадгалж чадсангүй', variant: 'destructive' })
                                   }

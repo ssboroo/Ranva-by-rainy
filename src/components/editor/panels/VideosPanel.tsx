@@ -176,7 +176,7 @@ export function VideosPanel() {
             <p className="text-[11.5px] text-white/40 py-2 leading-relaxed">
               Видео хайхын тулд серверт үйлчилгээний түлхүүр тохируулна уу{' '}
               <code className="text-white/55">PEXELS_API_KEY</code> эсвэл{' '}
-              <code className="text-white/55">PIXABAY_API_KEY</code> (free keys; see{' '}
+              <code className="text-white/55">PIXABAY_API_KEY</code> (үнэгүй түлхүүр авах заавар{' '}
               <code className="text-white/55">docs/STOCK-VIDEO.md</code>).
             </p>
           ) : error?.kind === 'service' ? (
@@ -270,9 +270,8 @@ export function VideosPanel() {
       )}
 
       <p className="text-[10.5px] text-white/30 mt-3 leading-relaxed">
-        Видеоны эх сурвалж {providers.length > 0 ? providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' and ') : 'the configured provider'} under their
-        free licenses (Pexels License / Pixabay Content License). Inserted videos are
-        downloaded into your media library — attribution stays on the element.
+        Видеоны эх сурвалж — {providers.length > 0 ? providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' болон ') : 'тохируулсан үйлчилгээ'}.
+        Pexels License эсвэл Pixabay Content License үйлчилнэ. Видеог таны санд татаж, зохиогчийн мэдээллийг хадгална.
       </p>
     </PanelShell>
   )

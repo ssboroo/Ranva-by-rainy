@@ -34,7 +34,7 @@ export function checkUsername(raw: unknown): ValidationCheck {
   if (name.length < USERNAME_MIN) return { ok: false, error: `Нэр хамгийн багадаа ${USERNAME_MIN} тэмдэгттэй байна.` }
   if (name.length > USERNAME_MAX) return { ok: false, error: `Нэр хамгийн ихдээ ${USERNAME_MAX} тэмдэгттэй байна.` }
   if (!USERNAME_RE.test(name)) {
-    return { ok: false, error: 'Нэрд зөвхөн үсэг, тоо, зураас болон доогуур зураас ашиглана уу.' }
+    return { ok: false, error: 'Нэрд зөвхөн латин үсэг, тоо, зураас болон доогуур зураас ашиглана уу.' }
   }
   if (name.startsWith('-') || name.startsWith('_')) return { ok: false, error: 'Нэр үсэг эсвэл тоогоор эхлэх ёстой.' }
   return { ok: true }

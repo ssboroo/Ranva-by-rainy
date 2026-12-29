@@ -279,10 +279,8 @@ export function PhotosPanel() {
             <p className="text-[11.5px] text-white/40 py-2 leading-relaxed">
               Зураг хайхад үнэгүй түлхүүр ашиглана. Тохируулах түлхүүр{' '}
               <code className="text-white/55">PEXELS_API_KEY</code> эсвэл{' '}
-              <code className="text-white/55">PIXABAY_API_KEY</code> on the server (the
-              same keys as the Videos rail; see{' '}
-              <code className="text-white/55">docs/STOCK-PHOTO.md</code>). The free
-              library below still works.
+              <code className="text-white/55">PIXABAY_API_KEY</code> (Видео хэсэгтэй ижил түлхүүр ашиглана. Дэлгэрэнгүйг{' '}
+              <code className="text-white/55">docs/STOCK-PHOTO.md</code>). Доорх үнэгүй санг түлхүүргүй ашиглана.
             </p>
           ) : error?.kind === 'service' ? (
             <p className="text-[11.5px] text-white/40 py-2">{error.message}</p>
@@ -371,10 +369,9 @@ export function PhotosPanel() {
       )}
 
       <p className="text-[10.5px] text-white/30 mt-3 leading-relaxed">
-        Зургийн эх сурвалж {providers.length > 0 ? providers.map(providerLabel).join(' and ') : 'the configured provider'} under
-        their free licenses (Pexels License / Pixabay Content License) — inserted photos are downloaded
-        into your media library and attribution stays on the element. Bundled photos are AI-generated
-        for Canvix.
+        Зургийн эх сурвалж — {providers.length > 0 ? providers.map(providerLabel).join(' болон ') : 'тохируулсан үйлчилгээ'}.
+        Pexels License эсвэл Pixabay Content License үйлчилнэ. Зургийг таны санд хадгалахдаа зохиогчийн мэдээллийг хамт үлдээнэ.
+        Дагалдах зургуудыг эх төсөлд зориулан хиймэл оюунаар үүсгэсэн.
       </p>
     </PanelShell>
   )
