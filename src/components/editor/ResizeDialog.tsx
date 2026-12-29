@@ -178,7 +178,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             className="h-11 flex-1 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 hover:text-white"
             disabled={selected.length !== 1}
             onClick={() => applyInPlace(selected[0].w, selected[0].h)}
-            title={selected.length === 1 ? `Resize this design to ${selected[0].w}×${selected[0].h}` : 'Check exactly one size to resize in place'}
+            title={selected.length === 1 ? `Хэмжээг ${selected[0].w}×${selected[0].h} болгох` : 'Одоогийн дизайнд зөвхөн нэг хэмжээ сонгоно уу'}
           >
             <Square size={15} className="mr-1.5" /> Одоогийн дизайны хэмжээг өөрчлөх
           </Button>

@@ -159,7 +159,7 @@ export function TemplatesPanel() {
                     <div
                       key={u.id}
                       className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
-                      aria-label={`Your template ${u.name}`}
+                      aria-label={`Миний загвар — ${u.name}`}
                     >
                       <button className="block w-full" onClick={() => applyUserTemplate(u)} aria-label={`Apply ${u.name}`}>
                         <div className="bg-[#0F1015]" style={{ aspectRatio: `${u.width} / ${u.height}` }}>
@@ -171,7 +171,7 @@ export function TemplatesPanel() {
                         <button
                           onClick={() => void deleteUserTemplate(u.id)}
                           className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400 shrink-0"
-                          aria-label={`Delete template ${u.name}`}
+                          aria-label={`Загвар устгах — ${u.name}`}
                         >
                           <Trash2 size={11} />
                         </button>
@@ -215,7 +215,7 @@ export function TemplatesPanel() {
             ))}
           </div>
         ) : (
-          <EmptyState label={`No templates match “${query}”`} />
+          <EmptyState label={`“${query}” хайлтад тохирох загвар алга`} />
         )}
           </>
         )}

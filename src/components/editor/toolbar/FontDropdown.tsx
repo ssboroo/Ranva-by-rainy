@@ -200,7 +200,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                       <button
                         onClick={() => void removeCustom(customFont.id)}
                         className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400 shrink-0"
-                        aria-label={`Delete font ${f.label}`}
+                        aria-label={`Үсгийн хэв устгах — ${f.label}`}
                         title="Оруулсан үсгийн хэвийг устгах"
                       >
                         <Trash2 size={12} />

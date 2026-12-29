@@ -103,7 +103,7 @@ export function UploadsPanel() {
       } catch (err) {
         setMediaUploads((prev) => prev.map((u) => (u.key === key ? { ...u, failed: true } : u)))
         toast({
-          title: `Could not upload ${kind}`,
+          title: `Файл оруулж чадсангүй — ${kind}`,
           description: err instanceof Error ? err.message.slice(0, 140) : undefined,
           variant: 'destructive',
         })

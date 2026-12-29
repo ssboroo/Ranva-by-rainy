@@ -534,7 +534,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
       })
       if (!res.ok || !res.body) {
         const errBody = (await res.json().catch(() => ({}))) as { error?: string }
-        throw new Error(errBody.error ?? `The agent could not start (${res.status}).`)
+        throw new Error(errBody.error ?? `Туслахыг эхлүүлж чадсангүй (${res.status}).`)
       }
 
       const reader = res.body.getReader()

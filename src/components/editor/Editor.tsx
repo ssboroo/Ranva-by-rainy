@@ -582,7 +582,7 @@ export default function Editor() {
           ok += 1
         } catch { /* ignore */ }
       }
-      if (filled) toast({ title: `Frame filled with ${filled} image${filled > 1 ? 's' : ''}` })
+      if (filled) toast({ title: `Хүрээнд ${filled} зураг орууллаа` })
       else if (ok) toast({ title: `${ok} image${ok > 1 ? 's' : ''} added` })
     }
     window.addEventListener('dragover', onDragOver)

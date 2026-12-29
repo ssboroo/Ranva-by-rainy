@@ -139,7 +139,7 @@ export function AdminLogs() {
       setStale(false)
       return true
     }
-    setError(res.data?.error ?? `Request failed (${res.status})`)
+    setError(res.data?.error ?? `Хүсэлт амжилтгүй боллоо (${res.status})`)
     setStale(true)
     return false
   }

@@ -111,7 +111,7 @@ export function AdminRealtime() {
           setError(null)
           setStale(false)
         } else {
-          setError(res.data?.error ?? `Request failed (${res.status})`)
+          setError(res.data?.error ?? `Хүсэлт амжилтгүй боллоо (${res.status})`)
           setStale(true)
         }
       } catch {

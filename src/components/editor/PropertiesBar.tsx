@@ -481,7 +481,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               rel="noreferrer"
               className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${image.credit.license}${image.credit.url ? ` — ${image.credit.url}` : ''}`}
-              aria-label={`Stock photo by ${image.credit.author} on ${image.credit.provider}`}
+              aria-label={`Зургийн зохиогч — ${image.credit.author} on ${image.credit.provider}`}
             >
               {image.credit.provider} · {image.credit.author}
             </a>
@@ -606,7 +606,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               rel="noreferrer"
               className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${video.credit.license}${video.credit.url ? ` — ${video.credit.url}` : ''}`}
-              aria-label={`Stock video by ${video.credit.author} on ${video.credit.provider}`}
+              aria-label={`Видеоны зохиогч — ${video.credit.author} on ${video.credit.provider}`}
             >
               {video.credit.provider} · {video.credit.author}
             </a>
@@ -823,7 +823,7 @@ function FrameToolbar({ frame, ids }: { frame: FrameElement; ids: string[] }) {
                 'h-9 rounded-lg text-[11px] font-medium capitalize border transition-colors',
                 frame.frameShape === fs ? 'bg-white/[0.16] border-white/30 text-white' : 'border-white/[0.09] text-white/75 hover:bg-white/[0.07]'
               )}
-              aria-label={`Frame shape ${fs}`}
+              aria-label={`Хүрээний хэлбэр ${fs}`}
             >
               {fs}
             </button>
@@ -1337,7 +1337,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
       {CHART_KINDS.map((k) => {
         const Icon = CHART_KIND_ICONS[k]
         return (
-          <TBtn key={k} onClick={() => switchKind(k)} title={CHART_KIND_LABELS[k]} ariaLabel={`Convert to ${CHART_KIND_LABELS[k]}`} dataActive={chart.kind === k}>
+          <TBtn key={k} onClick={() => switchKind(k)} title={CHART_KIND_LABELS[k]} ariaLabel={`${CHART_KIND_LABELS[k]} хэлбэрт хөрвүүлэх`} dataActive={chart.kind === k}>
             <Icon size={15} />
           </TBtn>
         )
@@ -1536,7 +1536,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                 <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
                 <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-28')} />
                 {chart.series.length > 1 && (
-                  <TBtn onClick={() => removeSeries(si)} title="Цуваа хасах" ariaLabel={`Remove series ${si + 1}`} danger className="!h-7 !w-7">
+                  <TBtn onClick={() => removeSeries(si)} title="Цуваа хасах" ariaLabel={`${si + 1} дугаар цувааг хасах`} danger className="!h-7 !w-7">
                     <Trash2 size={12} />
                   </TBtn>
                 )}
@@ -1547,7 +1547,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                   <ChartNumInput value={sr.values[pi * 2] ?? 0} onCommit={(n) => setValue(si, pi * 2, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} x`} />
                   <span className="w-4 text-[10px] text-white/35 text-right">y</span>
                   <ChartNumInput value={sr.values[pi * 2 + 1] ?? 0} onCommit={(n) => setValue(si, pi * 2 + 1, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} y`} />
-                  <TBtn onClick={() => removePoint(si, pi)} title="Цэг хасах" ariaLabel={`Remove point ${pi + 1}`} disabled={sr.values.length <= 4} className="!h-6 !w-6">
+                  <TBtn onClick={() => removePoint(si, pi)} title="Цэг хасах" ariaLabel={`${pi + 1} дугаар цэгийг хасах`} disabled={sr.values.length <= 4} className="!h-6 !w-6">
                     <Minus size={11} />
                   </TBtn>
                 </div>
@@ -1591,7 +1591,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                         <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
                         <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-16')} />
                         {chart.series.length > 1 && (
-                          <TBtn onClick={() => removeSeries(si)} title="Цуваа хасах" ariaLabel={`Remove series ${si + 1}`} danger className="!h-6 !w-6">
+                          <TBtn onClick={() => removeSeries(si)} title="Цуваа хасах" ariaLabel={`${si + 1} дугаар цувааг хасах`} danger className="!h-6 !w-6">
                             <Trash2 size={11} />
                           </TBtn>
                         )}

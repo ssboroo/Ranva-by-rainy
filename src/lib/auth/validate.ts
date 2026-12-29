@@ -29,14 +29,14 @@ export interface ValidationCheck {
 
 /** Canonicalize + validate a username. */
 export function checkUsername(raw: unknown): ValidationCheck {
-  if (typeof raw !== 'string') return { ok: false, error: 'Username is required.' }
+  if (typeof raw !== 'string') return { ok: false, error: 'Хэрэглэгчийн нэрээ оруулна уу.' }
   const name = raw.trim().toLowerCase()
-  if (name.length < USERNAME_MIN) return { ok: false, error: `Username must be at least ${USERNAME_MIN} characters.` }
-  if (name.length > USERNAME_MAX) return { ok: false, error: `Username must be at most ${USERNAME_MAX} characters.` }
+  if (name.length < USERNAME_MIN) return { ok: false, error: `Нэр хамгийн багадаа ${USERNAME_MIN} тэмдэгттэй байна.` }
+  if (name.length > USERNAME_MAX) return { ok: false, error: `Нэр хамгийн ихдээ ${USERNAME_MAX} тэмдэгттэй байна.` }
   if (!USERNAME_RE.test(name)) {
-    return { ok: false, error: 'Username can only use letters, numbers, - and _.' }
+    return { ok: false, error: 'Нэрд зөвхөн үсэг, тоо, зураас болон доогуур зураас ашиглана уу.' }
   }
-  if (name.startsWith('-') || name.startsWith('_')) return { ok: false, error: 'Username must start with a letter or number.' }
+  if (name.startsWith('-') || name.startsWith('_')) return { ok: false, error: 'Нэр үсэг эсвэл тоогоор эхлэх ёстой.' }
   return { ok: true }
 }
 
@@ -46,11 +46,11 @@ export function canonicalUsername(raw: string): string {
 }
 
 export function checkPassword(raw: unknown): ValidationCheck {
-  if (typeof raw !== 'string') return { ok: false, error: 'Password is required.' }
-  if (raw.length < PASSWORD_MIN) return { ok: false, error: `Password must be at least ${PASSWORD_MIN} characters.` }
-  if (raw.length > PASSWORD_MAX) return { ok: false, error: `Password must be at most ${PASSWORD_MAX} characters.` }
+  if (typeof raw !== 'string') return { ok: false, error: 'Нууц үгээ оруулна уу.' }
+  if (raw.length < PASSWORD_MIN) return { ok: false, error: `Нууц үг хамгийн багадаа ${PASSWORD_MIN} тэмдэгттэй байна.` }
+  if (raw.length > PASSWORD_MAX) return { ok: false, error: `Нууц үг хамгийн ихдээ ${PASSWORD_MAX} тэмдэгттэй байна.` }
   if (TOP_PASSWORDS.has(raw.trim().toLowerCase())) {
-    return { ok: false, error: 'That password is too common — choose something less guessable.' }
+    return { ok: false, error: 'Энэ нууц үг хэт түгээмэл байна. Таахад хэцүү нууц үг сонгоно уу.' }
   }
   return { ok: true }
 }

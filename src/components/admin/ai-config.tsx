@@ -218,7 +218,7 @@ export function AdminAiConfig() {
     setBusy(false)
     if (!res.ok) {
       setNotice(null)
-      setError(res.data?.error ?? `Could not save (${res.status}).`)
+      setError(res.data?.error ?? `Хадгалж чадсангүй (${res.status}).`)
       return
     }
     setError(null)
@@ -264,7 +264,7 @@ export function AdminAiConfig() {
         message: `${res.data.providerLabel ?? 'Үйлчилгээ'} answered (model ${res.data.model}): “${res.data.reply}”`,
       })
     } else {
-      setTest({ providerId: providerId ?? 'default', ok: false, message: (res.data.error as string) ?? `Test failed (${res.status})` })
+      setTest({ providerId: providerId ?? 'default', ok: false, message: (res.data.error as string) ?? `Шалгалт амжилтгүй (${res.status})` })
     }
   }
 
@@ -290,7 +290,7 @@ export function AdminAiConfig() {
         message: `${res.data.providerLabel ?? 'Үйлчилгээ'} · ${res.data.message}${res.data.reply ? ` “${res.data.reply.slice(0, 60)}”` : ''}`,
       })
     } else {
-      setSlotTest({ slot, ok: false, message: res.data.message ?? res.data.error ?? `Test failed (${res.status})` })
+      setSlotTest({ slot, ok: false, message: res.data.message ?? res.data.error ?? `Шалгалт амжилтгүй (${res.status})` })
     }
   }
 
@@ -324,7 +324,7 @@ export function AdminAiConfig() {
       setStockTest({
         provider: name,
         ok: false,
-        message: res.data.message ?? res.data.error ?? `Test failed (${res.status}).`,
+        message: res.data.message ?? res.data.error ?? `Шалгалт амжилтгүй (${res.status}).`,
       })
     }
   }
@@ -335,7 +335,7 @@ export function AdminAiConfig() {
         applyView(res.data)
         setError(null)
       } else {
-        setError(res.data?.error ?? `Request failed (${res.status})`)
+        setError(res.data?.error ?? `Хүсэлт амжилтгүй боллоо (${res.status})`)
       }
     })
   }, [])

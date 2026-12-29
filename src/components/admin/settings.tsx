@@ -29,7 +29,7 @@ export function AdminSettings() {
         getJson<OverviewLite>('/api/admin/overview'),
       ])
       if (cfg.ok) setView(cfg.data)
-      else setError(cfg.data?.error ?? `Request failed (${cfg.status})`)
+      else setError(cfg.data?.error ?? `Хүсэлт амжилтгүй боллоо (${cfg.status})`)
       if (ov.ok) setInstance(ov.data)
     })()
   }, [])
@@ -40,7 +40,7 @@ export function AdminSettings() {
     setBusy(false)
     if (!res.ok) {
       setNotice(null)
-      setError(res.data?.error ?? `Could not save (${res.status}).`)
+      setError(res.data?.error ?? `Хадгалж чадсангүй (${res.status}).`)
       return
     }
     setError(null)

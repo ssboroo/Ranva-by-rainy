@@ -298,12 +298,12 @@ export function PhotosPanel() {
                     onClick={() => void addStock(t)}
                     disabled={busyTile !== null}
                     className="group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10 hover:border-[#7630D7] transition-colors bg-[#0F1015] disabled:opacity-60"
-                    aria-label={`Add stock photo by ${t.credit.author}`}
+                    aria-label={`Зураг нэмэх — ${t.credit.author}`}
                     title={`${t.credit.provider} · ${t.credit.author} — ${t.credit.license}`}
                   >
                     <img
                       src={t.preview}
-                      alt={`Stock photo by ${t.credit.author}`}
+                      alt={`Зургийн зохиогч — ${t.credit.author}`}
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
                     />
@@ -342,7 +342,7 @@ export function PhotosPanel() {
                 'group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10',
                 'hover:border-[#7630D7] transition-colors'
               )}
-              aria-label={`Add photo ${p.cat}`}
+              aria-label={`Зураг нэмэх — ${p.cat}`}
             >
               <img
                 src={p.file}

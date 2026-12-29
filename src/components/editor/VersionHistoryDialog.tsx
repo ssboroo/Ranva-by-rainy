@@ -118,7 +118,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
                 size="icon"
                 className="h-8 w-8 rounded-lg text-white/50 hover:bg-red-500/20 hover:text-red-400 shrink-0"
                 onClick={() => deleteVersion(v.id)}
-                aria-label={`Delete version ${v.label}`}
+                aria-label={`${v.label} хувилбарыг устгах`}
                 title="Хувилбарыг устгах"
               >
                 <Trash2 size={13} />

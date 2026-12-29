@@ -253,7 +253,7 @@ export function ElementsPanel() {
       <TabsContent value="graphics" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         {filteredGraphics ? (
           <>
-            <SectionTitle>{filteredGraphics.length ? `Results for “${query}”` : `No results for “${query}”`}</SectionTitle>
+            <SectionTitle>{filteredGraphics.length ? `“${query}” хайлтын үр дүн` : `“${query}” хайлтаар үр дүн олдсонгүй`}</SectionTitle>
             <div className="grid grid-cols-3 gap-2">
               {filteredGraphics.map((g) => (
                 <GraphicTile key={g.id} g={g} />
@@ -286,7 +286,7 @@ export function ElementsPanel() {
               key={s.id}
               onClick={() => addPackSticker(s)}
               className="aspect-square rounded-xl bg-white/[0.04] hover:bg-[#7630D7]/25 border border-white/10 hover:border-[#7630D7] hover:scale-105 transition-all flex items-center justify-center p-1"
-              aria-label={`Add sticker ${s.name}`}
+              aria-label={`Наалт нэмэх — ${s.name}`}
               title={`${s.name} — from the ${s.packName} pack`}
             >
               <span
@@ -313,7 +313,7 @@ export function ElementsPanel() {
                   key={e}
                   onClick={() => addSticker(e)}
                   className="h-9 w-9 rounded-lg text-xl leading-none flex items-center justify-center hover:bg-[#7630D7]/25 hover:scale-110 transition-all"
-                  aria-label={`Add sticker ${e}`}
+                  aria-label={`Наалт нэмэх — ${e}`}
                 >
                   {e}
                 </button>

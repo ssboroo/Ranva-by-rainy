@@ -190,7 +190,7 @@ export function BrandPanel() {
       }
       if (Object.keys(patch).length) updateElements([el.id], patch)
     }
-    toast({ title: `Brand style applied — ${recoloured} recoloured, ${refonted} refonted` })
+    toast({ title: `Брэндийн хэв маягийг хэрэглэв. ${recoloured} элементийн өнгө, ${refonted} бичвэрийн үсгийн хэв солигдлоо` })
   }
 
   const savePalette = () => {
@@ -283,7 +283,7 @@ export function BrandPanel() {
                 const created = (await res.json()) as { id: string; name: string }
                 setKits((ks) => [{ ...local, id: created.id, name: created.name }, ...ks])
                 setActiveKitId(created.id)
-                toast({ title: `Brand kit “${created.name}” created` })
+                toast({ title: `“${created.name}” брэндийн багц үүсгэлээ` })
               } else {
                 toast({ title: 'Багц үүсгэж чадсангүй', variant: 'destructive' })
               }
@@ -338,14 +338,14 @@ export function BrandPanel() {
             <label
               className="block w-full aspect-square rounded-full border-2 border-white/15 cursor-pointer overflow-hidden hover:scale-105 transition-transform"
               style={{ background: c }}
-              title={`Brand colour ${i + 1}: ${c}`}
+              title={`Брэндийн өнгө ${i + 1}: ${c}`}
             >
               <input
                 type="color"
                 value={c}
                 onChange={(e) => setColor(i, e.target.value)}
                 className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                aria-label={`Edit brand colour ${i + 1}`}
+                aria-label={`Брэндийн өнгө засах — ${i + 1}`}
               />
             </label>
             <button

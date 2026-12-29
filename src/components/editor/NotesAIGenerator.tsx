@@ -61,7 +61,7 @@ export function NotesAIGenerator() {
         written++
       }
     }
-    toast({ title: `Notes written for ${written} page${written === 1 ? '' : 's'}`, description: 'Хэзээ ч засаж болно. Зургийн талбар болон татаж авсан файлд харагдахгүй.' })
+    toast({ title: `${written} хуудасны тэмдэглэлийг бэлдлээ`, description: 'Хэзээ ч засаж болно. Зургийн талбар болон татаж авсан файлд харагдахгүй.' })
     setOpen(false)
   }
 
@@ -111,7 +111,7 @@ export function NotesAIGenerator() {
                     setDraft((d) => d.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))
                   }
                   className="w-full h-20 resize-none rounded-lg bg-black/30 border border-white/10 px-2.5 py-2 text-[12.5px] text-white/85 focus:outline-none focus:border-[#02C0CC]"
-                  aria-label={`Notes for page ${n.page}`}
+                  aria-label={`${n.page} дугаар хуудасны тэмдэглэл`}
                   maxLength={600}
                 />
               </div>

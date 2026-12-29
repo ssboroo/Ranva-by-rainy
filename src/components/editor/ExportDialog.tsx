@@ -215,7 +215,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         })
         downloadVideo(result, base)
         toast({
-          title: `Video downloaded (${result.extension.toUpperCase()})`,
+          title: `Видео татаж авлаа (${result.extension.toUpperCase()})`,
           description: `${result.frames} frames · ${result.durationSec.toFixed(1)}s · rendered locally in your browser`,
         })
         onOpenChange(false)

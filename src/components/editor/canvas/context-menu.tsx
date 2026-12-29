@@ -117,7 +117,7 @@ export function CanvasContextMenu({ state, onClose }: { state: ContextMenuState;
     { label: 'Буулгах', icon: ClipboardPaste, kbd: 'Ctrl+V', onSelect: () => store.pasteClipboard() },
     { label: 'Бүгдийг сонгох', icon: MousePointerClick, kbd: 'Ctrl+A', onSelect: () => store.setSelection(store.pages[store.currentPage].elements.filter((e) => !e.locked).map((e) => e.id)) },
     ...(pageGuidesCount > 0
-      ? [{ label: `Clear guides (${pageGuidesCount})`, icon: Ruler, onSelect: () => store.clearManualGuides() }]
+      ? [{ label: `Чиглүүлэгч арилгах (${pageGuidesCount})`, icon: Ruler, onSelect: () => store.clearManualGuides() }]
       : []),
     Sep as unknown as Item,
     { label: 'Хуудас нэмэх', icon: FilePlus2, onSelect: () => store.addPage() },

@@ -147,7 +147,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
                   'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
                   'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
                 )}
-                aria-label={`Add icon ${icon.name}`}
+                aria-label={`Дүрс нэмэх — ${icon.name}`}
                 title={`${icon.name} — vector, recolourable`}
               >
                 <svg viewBox="0 0 100 100" className="h-7 w-7" fill="none" stroke={fill} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -188,7 +188,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
                     'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
                     'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
                   )}
-                  aria-label={`Add icon ${ref}`}
+                  aria-label={`Дүрс нэмэх — ${ref}`}
                   title={`${ref} — image insert`}
                 >
                   <IconThumb icon={ref} color={fill} />

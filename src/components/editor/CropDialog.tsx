@@ -298,7 +298,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
                 onPointerDown={onHandleDown(h.id)}
                 className="absolute w-[11px] h-[11px] rounded-[3px] bg-white border-2 border-[#7630D7] shadow"
                 style={{ ...h.style, cursor: h.cursor, touchAction: 'none' }}
-                aria-label={`Crop handle ${h.id}`}
+                aria-label={`Тайрах бариул ${h.id}`}
               />
             ))}
           </div>

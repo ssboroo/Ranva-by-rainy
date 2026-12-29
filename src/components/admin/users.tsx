@@ -42,7 +42,7 @@ export function AdminUsers() {
       setData(res.data)
       setError(null)
     } else {
-      setError(res.data?.error ?? `Request failed (${res.status})`)
+      setError(res.data?.error ?? `Хүсэлт амжилтгүй боллоо (${res.status})`)
     }
   }, [])
 
@@ -60,7 +60,7 @@ export function AdminUsers() {
     setBusy(false)
     setPending(null)
     if (!res.ok) {
-      setError(res.data?.error ?? `Could not update the role (${res.status}).`)
+      setError(res.data?.error ?? `Эрхийг өөрчилж чадсангүй (${res.status}).`)
       return
     }
     setError(null)
@@ -73,7 +73,7 @@ export function AdminUsers() {
     setBusy(false)
     setPending(null)
     if (!res.ok) {
-      setError(res.data?.error ?? `Could not revoke sessions (${res.status}).`)
+      setError(res.data?.error ?? `Нэвтрэлтийг цуцалж чадсангүй (${res.status}).`)
       return
     }
     setError(null)

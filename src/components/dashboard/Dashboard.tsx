@@ -522,7 +522,7 @@ export function Dashboard() {
 
   const doDeleteFolder = async (id: string, name: string) => {
     const ok = window.confirm(
-      `Delete the folder “${name}”?\n\nThe designs inside are NOT deleted — they return to All designs.`,
+      `“${name}” хавтсыг устгах уу?\n\nДоторх дизайн устахгүй. Бүх дизайн хэсэгт шилжинэ.`,
     )
     if (!ok) return
     try {
@@ -645,7 +645,7 @@ export function Dashboard() {
                 <button
                   className="h-10 w-10 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#7630D7] text-white text-[13px] font-extrabold flex items-center justify-center shrink-0 hover:brightness-110 transition-all"
                   aria-label="Бүртгэлийн цэс"
-                  title={user ? `Signed in as ${user.username}` : 'Sign in — free forever'}
+                  title={user ? `${user.username} нэрээр нэвтэрсэн` : 'Үнэгүй нэвтрэх'}
                   // v0.26 perf: warm the profile dialog's two API calls the
                   // moment the user shows intent (menu open) — the dialog
                   // itself then renders from the prefetched data instead of
@@ -857,7 +857,7 @@ export function Dashboard() {
                     onClick={() => startFromTemplate(t)}
                     disabled={creating}
                     className="group text-left w-full"
-                    aria-label={`Open template ${t.name}`}
+                    aria-label={`${t.name} загварыг нээх`}
                   >
                     {/* v0.31.4 (issue #124): only the Konva preview is
                         deferred — the aspect box and the text rows below
@@ -1000,7 +1000,7 @@ export function Dashboard() {
                       onClick={() => setActiveFolder(f.id)}
                       className="inline-flex items-center gap-1.5 rounded-l-full pl-3.5 py-1.5 pr-1.5 text-sm font-medium hover:text-white transition-colors"
                       aria-pressed={activeFolder === f.id}
-                      aria-label={`Open folder ${f.name}`}
+                      aria-label={`${f.name} хавтсыг нээх`}
                     >
                       <Folder size={14} /> {f.name}
                       <span className="text-xs text-white/40">{f.designCount}</span>
@@ -1011,7 +1011,7 @@ export function Dashboard() {
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6 rounded-r-full text-white/50 hover:bg-white/10 hover:text-white"
-                          aria-label={`Options for folder ${f.name}`}
+                          aria-label={`${f.name} хавтасны тохиргоо`}
                         >
                           <MoreHorizontal size={13} />
                         </Button>

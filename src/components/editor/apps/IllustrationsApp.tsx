@@ -64,7 +64,7 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
               'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5',
               'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
             )}
-            aria-label={`Add illustration ${i.name}`}
+            aria-label={`Зураг чимэглэл нэмэх — ${i.name}`}
             title={`${i.name} · ${i.pack} pack`}
           >
             <div

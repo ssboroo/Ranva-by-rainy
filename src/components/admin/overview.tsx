@@ -57,7 +57,7 @@ export function AdminOverview() {
     getJson<Overview>('/api/admin/overview').then((res) => {
       if (!alive) return
       if (res.ok) setData(res.data)
-      else setError(res.data?.error ?? `Request failed (${res.status})`)
+      else setError(res.data?.error ?? `Хүсэлт амжилтгүй боллоо (${res.status})`)
     })
     return () => {
       alive = false

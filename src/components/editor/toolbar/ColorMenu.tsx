@@ -154,7 +154,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
             <Section label="Брэндийн багц" icon="palette">
               <div className="flex flex-wrap gap-2 px-3 pb-2.5">
                 {brand.colors.map((c) => (
-                  <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={`Brand colour ${c}`} />
+                  <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={`Брэндийн өнгө ${c}`} />
                 ))}
               </div>
             </Section>

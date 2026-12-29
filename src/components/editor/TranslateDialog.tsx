@@ -70,7 +70,7 @@ function collectCellTexts(els: AnyElement[], out: TableCellEntry[] = []): TableC
 export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
   const pages = useEditorStore((s) => s.pages)
   const translateTexts = useEditorStore((s) => s.translateTexts)
-  const [lang, setLang] = useState<string | null>(null)
+  const [lang, setLang] = useState<string | null>('mn')
   const [busy, setBusy] = useState(false)
 
   const texts = useMemo(() => collectTexts(pages.flatMap((p) => p.elements)), [pages])
@@ -121,7 +121,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
         updateElements([id], { cells })
       }
       const total = texts.length + cellEntries.length
-      toast({ title: `Translated to ${picked.native}`, description: `${total} text${total === 1 ? '' : 's'} updated. Ctrl+Z to undo.` })
+      toast({ title: `Орчуулсан хэл — ${picked.native}`, description: `${total} бичвэрийг шинэчиллээ. Ctrl+Z дарж буцаана.` })
       onOpenChange(false)
     } catch {
       toast({ title: 'Одоогоор орчуулах боломжгүй байна.', variant: 'destructive' })
@@ -139,8 +139,8 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
           </DialogTitle>
           <DialogDescription className="text-white/60">
             {texts.length + cellEntries.length
-              ? `Translate all ${texts.length + cellEntries.length} text${texts.length + cellEntries.length === 1 ? '' : 's'} (incl. table cells) across ${pages.length} page${pages.length === 1 ? '' : 's'} with AI. Your layout stays intact.`
-              : 'This design has no text to translate yet.'}
+              ? `${pages.length} хуудасны нийт ${texts.length + cellEntries.length} бичвэрийг хүснэгтийн нүдтэй нь орчуулна. Элементүүдийн байрлал хэвээр үлдэнэ.`
+              : 'Энэ дизайнд орчуулах бичвэр алга.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -162,7 +162,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
                 >
                   <span className="min-w-0">
                     <span className="block text-[13px] font-semibold truncate">{l.native}</span>
-                    <span className={cn('block text-[10.5px] truncate', active ? 'text-white/80' : 'text-white/45')}>{l.name}</span>
+                    <span className={cn('block text-[10.5px] truncate', active ? 'text-white/80' : 'text-white/45')}>{({ mn:'Монгол', es:'Испани', fr:'Франц', de:'Герман', pt:'Португал', it:'Итали', nl:'Нидерланд', pl:'Польш', sv:'Швед', tr:'Турк', ru:'Орос', uk:'Украин', ar:'Араб', he:'Еврей', hi:'Хинди', bn:'Бенгал', ta:'Тамил', th:'Тайланд', vi:'Вьетнам', id:'Индонез', zh:'Хятад (хялбаршуулсан)', 'zh-TW':'Хятад (уламжлалт)', ja:'Япон', ko:'Солонгос', el:'Грек' } as Record<string,string>)[l.code] ?? l.name}</span>
                   </span>
                   {active && <ArrowRight size={13} className="shrink-0 text-white/90" />}
                 </button>
@@ -174,7 +174,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
         <div className="flex items-center gap-2 pt-1">
           <span className="text-[11px] text-white/45 flex items-center gap-1.5 min-w-0">
             <Globe size={12} className="shrink-0" />
-            {picked ? `Target: ${picked.native}` : 'Хэл сонгох'}
+            {picked ? `Орчуулах хэл — ${picked.native}` : 'Хэл сонгох'}
           </span>
           <Button
             className="btn-cv h-11 rounded-xl ml-auto px-5"

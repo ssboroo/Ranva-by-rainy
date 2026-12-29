@@ -119,7 +119,7 @@ export function PaletteApp({ onClose }: AppPanelProps) {
               toast({ title: `${hslToHex(c)} copied` })
             }}
             title={`Copy ${hslToHex(c)}`}
-            aria-label={`Copy colour ${hslToHex(c)}`}
+            aria-label={`Өнгө хуулах — ${hslToHex(c)}`}
           />
         ))}
       </div>
