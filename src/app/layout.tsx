@@ -15,12 +15,12 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Canvix — Design anything, free forever",
-    template: "%s — Canvix",
+    default: "Ranva — График дизайн үнэгүй бүтээх",
+    template: "%s — Ranva",
   },
   description:
-    "Canvix is a free & open-source graphic design tool. Create social posts, presentations, posters, logos and more with a drag-and-drop editor that works on desktop, tablet and mobile.",
-  applicationName: "Canvix",
+    "Ranva дээр нийтлэл, танилцуулга, лого, зурагт хуудас үнэгүй бүтээгээрэй.",
+  applicationName: "Ranva",
   keywords: [
     "canvix",
     "design tool",
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   icons: { icon: "/canvix.svg" },
   openGraph: {
-    title: "Canvix — Design anything, free forever",
+    title: "Ranva — График дизайн үнэгүй бүтээх",
     description:
       "Free & open-source graphic design tool. A community-built Canva alternative.",
-    siteName: "Canvix",
+    siteName: "Ranva",
     type: "website",
     url: "/",
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Canvix — Design anything, free forever",
+    title: "Ranva — График дизайн үнэгүй бүтээх",
     description:
       "Free & open-source graphic design tool. A community-built Canva alternative.",
     images: ["/og.png"],
@@ -84,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="mn" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -106,7 +106,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: "Canvix",
+              name: "Ranva",
               url: SITE_URL,
               applicationCategory: "DesignApplication",
               operatingSystem: "Web",

@@ -27,7 +27,7 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
 
   return (
     <div>
-      <AppHeader icon={ImageIcon} title="Illustrations" onClose={onClose} />
+      <AppHeader icon={ImageIcon} title="Зурган дүрслэл" onClose={onClose} />
       <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mb-3">
         <Search size={12} className="text-white/40 shrink-0" />
         <input
@@ -41,7 +41,7 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
 
       {/* pack chips */}
       <div className="cv-tabscroll flex gap-1.5 overflow-x-auto pb-2 mb-1">
-        {[{ id: 'all' as const, label: 'All' }, ...ILLUSTRATION_PACKS].map((p) => (
+        {[{ id: 'all' as const, label: 'Бүгд' }, ...ILLUSTRATION_PACKS].map((p) => (
           <button
             key={p.id}
             onClick={() => setPack(p.id)}

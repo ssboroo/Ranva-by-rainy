@@ -19,7 +19,7 @@ export function AppsPanel() {
   const [open, setOpen] = useState<CanvixApp | null>(null)
 
   return (
-    <PanelShell title="Apps" subtitle={open ? open.desc : 'Superpowers for your design'}>
+    <PanelShell title="Аппууд" subtitle={open ? open.desc : 'Superpowers for your design'}>
       {open ? (
         <open.content onClose={() => setOpen(null)} />
       ) : (

@@ -312,7 +312,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
               by {row.author ?? 'unknown author'} · wants to join this Canvix
             </p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-white/40 hover:text-white">
+          <button onClick={onClose} aria-label="Хаах" className="text-white/40 hover:text-white">
             <X size={15} />
           </button>
         </div>

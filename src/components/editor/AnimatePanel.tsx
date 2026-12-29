@@ -90,7 +90,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-4 pt-4 pb-3 shrink-0">
         <h2 className="font-bold text-sm text-white flex items-center gap-2">
-          <Zap size={15} className="text-[#02C0CC]" /> Animate
+          <Zap size={15} className="text-[#02C0CC]" /> Хөдөлгөөн оруулах
         </h2>
         <Button
           variant="ghost"
@@ -198,7 +198,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
               {pageTransition && pageTransition.kind !== 'none' && (
                 <div className="mt-2.5">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-semibold text-white/50">Duration</span>
+                    <span className="text-[10px] font-semibold text-white/50">Үргэлжлэх хугацаа</span>
                     <span className="text-[10px] text-white/60">{pageTransition.duration.toFixed(1)}s</span>
                   </div>
                   <input
@@ -259,7 +259,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 onClick={() => clearPageAnimations()}
                 title="Remove all animations from this page"
               >
-                <RotateCcw size={12} /> Clear
+                <RotateCcw size={12} /> Цэвэрлэх
               </Button>
             </div>
           </div>
@@ -306,7 +306,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                   <div className="space-y-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-semibold text-white/50">Duration</span>
+                        <span className="text-[10px] font-semibold text-white/50">Үргэлжлэх хугацаа</span>
                         <span className="text-[10px] text-white/60">{selectedAnim.duration.toFixed(1)}s</span>
                       </div>
                       <input
@@ -357,7 +357,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                     </div>
                     {['pan', 'rise', 'wipe', 'rotate'].includes(selectedAnim.kind) && (
                       <div>
-                        <span className="text-[10px] font-semibold text-white/50 block mb-1.5">Direction</span>
+                        <span className="text-[10px] font-semibold text-white/50 block mb-1.5">Чиглэл</span>
                         <div className="flex gap-1">
                           {DIRECTIONS.map((d) => (
                             <button
@@ -438,7 +438,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
           className="min-w-0 flex-1 rounded-md border border-white/10 bg-[#16181D] px-2 py-1.5 text-[11px] text-white/85 outline-none focus:border-[#02C0CC]"
           aria-label={label}
         >
-          <option value="">None</option>
+          <option value="">Байхгүй</option>
           {SFX_PACK.map((s) => (
             <option key={s.id} value={s.id}>
               {s.label} · {s.seconds}s

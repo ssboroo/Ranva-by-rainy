@@ -61,7 +61,7 @@ export function CommentsPanel() {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-4 pt-4 pb-3 shrink-0">
         <h2 className="font-bold text-sm text-white flex items-center gap-2">
-          <MessageSquare size={15} className="text-[#02C0CC]" /> Comments
+          <MessageSquare size={15} className="text-[#02C0CC]" /> Сэтгэгдэл
         </h2>
         <Button
           variant="ghost"
@@ -259,7 +259,7 @@ function ThreadCard({
                 setReplyOpen((v) => !v)
               }}
             >
-              <Reply size={10} /> Reply
+              <Reply size={10} /> Хариулах
             </button>
             <button
               className="text-[10px] font-semibold text-white/50 hover:text-white px-1.5 py-0.5 rounded flex items-center gap-1 cursor-pointer"
@@ -278,10 +278,10 @@ function ThreadCard({
                   void deleteComment()
                 }}
               >
-                <Trash2 size={10} /> Delete
+                <Trash2 size={10} /> Устгах
               </button>
             )}
-            <span className="ml-auto text-[9px] text-white/25 shrink-0">Page {pageIndex + 1}</span>
+            <span className="ml-auto text-[9px] text-white/25 shrink-0">Хуудас {pageIndex + 1}</span>
           </div>
 
           {replyOpen && (

@@ -8,12 +8,13 @@
 // translated build — it just shows up in `npm run i18n:check`.
 //
 // Locale choice: localStorage → NEXT_PUBLIC_CANVIX_DEFAULT_LOCALE →
-// 'en'. The server and the first client paint always use 'en' (the
+// 'en'. The server and the first client paint always use 'mn' (the
 // useSyncExternalStore server snapshot), so there is no hydration
 // mismatch; a non-English locale applies right after hydration.
 // ─────────────────────────────────────────────────────────────
 
 import { useCallback, useSyncExternalStore } from 'react'
+import { mn } from './locales/mn'
 import { ko } from './locales/ko'
 
 export type Dictionary = Readonly<Record<string, string>>
@@ -21,11 +22,12 @@ export type Vars = Readonly<Record<string, string | number>>
 
 export const LOCALES = {
   en: { label: 'English', dict: {} as Dictionary },
+  mn: { label: 'Монгол', dict: mn },
   ko: { label: '한국어', dict: ko },
 } as const
 
 export type Locale = keyof typeof LOCALES
-export const DEFAULT_LOCALE: Locale = 'en'
+export const DEFAULT_LOCALE: Locale = 'mn'
 const STORAGE_KEY = 'canvix:locale'
 
 export function isLocale(v: unknown): v is Locale {
@@ -96,7 +98,7 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener)
 }
 
-/** Current locale, reactive. Server + first paint: 'en'. */
+/** Current locale, reactive. Server + first paint: 'mn'. */
 export function useLocale(): Locale {
   return useSyncExternalStore(subscribe, getLocale, () => DEFAULT_LOCALE)
 }

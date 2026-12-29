@@ -31,7 +31,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
 
   return (
     <div>
-      <AppHeader icon={Smile} title="Stickers" onClose={onClose} />
+      <AppHeader icon={Smile} title="Стикер" onClose={onClose} />
       <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mb-3">
         <Search size={12} className="text-white/40 shrink-0" />
         <input
@@ -52,7 +52,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
             pack === 'all' ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
           )}
         >
-          All
+          Бүгд
         </button>
         {STICKER_PACKS.map((p) => (
           <button

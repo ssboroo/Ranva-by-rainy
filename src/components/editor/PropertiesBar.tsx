@@ -105,19 +105,19 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       {isMulti ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0">{sel.length} selected</span>
-          <TBtn onClick={() => state.groupSelection()} disabled={!canGroup} title="Group (Ctrl+G)" ariaLabel="Group">
+          <TBtn onClick={() => state.groupSelection()} disabled={!canGroup} title="Бүлэглэх (Ctrl+G)" ariaLabel="Group">
             <Group size={15} />
           </TBtn>
-          <TBtn onClick={() => state.ungroupSelection()} disabled={!canUngroup} title="Ungroup (Ctrl+Shift+G)" ariaLabel="Ungroup">
+          <TBtn onClick={() => state.ungroupSelection()} disabled={!canUngroup} title="Бүлэг задлах (Ctrl+Shift+G)" ariaLabel="Ungroup">
             <Ungroup size={15} />
           </TBtn>
           <Divider />
           <PositionPopover ids={ids} count={sel.length} />
           <Divider />
-          <TBtn onClick={() => state.duplicateSelection()} title="Duplicate (Ctrl+D)" ariaLabel="Duplicate">
+          <TBtn onClick={() => state.duplicateSelection()} title="Хувилах (Ctrl+D)" ariaLabel="Duplicate">
             <CopyPlus size={15} />
           </TBtn>
-          <TBtn onClick={() => state.deleteSelection()} title="Delete (Del)" ariaLabel="Delete" danger>
+          <TBtn onClick={() => state.deleteSelection()} title="Устгах (Del)" ariaLabel="Delete" danger>
             <Trash2 size={15} />
           </TBtn>
         </>
@@ -126,7 +126,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <FontDropdown value={text.fontFamily} onChange={(f) => update(ids, { fontFamily: f })} />
           {/* size stepper */}
           <div className="flex items-center shrink-0">
-            <TBtn onClick={() => update(ids, { fontSize: Math.max(6, text.fontSize - 2) })} title="Decrease font size" ariaLabel="Decrease font size" className="!rounded-r-none">
+            <TBtn onClick={() => update(ids, { fontSize: Math.max(6, text.fontSize - 2) })} title="Үсгийг жижигрүүлэх" ariaLabel="Decrease font size" className="!rounded-r-none">
               <Minus size={14} />
             </TBtn>
             <input
@@ -137,9 +137,9 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               onChange={(e) => { const v = Number(e.target.value); if (v >= 6 && v <= 400) updateLive(ids, { fontSize: v }) }}
               onBlur={() => update(ids, { fontSize: text.fontSize })}
               className="h-8 w-10 bg-white/[0.06] border-y border-white/10 text-white text-[12px] text-center outline-none focus:border-[#7630D7] [color-scheme:dark]"
-              aria-label="Font size"
+              aria-label="Үсгийн хэмжээ"
             />
-            <TBtn onClick={() => update(ids, { fontSize: Math.min(400, text.fontSize + 2) })} title="Increase font size" ariaLabel="Increase font size" className="!rounded-l-none">
+            <TBtn onClick={() => update(ids, { fontSize: Math.min(400, text.fontSize + 2) })} title="Үсгийг томруулах" ariaLabel="Increase font size" className="!rounded-l-none">
               <Plus size={14} />
             </TBtn>
           </div>
@@ -149,7 +149,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             gradient={text.fillGradient ?? null}
             onChange={(c, committed) => committed ? update(ids, { fill: c, fillGradient: null }) : updateLive(ids, { fill: c, fillGradient: null })}
             onGradient={(g, committed) => { const patch = g ? { fillGradient: g, fill: g.from } : { fillGradient: null }; if (committed) update(ids, patch); else updateLive(ids, patch) }}
-            title="Text colour"
+            title="Текстийн өнгө"
           />
 
           {/* v0.15 (R1): while the element carries rich spans, per-range
@@ -168,28 +168,28 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             </button>
           ) : (
             <>
-              <TBtn onClick={() => update(ids, { bold: !text.bold })} dataActive={text.bold} title="Bold" ariaLabel="Bold">
+              <TBtn onClick={() => update(ids, { bold: !text.bold })} dataActive={text.bold} title="Тод" ariaLabel="Bold">
                 <Bold size={14} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { italic: !text.italic })} dataActive={text.italic} title="Italic" ariaLabel="Italic">
+              <TBtn onClick={() => update(ids, { italic: !text.italic })} dataActive={text.italic} title="Налуу" ariaLabel="Italic">
                 <Italic size={14} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { underline: !text.underline })} dataActive={text.underline} title="Underline" ariaLabel="Underline">
+              <TBtn onClick={() => update(ids, { underline: !text.underline })} dataActive={text.underline} title="Доогуур зурах" ariaLabel="Underline">
                 <Underline size={14} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { strike: !text.strike })} dataActive={text.strike} title="Strikethrough" ariaLabel="Strikethrough">
+              <TBtn onClick={() => update(ids, { strike: !text.strike })} dataActive={text.strike} title="Дундуур зурах" ariaLabel="Strikethrough">
                 <Strikethrough size={14} />
               </TBtn>
             </>
           )}
-          <TBtn onClick={() => update(ids, { uppercase: !text.uppercase })} dataActive={text.uppercase} title="Uppercase" ariaLabel="Uppercase">
+          <TBtn onClick={() => update(ids, { uppercase: !text.uppercase })} dataActive={text.uppercase} title="Том үсэг" ariaLabel="Uppercase">
             <CaseUpper size={14} />
           </TBtn>
 
           {/* alignment */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Toggle text alignment" title="Text alignment">
+              <button className="cv-tbtn" data-active={open} aria-label="Toggle text alignment" title="Текст зэрэгцүүлэх">
                 {(() => { const I = ALIGN_ICONS[text.align] ?? AlignLeft; return <I size={14} /> })()}
               </button>
             )}
@@ -213,13 +213,13 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           {/* spacing */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Advanced settings" title="Letter & line spacing">
+              <button className="cv-tbtn" data-active={open} aria-label="Нарийвчилсан тохиргоо" title="Letter & line spacing">
                 <LetterText size={14} />
               </button>
             )}
           >
-            <SliderRow label="Letter spacing" value={text.letterSpacing} min={-10} max={80} step={1} onChange={(v) => updateLive(ids, { letterSpacing: v })} onCommit={() => update(ids, { letterSpacing: text.letterSpacing })} />
-            <SliderRow label="Line spacing" value={text.lineHeight} min={0.6} max={3} step={0.05} onChange={(v) => updateLive(ids, { lineHeight: v })} onCommit={() => update(ids, { lineHeight: text.lineHeight })} format={(v) => `${v.toFixed(2)}×`} />
+            <SliderRow label="Үсэг хоорондын зай" value={text.letterSpacing} min={-10} max={80} step={1} onChange={(v) => updateLive(ids, { letterSpacing: v })} onCommit={() => update(ids, { letterSpacing: text.letterSpacing })} />
+            <SliderRow label="Мөр хоорондын зай" value={text.lineHeight} min={0.6} max={3} step={0.05} onChange={(v) => updateLive(ids, { lineHeight: v })} onCommit={() => update(ids, { lineHeight: text.lineHeight })} format={(v) => `${v.toFixed(2)}×`} />
           </ToolbarPopover>
 
           {/* v0.18 (Wave 3): list + direction + auto-fit */}
@@ -231,19 +231,19 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               </button>
             )}
           >
-            <div className="text-[12px] font-bold text-white/90 mb-1.5">List style</div>
+            <div className="text-[12px] font-bold text-white/90 mb-1.5">Жагсаалтын хэлбэр</div>
             <div className="flex gap-1 mb-2.5">
-              <TBtn onClick={() => update(ids, { listStyle: 'none' })} dataActive={!text.listStyle || text.listStyle === 'none'} title="No list" ariaLabel="No list">
+              <TBtn onClick={() => update(ids, { listStyle: 'none' })} dataActive={!text.listStyle || text.listStyle === 'none'} title="Жагсаалтгүй" ariaLabel="No list">
                 <List size={13} className="opacity-40 line-through" />
               </TBtn>
-              <TBtn onClick={() => update(ids, { listStyle: 'bullet' })} dataActive={text.listStyle === 'bullet'} title="Bulleted list" ariaLabel="Bulleted list" data-testid="list-bullet">
+              <TBtn onClick={() => update(ids, { listStyle: 'bullet' })} dataActive={text.listStyle === 'bullet'} title="Тэмдэгт жагсаалт" ariaLabel="Bulleted list" data-testid="list-bullet">
                 <List size={13} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { listStyle: 'number' })} dataActive={text.listStyle === 'number'} title="Numbered list" ariaLabel="Numbered list" data-testid="list-number">
+              <TBtn onClick={() => update(ids, { listStyle: 'number' })} dataActive={text.listStyle === 'number'} title="Дугаартай жагсаалт" ariaLabel="Numbered list" data-testid="list-number">
                 <ListOrdered size={13} />
               </TBtn>
             </div>
-            <div className="text-[12px] font-bold text-white/90 mb-1.5">Direction</div>
+            <div className="text-[12px] font-bold text-white/90 mb-1.5">Чиглэл</div>
             <div className="flex gap-1 mb-2.5">
               <TBtn onClick={() => update(ids, { direction: 'ltr' })} dataActive={text.direction !== 'rtl'} title="Left to right" ariaLabel="Left to right">
                 <span className="text-[11px] font-semibold px-1">LTR</span>
@@ -267,16 +267,16 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <ToolbarPopover
             width={228}
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open || !!text.curve} aria-label="Curve text" title="Curve text">
+              <button className="cv-tbtn" data-active={open || !!text.curve} aria-label="Текстийг нумруулах" title="Текстийг нумруулах">
                 <Spline size={14} />
               </button>
             )}
           >
             <div className="flex items-center justify-between mb-1.5">
               <div className="text-[12px] font-bold text-white/90">Curved text</div>
-              <button className="text-[11px] text-white/60 hover:text-white" onClick={() => update(ids, { curve: 0 })}>Reset</button>
+              <button className="text-[11px] text-white/60 hover:text-white" onClick={() => update(ids, { curve: 0 })}>Анхны төлөвт оруулах</button>
             </div>
-            <SliderRow label="Curve" value={text.curve ?? 0} min={-180} max={180} step={5} onChange={(v) => updateLive(ids, { curve: v })} onCommit={() => update(ids, { curve: text.curve ?? 0 })} format={(v) => `${v}°`} />
+            <SliderRow label="Нум" value={text.curve ?? 0} min={-180} max={180} step={5} onChange={(v) => updateLive(ids, { curve: v })} onCommit={() => update(ids, { curve: text.curve ?? 0 })} format={(v) => `${v}°`} />
             <div className="flex justify-center pt-1.5">
               <span className="text-[15px] text-white/85" style={{ fontFamily: text.fontFamily, color: text.fill }} aria-hidden="true">
                 {(text.curve ?? 0) >= 0 ? '◠' : '◡'} Curved preview
@@ -287,12 +287,12 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           {/* transparency */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+              <button className="cv-tbtn" data-active={open} aria-label="Тунгалаг байдал" title="Тунгалаг байдал">
                 <Percent size={14} />
               </button>
             )}
           >
-            <SliderRow label="Transparency" value={Math.round(text.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label="Тунгалаг байдал" value={Math.round(text.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: text.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -300,11 +300,11 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
 
           {/* effects */}
           <ToolbarPopover width={264} trigger={(open) => (
-            <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Effects" title="Effects">
-              <Sparkles size={14} /> <span className="text-[12px] hidden lg:inline">Effects</span>
+            <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Эффект" title="Эффект">
+              <Sparkles size={14} /> <span className="text-[12px] hidden lg:inline">Эффект</span>
             </button>
           )}>
-            <div className="text-[12px] font-bold text-white/90 mb-2">Text effects</div>
+            <div className="text-[12px] font-bold text-white/90 mb-2">Текстийн эффект</div>
             <div className="grid grid-cols-3 gap-1.5">
               {TEXT_EFFECTS.map((fx) => (
                 <button
@@ -345,30 +345,30 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                 gradient={shape.fillGradient ?? null}
                 onChange={(c, committed) => committed ? update(ids, { fill: c, fillGradient: null }) : updateLive(ids, { fill: c, fillGradient: null })}
                 onGradient={(g, committed) => { const patch = g ? { fillGradient: g, fill: g.from } : { fillGradient: null }; if (committed) update(ids, patch); else updateLive(ids, patch) }}
-                title="Fill"
+                title="Дүүргэлт"
               />
               {/* border colour + width */}
               <ToolbarPopover trigger={(open) => (
-                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Border" title="Border">
-                  <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">Border</span>
+                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Хүрээ" title="Хүрээ">
+                  <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">Хүрээ</span>
                 </button>
               )}>
-                <div className="text-[12px] font-bold text-white/90 mb-2">Border</div>
+                <div className="text-[12px] font-bold text-white/90 mb-2">Хүрээ</div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[11px] text-white/60">Colour</span>
-                  <ColorMenu value={shape.stroke === 'transparent' ? '#FFFFFF' : shape.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 }) : updateLive(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 })} title="Border colour" />
+                  <span className="text-[11px] text-white/60">Өнгө</span>
+                  <ColorMenu value={shape.stroke === 'transparent' ? '#FFFFFF' : shape.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 }) : updateLive(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 })} title="Хүрээний өнгө" />
                 </div>
-                <SliderRow label="Width" value={shape.strokeWidth} min={0} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: shape.strokeWidth })} />
-                {shape.type === 'rect' && <SliderRow label="Corner radius" value={shape.cornerRadius} min={0} max={Math.round(shape.width / 2)} step={1} onChange={(v) => updateLive(ids, { cornerRadius: v })} onCommit={() => update(ids, { cornerRadius: shape.cornerRadius })} />}
+                <SliderRow label="Өргөн" value={shape.strokeWidth} min={0} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: shape.strokeWidth })} />
+                {shape.type === 'rect' && <SliderRow label="Булангийн радиус" value={shape.cornerRadius} min={0} max={Math.round(shape.width / 2)} step={1} onChange={(v) => updateLive(ids, { cornerRadius: v })} onCommit={() => update(ids, { cornerRadius: shape.cornerRadius })} />}
               </ToolbarPopover>
               {/* v0.18 (Wave 3): parametric polygon / star controls */}
               {(shape.type === 'polygon' || shape.type === 'star') && (
                 <ToolbarPopover
                   width={228}
                   trigger={(open) => (
-                    <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Shape properties" title="Shape properties">
+                    <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Дүрсний тохиргоо" title="Дүрсний тохиргоо">
                       {shape.type === 'polygon' ? <Hexagon size={14} /> : <Shapes size={14} />}
-                      <span className="text-[12px] hidden lg:inline">Shape</span>
+                      <span className="text-[12px] hidden lg:inline">Дүрс</span>
                     </button>
                   )}
                 >
@@ -403,13 +403,13 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           )}
           {line && (
             <>
-              <ColorMenu value={line.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c }) : updateLive(ids, { stroke: c })} title="Line colour" />
+              <ColorMenu value={line.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c }) : updateLive(ids, { stroke: c })} title="Шугамын өнгө" />
               <ToolbarPopover trigger={(open) => (
-                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Line style" title="Line style">
-                  <Minus size={14} /> <span className="text-[12px] hidden lg:inline">Style</span>
+                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Шугамын хэв маяг" title="Шугамын хэв маяг">
+                  <Minus size={14} /> <span className="text-[12px] hidden lg:inline">Хэв маяг</span>
                 </button>
               )}>
-                <SliderRow label="Thickness" value={line.strokeWidth} min={1} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: line.strokeWidth })} />
+                <SliderRow label="Зузаан" value={line.strokeWidth} min={1} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: line.strokeWidth })} />
                 <label className="flex items-center justify-between text-[12px] text-white/80 mb-2.5 cursor-pointer">
                   Dashed
                   <input type="checkbox" checked={line.dashed} onChange={(e) => update(ids, { dashed: e.target.checked })} className="accent-[#7630D7]" />
@@ -422,19 +422,19 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             </>
           )}
           {sticker && (
-            <SliderRowMini label="Size" value={sticker.fontSize} min={24} max={320} onChange={(v) => updateLive(ids, { fontSize: v, width: v * 1.3, height: v * 1.3 })} onCommit={() => update(ids, { fontSize: sticker.fontSize })} />
+            <SliderRowMini label="Хэмжээ" value={sticker.fontSize} min={24} max={320} onChange={(v) => updateLive(ids, { fontSize: v, width: v * 1.3, height: v * 1.3 })} onCommit={() => update(ids, { fontSize: sticker.fontSize })} />
           )}
           {group && (
             <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-              <Layers size={13} /> Group
+              <Layers size={13} /> Бүлэглэх
             </span>
           )}
           <ToolbarPopover trigger={(open) => (
-            <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+            <button className="cv-tbtn" data-active={open} aria-label="Тунгалаг байдал" title="Тунгалаг байдал">
               <Percent size={14} />
             </button>
           )}>
-            <SliderRow label="Transparency" value={Math.round(first.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label="Тунгалаг байдал" value={Math.round(first.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: first.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -444,7 +444,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
         </>
       ) : image ? (
         <>
-          <TBtn onClick={() => state.openCrop(image.id)} title="Crop image" ariaLabel="Crop image">
+          <TBtn onClick={() => state.openCrop(image.id)} title="Зураг тайрах" ariaLabel="Crop image">
             <Crop size={14} />
           </TBtn>
           {/* v0.18 (Wave 3): shape masks */}
@@ -463,11 +463,11 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <Divider />
           <ImageFilterPopover el={image} ids={ids} />
           <ToolbarPopover trigger={(open) => (
-            <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+            <button className="cv-tbtn" data-active={open} aria-label="Тунгалаг байдал" title="Тунгалаг байдал">
               <Percent size={14} />
             </button>
           )}>
-            <SliderRow label="Transparency" value={Math.round(image.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label="Тунгалаг байдал" value={Math.round(image.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: image.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -514,11 +514,11 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           </span>
           <EmbedToolbar embed={embed} ids={ids} />
           <ToolbarPopover trigger={(open) => (
-            <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+            <button className="cv-tbtn" data-active={open} aria-label="Тунгалаг байдал" title="Тунгалаг байдал">
               <Percent size={14} />
             </button>
           )}>
-            <SliderRow label="Transparency" value={Math.round(embed.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label="Тунгалаг байдал" value={Math.round(embed.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: embed.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -547,7 +547,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : audio ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <Music size={13} /> Audio
+            <Music size={13} /> Аудио
           </span>
           <MediaToolbar
             ids={ids}
@@ -584,7 +584,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : video ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <Film size={13} /> Video
+            <Film size={13} /> Видео
           </span>
           <MediaToolbar
             ids={ids}
@@ -655,23 +655,23 @@ function MediaToolbar({
       width={264}
       trigger={(open) => (
         <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Media settings" title="Media settings">
-          <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">Media</span>
+          <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">Медиа</span>
         </button>
       )}
     >
-      <SliderRow label="Volume" value={Math.round(volume * 100)} min={0} max={100} step={1}
+      <SliderRow label="Дууны түвшин" value={Math.round(volume * 100)} min={0} max={100} step={1}
         onChange={(v) => updateLive(ids, { volume: v / 100 })}
         onCommit={() => update(ids, { volume })}
         format={(v) => `${v}%`} />
       <div className="flex gap-1.5 mt-1">
-        <TBtn onClick={() => update(ids, { loop: !loop })} dataActive={loop} title="Loop" ariaLabel="Loop">
+        <TBtn onClick={() => update(ids, { loop: !loop })} dataActive={loop} title="Давтах" ariaLabel="Loop">
           <Repeat size={14} />
         </TBtn>
         <TBtn onClick={() => update(ids, { autoplay: !autoplay })} dataActive={autoplay} title="Play when the page appears (Preview / Present / video export)" ariaLabel="Play on page open">
           <Play size={14} />
         </TBtn>
         {onMuted ? (
-          <TBtn onClick={() => onMuted(!muted)} dataActive={muted} title="Mute" ariaLabel="Mute">
+          <TBtn onClick={() => onMuted(!muted)} dataActive={muted} title="Дуу хаах" ariaLabel="Mute">
             {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
           </TBtn>
         ) : null}
@@ -760,26 +760,26 @@ function TableToolbar({ table, ids }: { table: TableElement; ids: string[] }) {
 
   return (
     <>
-      <TBtn onClick={addRow} title="Add row" ariaLabel="Add row"><Rows3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={removeRow} title="Remove row" ariaLabel="Remove row"><Rows3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={addCol} title="Add column" ariaLabel="Add column"><Columns3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={removeCol} title="Remove column" ariaLabel="Remove column"><Columns3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={addRow} title="Мөр нэмэх" ariaLabel="Add row"><Rows3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={removeRow} title="Мөр хасах" ariaLabel="Remove row"><Rows3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={addCol} title="Багана нэмэх" ariaLabel="Add column"><Columns3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={removeCol} title="Багана хасах" ariaLabel="Remove column"><Columns3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
       <ToolbarPopover trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Table style" title="Table style">
-          <Palette size={14} /> <span className="text-[12px] hidden lg:inline">Style</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Хүснэгтийн загвар" title="Хүснэгтийн загвар">
+          <Palette size={14} /> <span className="text-[12px] hidden lg:inline">Хэв маяг</span>
         </button>
       )}>
-        <div className="text-[12px] font-bold text-white/90 mb-2">Table style</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">Хүснэгтийн загвар</div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[11px] text-white/60">Border</span>
-          <ColorMenu value={table.borderColor} onChange={(c, committed) => committed ? update(ids, { borderColor: c }) : updateLive(ids, { borderColor: c })} title="Border colour" />
+          <span className="text-[11px] text-white/60">Хүрээ</span>
+          <ColorMenu value={table.borderColor} onChange={(c, committed) => committed ? update(ids, { borderColor: c }) : updateLive(ids, { borderColor: c })} title="Хүрээний өнгө" />
         </div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[11px] text-white/60">Header</span>
+          <span className="text-[11px] text-white/60">Толгой хэсэг</span>
           <ColorMenu value={table.headerFill} onChange={(c, committed) => committed ? update(ids, { headerFill: c }) : updateLive(ids, { headerFill: c })} title="Header fill" />
         </div>
-        <SliderRow label="Border width" value={table.borderWidth} min={0} max={6} step={0.5} onChange={(v) => updateLive(ids, { borderWidth: v })} onCommit={() => update(ids, { borderWidth: table.borderWidth })} />
-        <SliderRow label="Text size" value={table.fontSize} min={8} max={40} step={1} onChange={(v) => updateLive(ids, { fontSize: v })} onCommit={() => update(ids, { fontSize: table.fontSize })} />
+        <SliderRow label="Хүрээний өргөн" value={table.borderWidth} min={0} max={6} step={0.5} onChange={(v) => updateLive(ids, { borderWidth: v })} onCommit={() => update(ids, { borderWidth: table.borderWidth })} />
+        <SliderRow label="Текстийн хэмжээ" value={table.fontSize} min={8} max={40} step={1} onChange={(v) => updateLive(ids, { fontSize: v })} onCommit={() => update(ids, { fontSize: table.fontSize })} />
       </ToolbarPopover>
     </>
   )
@@ -805,12 +805,12 @@ function FrameToolbar({ frame, ids }: { frame: FrameElement; ids: string[] }) {
   return (
     <>
       <label className="cv-tbtn gap-1 !px-2.5 cursor-pointer" title="Fill frame with an image" aria-label="Fill frame with an image">
-        <Upload size={14} /> <span className="text-[12px] hidden lg:inline">Fill</span>
+        <Upload size={14} /> <span className="text-[12px] hidden lg:inline">Дүүргэлт</span>
         <input type="file" accept="image/*" className="hidden" onChange={onFill} />
       </label>
       <ToolbarPopover trigger={(open) => (
         <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Frame shape" title="Frame shape">
-          <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">Shape</span>
+          <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">Дүрс</span>
         </button>
       )}>
         <div className="text-[12px] font-bold text-white/90 mb-2">Frame shape</div>
@@ -831,7 +831,7 @@ function FrameToolbar({ frame, ids }: { frame: FrameElement; ids: string[] }) {
         </div>
         {frame.frameShape === 'rect' && (
           <div className="mt-2 border-t border-white/[0.08] pt-2">
-            <SliderRow label="Corner radius" value={frame.radius} min={0} max={Math.round(frame.width / 2)} step={1} onChange={(v) => useEditorStore.getState().updateElementsLive(ids, { radius: v })} onCommit={() => update(ids, { radius: frame.radius })} />
+            <SliderRow label="Булангийн радиус" value={frame.radius} min={0} max={Math.round(frame.width / 2)} step={1} onChange={(v) => useEditorStore.getState().updateElementsLive(ids, { radius: v })} onCommit={() => update(ids, { radius: frame.radius })} />
           </div>
         )}
       </ToolbarPopover>
@@ -861,8 +861,8 @@ function EmbedToolbar({ embed, ids }: { embed: EmbedElement; ids: string[] }) {
           aria-label="Embed URL"
         />
         <div className="flex gap-1.5 mt-2">
-          <button className="btn-cv h-8 px-3 text-[11px]" onClick={() => editingUrl.trim() && update(ids, { url: editingUrl.trim(), title: undefined })}>Apply</button>
-          <button className="h-8 px-3 text-[11px] rounded-lg border border-white/10 text-white/70 hover:bg-white/[0.07]" onClick={() => setEditingUrl(embed.url)}>Reset</button>
+          <button className="btn-cv h-8 px-3 text-[11px]" onClick={() => editingUrl.trim() && update(ids, { url: editingUrl.trim(), title: undefined })}>Хэрэглэх</button>
+          <button className="h-8 px-3 text-[11px] rounded-lg border border-white/10 text-white/70 hover:bg-white/[0.07]" onClick={() => setEditingUrl(embed.url)}>Анхны төлөвт оруулах</button>
         </div>
         <p className="text-[10px] text-white/40 mt-2 leading-relaxed">Cards open their link in Preview &amp; shared views.</p>
       </ToolbarPopover>
@@ -887,8 +887,8 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
     <ToolbarPopover
       width={252}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Position" title="Position, layer ordering & size">
-          <Move size={14} /> <span className="text-[12px] hidden lg:inline">Position</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Байрлал" title="Position, layer ordering & size">
+          <Move size={14} /> <span className="text-[12px] hidden lg:inline">Байрлал</span>
         </button>
       )}
     >
@@ -903,12 +903,12 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
       <div className="border-t border-white/[0.08] pt-2 mb-2.5">
         <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Align to page</div>
         <div className="grid grid-cols-3 gap-1">
-          <IconTile icon={<AlignVerticalJustifyStart size={15} />} label="Top" onClick={() => store.alignElements(ids, 'top')} />
-          <IconTile icon={<AlignVerticalJustifyCenter size={15} />} label="Middle" onClick={() => store.alignElements(ids, 'cy')} />
-          <IconTile icon={<AlignVerticalJustifyEnd size={15} />} label="Bottom" onClick={() => store.alignElements(ids, 'bottom')} />
-          <IconTile icon={<AlignHorizontalJustifyStart size={15} />} label="Left" onClick={() => store.alignElements(ids, 'left')} />
+          <IconTile icon={<AlignVerticalJustifyStart size={15} />} label="Дээд" onClick={() => store.alignElements(ids, 'top')} />
+          <IconTile icon={<AlignVerticalJustifyCenter size={15} />} label="Дунд" onClick={() => store.alignElements(ids, 'cy')} />
+          <IconTile icon={<AlignVerticalJustifyEnd size={15} />} label="Доод" onClick={() => store.alignElements(ids, 'bottom')} />
+          <IconTile icon={<AlignHorizontalJustifyStart size={15} />} label="Зүүн" onClick={() => store.alignElements(ids, 'left')} />
           <IconTile icon={<AlignHorizontalJustifyCenter size={15} />} label="Centre" onClick={() => store.alignElements(ids, 'cx')} />
-          <IconTile icon={<AlignHorizontalJustifyEnd size={15} />} label="Right" onClick={() => store.alignElements(ids, 'right')} />
+          <IconTile icon={<AlignHorizontalJustifyEnd size={15} />} label="Баруун" onClick={() => store.alignElements(ids, 'right')} />
         </div>
       </div>
 
@@ -940,7 +940,7 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
           <div className="grid grid-cols-3 gap-1.5">
             <NumField label="X" value={Math.round(el.x)} onCommit={(v) => store.updateElements(ids, { x: Math.round(v) })} />
             <NumField label="Y" value={Math.round(el.y)} onCommit={(v) => store.updateElements(ids, { y: Math.round(v) })} />
-            <NumField label="Rotate" value={Math.round(el.rotation)} suffix="°" onCommit={(v) => store.updateElements(ids, { rotation: ((v % 360) + 360) % 360 })} />
+            <NumField label="Эргүүлэх" value={Math.round(el.rotation)} suffix="°" onCommit={(v) => store.updateElements(ids, { rotation: ((v % 360) + 360) % 360 })} />
           </div>
         </div>
       )}
@@ -1044,16 +1044,16 @@ function ImageAdjustPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
       width={252}
       trigger={(open) => (
         <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Adjust image" title="Adjust image">
-          <Sun size={14} /> <span className="text-[12px] hidden lg:inline">Adjust</span>
+          <Sun size={14} /> <span className="text-[12px] hidden lg:inline">Тохируулах</span>
         </button>
       )}
     >
-      <SliderRow label="Brightness" value={el.brightness ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { brightness: v })} onCommit={() => update(ids, { brightness: el.brightness ?? 0 })} />
-      <SliderRow label="Contrast" value={el.contrast ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { contrast: v })} onCommit={() => update(ids, { contrast: el.contrast ?? 0 })} />
-      <SliderRow label="Saturation" value={el.saturation ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { saturation: v })} onCommit={() => update(ids, { saturation: el.saturation ?? 0 })} />
+      <SliderRow label="Гэрэлтэлт" value={el.brightness ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { brightness: v })} onCommit={() => update(ids, { brightness: el.brightness ?? 0 })} />
+      <SliderRow label="Ялгарал" value={el.contrast ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { contrast: v })} onCommit={() => update(ids, { contrast: el.contrast ?? 0 })} />
+      <SliderRow label="Өнгөний ханалт" value={el.saturation ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { saturation: v })} onCommit={() => update(ids, { saturation: el.saturation ?? 0 })} />
       <div className="flex gap-1.5 mt-1 border-t border-white/[0.08] pt-2.5">
-        <TBtn onClick={() => update(ids, { flipH: !el.flipH })} dataActive={el.flipH} title="Flip horizontal" ariaLabel="Flip horizontal"><FlipHorizontal size={14} /></TBtn>
-        <TBtn onClick={() => update(ids, { flipV: !el.flipV })} dataActive={el.flipV} title="Flip vertical" ariaLabel="Flip vertical"><FlipVertical size={14} /></TBtn>
+        <TBtn onClick={() => update(ids, { flipH: !el.flipH })} dataActive={el.flipH} title="Хэвтээ тэнхлэгээр эргүүлэх" ariaLabel="Flip horizontal"><FlipHorizontal size={14} /></TBtn>
+        <TBtn onClick={() => update(ids, { flipV: !el.flipV })} dataActive={el.flipV} title="Босоо тэнхлэгээр эргүүлэх" ariaLabel="Flip vertical"><FlipVertical size={14} /></TBtn>
         <TBtn onClick={() => update(ids, { brightness: 0, contrast: 0, saturation: 0 })} title="Reset adjustments" ariaLabel="Reset adjustments"><RotateCcw size={14} /></TBtn>
         <TBtn onClick={() => useEditorStore.getState().setPanel('uploads')} title="Replace image" ariaLabel="Replace image"><Replace size={14} /></TBtn>
       </div>
@@ -1074,8 +1074,8 @@ function ImageFilterPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
     <ToolbarPopover
       width={268}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || active !== 'none'} aria-label="Filters" title="Filters">
-          <Wand2 size={14} /> <span className="text-[12px] hidden lg:inline">Filters</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || active !== 'none'} aria-label="Шүүлтүүр" title="Шүүлтүүр">
+          <Wand2 size={14} /> <span className="text-[12px] hidden lg:inline">Шүүлтүүр</span>
         </button>
       )}
     >
@@ -1364,7 +1364,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         {chart.kind === 'bar' && (
           <div className="flex items-center gap-2 mb-2">
             <span className="text-[11px] text-white/60 w-16">Bars</span>
-            <ChartToggle label="Group" active={chart.barMode !== 'stack'} onClick={() => update(ids, { barMode: 'group' })} />
+            <ChartToggle label="Бүлэглэх" active={chart.barMode !== 'stack'} onClick={() => update(ids, { barMode: 'group' })} />
             <ChartToggle label="Stack" active={chart.barMode === 'stack'} onClick={() => update(ids, { barMode: 'stack' })} />
           </div>
         )}
@@ -1383,7 +1383,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         {chart.kind === 'line' && (
           <div className="flex items-center gap-2 mb-2">
             <span className="text-[11px] text-white/60 w-16">Line</span>
-            <ChartToggle label="Smooth" active={chart.smooth} onClick={() => update(ids, { smooth: !chart.smooth })} />
+            <ChartToggle label="Жигд" active={chart.smooth} onClick={() => update(ids, { smooth: !chart.smooth })} />
           </div>
         )}
         <div className="flex items-center gap-2 mb-2 flex-wrap">
@@ -1394,11 +1394,11 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         <div className="flex items-center gap-2 mb-2">
           <span className="text-[11px] text-white/60">Panel</span>
           <ColorMenu value={chart.fill} onChange={(c, committed) => committed ? update(ids, { fill: c }) : updateLive(ids, { fill: c })} title="Chart background" />
-          <span className="text-[11px] text-white/60 ml-2">Text</span>
-          <ColorMenu value={chart.textColor} onChange={(c, committed) => committed ? update(ids, { textColor: c }) : updateLive(ids, { textColor: c })} title="Text colour" />
+          <span className="text-[11px] text-white/60 ml-2">Текст</span>
+          <ColorMenu value={chart.textColor} onChange={(c, committed) => committed ? update(ids, { textColor: c }) : updateLive(ids, { textColor: c })} title="Текстийн өнгө" />
         </div>
         <SliderRow
-          label="Text size"
+          label="Текстийн хэмжээ"
           value={chart.fontSize}
           min={8}
           max={24}
@@ -1408,11 +1408,11 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         />
       </ToolbarPopover>
       <ToolbarPopover trigger={(open) => (
-        <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+        <button className="cv-tbtn" data-active={open} aria-label="Тунгалаг байдал" title="Тунгалаг байдал">
           <Percent size={14} />
         </button>
       )}>
-        <SliderRow label="Transparency" value={Math.round(chart.opacity * 100)} min={0} max={100} step={1}
+        <SliderRow label="Тунгалаг байдал" value={Math.round(chart.opacity * 100)} min={0} max={100} step={1}
           onChange={(v) => updateLive(ids, { opacity: v / 100 })}
           onCommit={() => update(ids, { opacity: chart.opacity })}
           format={(v) => `${100 - v}% transparent`} />

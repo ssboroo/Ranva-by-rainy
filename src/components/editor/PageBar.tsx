@@ -90,16 +90,16 @@ export function PageBar() {
                   <button
                     className="h-5 w-5 rounded bg-black/55 text-white flex items-center justify-center hover:bg-black/80"
                     onClick={() => duplicatePage(i)}
-                    title="Duplicate page"
-                    aria-label="Duplicate page"
+                    title="Хуудас хувилах"
+                    aria-label="Хуудас хувилах"
                   >
                     <Copy size={10} />
                   </button>
                   <button
                     className="h-5 w-5 rounded bg-black/55 text-white flex items-center justify-center hover:bg-red-600"
                     onClick={() => deletePage(i)}
-                    title="Delete page"
-                    aria-label="Delete page"
+                    title="Хуудас устгах"
+                    aria-label="Хуудас устгах"
                   >
                     <Trash2 size={10} />
                   </button>
@@ -112,8 +112,8 @@ export function PageBar() {
       <button
         onClick={addPage}
         className="h-9 w-9 rounded-lg border-2 border-dashed border-white/25 text-white/60 hover:border-[#02C0CC] hover:text-[#02C0CC] flex items-center justify-center shrink-0 bg-white/[0.06]"
-        title="Add page"
-        aria-label="Add page"
+        title="Хуудас нэмэх"
+        aria-label="Хуудас нэмэх"
       >
         <Plus size={16} />
       </button>
@@ -178,7 +178,7 @@ export function PageBar() {
         {resizeOpen && sizeDraft && page && (
           <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
-              Page {currentPage + 1} size
+              Хуудас {currentPage + 1} size
             </div>
             <div className="flex items-center gap-2 mb-2">
               <label className="flex items-center gap-1.5 flex-1">
@@ -225,7 +225,7 @@ export function PageBar() {
                 className="flex-1 h-8 rounded-lg bg-[#02C0CC] text-[#0B0C10] text-xs font-semibold flex items-center justify-center gap-1 hover:bg-[#02C0CC]/85"
                 data-testid="page-size-apply"
               >
-                <Check size={13} /> Apply
+                <Check size={13} /> Хэрэглэх
               </button>
               {page.width || page.height ? (
                 <button
@@ -233,7 +233,7 @@ export function PageBar() {
                   className="h-8 px-2.5 rounded-lg border border-white/15 text-white/60 text-xs flex items-center gap-1 hover:border-white/35"
                   title="Back to the design size"
                 >
-                  <RotateCcw size={12} /> Reset
+                  <RotateCcw size={12} /> Анхны төлөвт оруулах
                 </button>
               ) : null}
             </div>

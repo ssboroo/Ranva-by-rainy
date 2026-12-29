@@ -81,19 +81,19 @@ const GRAPHIC_GROUPS: { name: string; ids: string[] }[] = [
 const TABLE_STYLES: { id: TableStyle; label: string; swatch: React.CSSProperties }[] = [
   { id: 'classic', label: 'Classic', swatch: { background: '#FFFFFF', border: '1px solid #E0E1E6' } },
   { id: 'minimal', label: 'Minimal', swatch: { background: '#FFFFFF', borderTop: '2px solid #7630D7' } },
-  { id: 'bold', label: 'Bold', swatch: { background: '#F6F2FC', border: '2px solid #7630D7' } },
+  { id: 'bold', label: 'Тод', swatch: { background: '#F6F2FC', border: '2px solid #7630D7' } },
   { id: 'soft', label: 'Soft', swatch: { background: '#F2FBFC', border: '1px solid #02C0CC' } },
 ]
 
 /** v0.11.3: category strip config — one source of truth so every tab shares metrics. */
 const CATEGORY_TABS = [
-  { value: 'shapes', label: 'Shapes' },
-  { value: 'lines', label: 'Lines' },
-  { value: 'graphics', label: 'Graphics' },
-  { value: 'stickers', label: 'Stickers' },
-  { value: 'charts', label: 'Charts' },
-  { value: 'tables', label: 'Tables' },
-  { value: 'frames', label: 'Frames' },
+  { value: 'shapes', label: 'Дүрсүүд' },
+  { value: 'lines', label: 'Шугам' },
+  { value: 'graphics', label: 'График' },
+  { value: 'stickers', label: 'Стикер' },
+  { value: 'charts', label: 'Диаграмм' },
+  { value: 'tables', label: 'Хүснэгт' },
+  { value: 'frames', label: 'Хүрээ' },
   { value: 'embeds', label: 'Embeds' },
 ] as const
 
@@ -173,7 +173,7 @@ export function ElementsPanel() {
   return (
     <Tabs value={tab} onValueChange={setTab} className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
-        <h3 className="font-bold text-sm">Elements</h3>
+        <h3 className="font-bold text-sm">Элементүүд</h3>
         <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mt-2.5">
           <Search size={13} className="text-white/40 shrink-0" />
           <input
@@ -374,7 +374,7 @@ export function ElementsPanel() {
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
           Drop an upload or photo onto a frame to fill it — the image is clipped to the shape.
         </p>
-        <SectionTitle>Shapes</SectionTitle>
+        <SectionTitle>Дүрсүүд</SectionTitle>
         <div className="grid grid-cols-3 gap-2">
           {FRAME_SHAPES.map((fs) => (
             <ShapeTile key={fs} label={fs === 'rect' ? 'Rectangle' : fs === 'ellipse' ? 'Ellipse' : fs === 'triangle' ? 'Triangle' : fs === 'hexagon' ? 'Hexagon' : 'Circle'} onClick={() => addFrame(fs)}>
@@ -436,7 +436,7 @@ function EmbedComposer() {
             }
           }}
         >
-          Add
+          Нэмэх
         </button>
       </div>
       <div className="grid grid-cols-2 gap-2 mt-4">

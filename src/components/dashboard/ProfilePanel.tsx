@@ -74,11 +74,11 @@ const API_SCOPE_OPTIONS = [
 ] as const
 
 const SLOT_OPTIONS = [
-  { id: 'text', label: 'Text', icon: Bot, hint: 'Magic Write, Assistant, Translate, Plan, Notes, Theme' },
+  { id: 'text', label: 'Текст', icon: Bot, hint: 'Magic Write, Assistant, Translate, Plan, Notes, Theme' },
   { id: 'vision', label: 'Vision', icon: Eye, hint: 'Alt text, Magic Layers' },
-  { id: 'image', label: 'Image', icon: ImageIcon, hint: 'Image generation' },
+  { id: 'image', label: 'Зураг', icon: ImageIcon, hint: 'Image generation' },
   { id: 'imageEdit', label: 'Image edit', icon: PenLine, hint: 'Magic Eraser / Enhance' },
-  { id: 'video', label: 'Video', icon: Clapperboard, hint: 'Text-to-video' },
+  { id: 'video', label: 'Видео', icon: Clapperboard, hint: 'Text-to-video' },
 ] as const
 
 const EMPTY_FORM = {
@@ -342,7 +342,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
           {providers === null ? (
             <div className="flex items-center justify-center gap-2 py-8 text-white/50 text-sm">
-              <Loader2 size={15} className="animate-spin" /> Loading…
+              <Loader2 size={15} className="animate-spin" /> Ачаалж байна…
             </div>
           ) : loadError ? (
             <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-[13px] text-red-200">
@@ -367,10 +367,10 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                       <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Test connection" disabled={testingId === p.id} onClick={() => void test(p)}>
                         {testingId === p.id ? <Loader2 size={14} className="animate-spin" /> : <PlugZap size={14} />}
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Edit" onClick={() => openEdit(p)}>
+                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Засах" onClick={() => openEdit(p)}>
                         <Pencil size={14} />
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-red-300" title="Remove" onClick={() => void remove(p)}>
+                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-red-300" title="Хасах" onClick={() => void remove(p)}>
                         <Trash2 size={14} />
                       </Button>
                     </div>
@@ -477,7 +477,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               )}
               <div className="flex items-center justify-end gap-2 pt-1">
                 <Button size="sm" variant="ghost" className="h-8 text-white/70" onClick={() => setFormOpen(false)}>
-                  Cancel
+                  Цуцлах
                 </Button>
                 <Button size="sm" className="btn-cv h-8 gap-1.5" disabled={saving || !form.label.trim() || !form.baseUrl.trim() || (!editing && !form.apiKey)} onClick={() => void save()}>
                   {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {editing ? 'Save changes' : 'Save provider'}
@@ -561,7 +561,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               </div>
               <div className="flex items-center justify-end gap-2 pt-1">
                 <Button size="sm" variant="ghost" className="h-8 text-white/70" onClick={() => setKeyFormOpen(false)}>
-                  Cancel
+                  Цуцлах
                 </Button>
                 <Button size="sm" className="btn-cv h-8 gap-1.5" disabled={keySaving || !keyLabel.trim() || keyScopes.length === 0} onClick={() => void createKey()}>
                   {keySaving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Create key
@@ -572,7 +572,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
           {apiKeys === null ? (
             <div className="flex items-center justify-center gap-2 py-6 text-white/50 text-sm">
-              <Loader2 size={15} className="animate-spin" /> Loading…
+              <Loader2 size={15} className="animate-spin" /> Ачаалж байна…
             </div>
           ) : apiKeys.length === 0 ? (
             <div className="text-center py-6 text-white/45 text-[13px]">No API keys yet.</div>

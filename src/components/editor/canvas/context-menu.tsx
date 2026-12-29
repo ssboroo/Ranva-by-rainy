@@ -95,36 +95,36 @@ export function CanvasContextMenu({ state, onClose }: { state: ContextMenuState;
     : undefined
 
   const elementItems: Item[] = [
-    { label: 'Copy', icon: Copy, kbd: 'Ctrl+C', onSelect: () => store.copySelection() },
-    { label: 'Cut', icon: Scissors, kbd: 'Ctrl+X', onSelect: () => { store.cutSelection() } },
-    { label: 'Duplicate', icon: CopyPlus, kbd: 'Ctrl+D', onSelect: () => store.duplicateSelection() },
-    ...(singleImage ? [{ label: 'Crop image', icon: Crop, onSelect: () => store.openCrop(singleImage.id) }] : []),
+    { label: 'Хуулах', icon: Copy, kbd: 'Ctrl+C', onSelect: () => store.copySelection() },
+    { label: 'Хайчлах', icon: Scissors, kbd: 'Ctrl+X', onSelect: () => { store.cutSelection() } },
+    { label: 'Хувилах', icon: CopyPlus, kbd: 'Ctrl+D', onSelect: () => store.duplicateSelection() },
+    ...(singleImage ? [{ label: 'Зураг тайрах', icon: Crop, onSelect: () => store.openCrop(singleImage.id) }] : []),
     Sep as unknown as Item,
-    { label: 'Bring to front', icon: BringToFront, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'front')) },
-    { label: 'Bring forward', icon: ArrowUpToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'up')) },
-    { label: 'Send backward', icon: ArrowDownToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'down')) },
-    { label: 'Send to back', icon: SendToBack, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'back')) },
+    { label: 'Хамгийн урд гаргах', icon: BringToFront, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'front')) },
+    { label: 'Урагшлуулах', icon: ArrowUpToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'up')) },
+    { label: 'Хойшлуулах', icon: ArrowDownToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'down')) },
+    { label: 'Хамгийн ард оруулах', icon: SendToBack, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'back')) },
     Sep as unknown as Item,
-    { label: 'Group', icon: Group, kbd: 'Ctrl+G', disabled: !canGroup, onSelect: () => store.groupSelection() },
-    { label: 'Ungroup', icon: Ungroup, kbd: 'Ctrl+Shift+G', disabled: !canUngroup, onSelect: () => store.ungroupSelection() },
+    { label: 'Бүлэглэх', icon: Group, kbd: 'Ctrl+G', disabled: !canGroup, onSelect: () => store.groupSelection() },
+    { label: 'Бүлэг задлах', icon: Ungroup, kbd: 'Ctrl+Shift+G', disabled: !canUngroup, onSelect: () => store.ungroupSelection() },
     { label: hasLocked ? 'Unlock' : 'Lock', icon: hasLocked ? Unlock : Lock, kbd: 'Ctrl+L', onSelect: () => store.setLock(selectedIds, !hasLocked) },
     { label: anyHidden ? 'Show' : 'Hide', icon: anyHidden ? Eye : EyeOff, onSelect: () => store.setVisible(selectedIds, anyHidden) },
     Sep as unknown as Item,
-    { label: 'Delete', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deleteSelection() },
+    { label: 'Устгах', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deleteSelection() },
   ]
 
   const pageItems: Item[] = [
-    { label: 'Paste', icon: ClipboardPaste, kbd: 'Ctrl+V', onSelect: () => store.pasteClipboard() },
-    { label: 'Select all', icon: MousePointerClick, kbd: 'Ctrl+A', onSelect: () => store.setSelection(store.pages[store.currentPage].elements.filter((e) => !e.locked).map((e) => e.id)) },
+    { label: 'Буулгах', icon: ClipboardPaste, kbd: 'Ctrl+V', onSelect: () => store.pasteClipboard() },
+    { label: 'Бүгдийг сонгох', icon: MousePointerClick, kbd: 'Ctrl+A', onSelect: () => store.setSelection(store.pages[store.currentPage].elements.filter((e) => !e.locked).map((e) => e.id)) },
     ...(pageGuidesCount > 0
       ? [{ label: `Clear guides (${pageGuidesCount})`, icon: Ruler, onSelect: () => store.clearManualGuides() }]
       : []),
     Sep as unknown as Item,
-    { label: 'Add page', icon: FilePlus2, onSelect: () => store.addPage() },
-    { label: 'Duplicate page', icon: SquareStack, onSelect: () => store.duplicatePage(store.currentPage) },
+    { label: 'Хуудас нэмэх', icon: FilePlus2, onSelect: () => store.addPage() },
+    { label: 'Хуудас хувилах', icon: SquareStack, onSelect: () => store.duplicatePage(store.currentPage) },
     { label: 'Page background', icon: Palette, onSelect: () => store.setPanel('background') },
     Sep as unknown as Item,
-    { label: 'Delete page', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deletePage(store.currentPage) },
+    { label: 'Хуудас устгах', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deletePage(store.currentPage) },
   ]
 
   const items = state.kind === 'element' ? elementItems : pageItems

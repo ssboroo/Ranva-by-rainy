@@ -117,7 +117,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
             </div>
             <div className="space-y-1.5">
               <label htmlFor="cv-auth-password" className="text-[12px] font-medium text-white/70">
-                Password
+                Нууц үг
               </label>
               <div className="relative">
                 <Input

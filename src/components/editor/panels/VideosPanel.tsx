@@ -130,7 +130,7 @@ export function VideosPanel() {
 
   return (
     <PanelShell
-      title="Videos"
+      title="Видео"
       subtitle={providers.length > 0 ? `Search free stock videos from ${providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' & ')}` : 'Search free stock videos'}
       searchPlaceholder="Search stock videos (e.g. ocean, city, coffee)"
       searchValue={query}

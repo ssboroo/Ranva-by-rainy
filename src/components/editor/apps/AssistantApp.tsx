@@ -973,7 +973,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                   </span>
                 )}
                 <button onClick={stop} className="ml-auto flex items-center gap-1 px-2 h-6 rounded-full bg-red-500/15 text-red-300 text-[10.5px] font-semibold hover:bg-red-500/25 transition-colors">
-                  <Square size={9} /> Stop
+                  <Square size={9} /> Зогсоох
                 </button>
               </div>
             </div>

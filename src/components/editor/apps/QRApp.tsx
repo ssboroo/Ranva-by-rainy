@@ -62,7 +62,7 @@ export function QRApp({ onClose }: AppPanelProps) {
       />
       <div className="grid grid-cols-2 gap-2 mb-3">
         <div>
-          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Size</label>
+          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Хэмжээ</label>
           <select
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
@@ -75,7 +75,7 @@ export function QRApp({ onClose }: AppPanelProps) {
           </select>
         </div>
         <div>
-          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Colour</label>
+          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Өнгө</label>
           <input
             type="color"
             value={dark}

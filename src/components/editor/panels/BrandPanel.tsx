@@ -247,7 +247,7 @@ export function BrandPanel() {
   }
 
   return (
-    <PanelShell title="Brand" subtitle="Your colours, fonts, palettes & logos.">
+    <PanelShell title="Брэнд" subtitle="Your colours, fonts, palettes & logos.">
       {/* v0.17 (Wave 2): server-side kit selector + sync state */}
       <div className="mt-2 flex items-center gap-2">
         <select
@@ -438,7 +438,7 @@ export function BrandPanel() {
           aria-label="Upload logo"
         >
           <Plus size={16} />
-          <span className="text-[9px] mt-1">Logo</span>
+          <span className="text-[9px] mt-1">Лого</span>
         </button>
         <input
           ref={logoInputRef}
@@ -507,7 +507,7 @@ function FontRow({ label, font, onChange, onApply }: { label: string; font: stri
         onClick={onApply}
         title={`Apply as ${label.toLowerCase()} font`}
       >
-        <Plus size={13} /> Apply
+        <Plus size={13} /> Хэрэглэх
       </button>
     </div>
   )

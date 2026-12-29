@@ -94,7 +94,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold flex items-center gap-2">
-            <Wand2 size={17} className="text-[#02C0CC]" /> Magic Resize
+            <Wand2 size={17} className="text-[#02C0CC]" /> Ухаалгаар хэмжээг өөрчлөх
           </DialogTitle>
           <DialogDescription className="text-white/60">
             Resize this design for every channel. Pick sizes, then copy & resize — your elements are
@@ -146,11 +146,11 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           ))}
 
           <div>
-            <h3 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Custom size</h3>
+            <h3 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Хэмжээ тохируулах</h3>
             <div className="flex items-center gap-2">
               <Input
                 type="number"
-                placeholder="Width"
+                placeholder="Өргөн"
                 value={custom.w}
                 onChange={(e) => setCustom((c) => ({ ...c, w: e.target.value }))}
                 className="bg-white/5 border-white/10 text-white h-10 [color-scheme:dark]"
@@ -159,14 +159,14 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               <span className="text-white/40">×</span>
               <Input
                 type="number"
-                placeholder="Height"
+                placeholder="Өндөр"
                 value={custom.h}
                 onChange={(e) => setCustom((c) => ({ ...c, h: e.target.value }))}
                 className="bg-white/5 border-white/10 text-white h-10 [color-scheme:dark]"
                 aria-label="Custom height"
               />
               <Button className="btn-cv h-10 px-4 shrink-0" onClick={applyCustom}>
-                Resize
+                Хэмжээ өөрчлөх
               </Button>
             </div>
           </div>

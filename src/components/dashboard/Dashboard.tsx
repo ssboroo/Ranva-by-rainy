@@ -99,7 +99,7 @@ import { useIsMobile } from '@/hooks/use-mobile'
 const PROJECTS_FIRST_KEY = 'canvix-dashboard-projects-first'
 
 /**
- * "Show projects first" as an external store for useSyncExternalStore —
+ * "Төслүүдийг эхэнд харуулах" as an external store for useSyncExternalStore —
  * the React pattern for state owned by the platform instead of React.
  * localStorage is the source of truth: the toggle writes it and pings
  * the subscribers, and a cross-tab change arrives as a 'storage' event.
@@ -163,7 +163,7 @@ const PRESET_ICONS = [Instagram, Instagram, Presentation, Printer, BadgeCheck, V
  *  180 px stub — the stub's height had nothing to do with the real
  *  card (a 1080×1920 story card is ~2× taller than it in a 6-col
  *  grid), so previews mounting during a scroll grew the template
- *  grid by ~1 000 px and moved the "Projects" scroll target below
+ *  grid by ~1 000 px and moved the "Төслүүд" scroll target below
  *  where the smooth scroll had already aimed. With the ratio-reserved
  *  placeholder (and the card's text rows living OUTSIDE the lazy
  *  boundary), a card's height is identical before and after mount. */
@@ -244,7 +244,7 @@ export function Dashboard() {
   const goLanding = useAppStore((s) => s.goLanding)
   const openEditor = useAppStore((s) => s.openEditor)
   const loadEditorDesign = useEditorStore((s) => s.loadDesign)
-  // v0.14 (D6): folder organization — activeFolder null = "All designs"
+  // v0.14 (D6): folder organization — activeFolder null = "Бүх дизайн"
   // (the root, the pre-v0.14 view). The designs hook refetches on switch.
   const [activeFolder, setActiveFolder] = useState<string | null>(null)
   const { designs, loading, refresh, dbIssue, hasMore, loadMore } = useDesigns(activeFolder)
@@ -349,7 +349,7 @@ export function Dashboard() {
       await Promise.all([refresh(), refreshTrash()])
       toast({ title: `“${name}” restored` })
     } catch {
-      toast({ title: 'Could not restore', variant: 'destructive' })
+      toast({ title: 'Сэргээж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -359,7 +359,7 @@ export function Dashboard() {
       await refreshTrash()
       toast({ title: `“${name}” deleted forever` })
     } catch {
-      toast({ title: 'Could not delete', variant: 'destructive' })
+      toast({ title: 'Устгаж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -398,7 +398,7 @@ export function Dashboard() {
     setCreating(true)
     try {
       const record = await createDesign({
-        name: name ?? 'Untitled design',
+        name: name ?? 'Нэргүй дизайн',
         width: w,
         height: h,
         pages: newBlankPages(),
@@ -446,7 +446,7 @@ export function Dashboard() {
       openEditor(record)
       loadEditorDesign(record)
     } catch {
-      toast({ title: 'Could not open design', variant: 'destructive' })
+      toast({ title: 'Дизайныг нээж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -458,9 +458,9 @@ export function Dashboard() {
         d.folderId && (folders ?? []).some((f) => f.id === d.folderId) ? d.folderId : null
       await duplicateDesign(d.id, mineFolder)
       await Promise.all([refresh(), refreshFolders()])
-      toast({ title: 'Design duplicated' })
+      toast({ title: 'Дизайныг хувиллаа' })
     } catch {
-      toast({ title: 'Could not duplicate', variant: 'destructive' })
+      toast({ title: 'Хувилж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -469,9 +469,9 @@ export function Dashboard() {
     try {
       await deleteDesign(id)
       await refresh()
-      toast({ title: 'Design deleted' })
+      toast({ title: 'Дизайныг устгалаа' })
     } catch {
-      toast({ title: 'Could not delete', variant: 'destructive' })
+      toast({ title: 'Устгаж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -484,7 +484,7 @@ export function Dashboard() {
       await renameDesign(target.id, renameValue.trim())
       await refresh()
     } catch {
-      toast({ title: 'Could not rename', variant: 'destructive' })
+      toast({ title: 'Нэрийг сольж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -513,7 +513,7 @@ export function Dashboard() {
       } else {
         await renameFolder(dialog.id, name)
         await refreshFolders()
-        toast({ title: 'Folder renamed' })
+        toast({ title: 'Хавтасны нэрийг солилоо' })
       }
     } catch (error) {
       apiErrorToast(error, 'Could not save the folder')
@@ -556,17 +556,17 @@ export function Dashboard() {
         <button
           onClick={() => setCustomOpen(true)}
           className="h-9 w-9 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-lg shadow-[#7630D7]/40 transition-colors"
-          aria-label="Create a design"
-          title="Create a design"
+          aria-label="Дизайн үүсгэх"
+          title="Дизайн үүсгэх"
         >
           <Plus size={20} />
         </button>
         <div className="h-3" />
         {[
-          { label: 'Home', icon: LayoutGrid, active: true },
-          { label: 'Templates', icon: LayoutTemplate, target: 'templates' },
-          { label: 'Projects', icon: FolderOpen, target: 'recents' },
-          { label: 'Brand', icon: BookMarked, target: 'brand' },
+          { label: 'Нүүр', icon: LayoutGrid, active: true },
+          { label: 'Бэлэн загвар', icon: LayoutTemplate, target: 'templates' },
+          { label: 'Төслүүд', icon: FolderOpen, target: 'recents' },
+          { label: 'Брэнд', icon: BookMarked, target: 'brand' },
         ].map((item) => (
           <button
             key={item.label}
@@ -587,8 +587,8 @@ export function Dashboard() {
             <a
               href="/admin"
               className="w-9 h-9 rounded-full text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
-              aria-label="Admin console"
-              title="Admin console"
+              aria-label="Удирдлагын самбар"
+              title="Удирдлагын самбар"
             >
               <Shield size={18} />
             </a>
@@ -606,8 +606,8 @@ export function Dashboard() {
           <button
             onClick={goLanding}
             className="h-9 w-9 rounded-full cv-topbar-gradient text-white text-[13px] font-bold flex items-center justify-center"
-            aria-label="About Canvix"
-            title="About Canvix"
+            aria-label="Ranva-ийн тухай"
+            title="Ranva-ийн тухай"
           >
             C
           </button>
@@ -618,7 +618,7 @@ export function Dashboard() {
       {/* ── Header ── */}
       <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#1F142E]/90 backdrop-blur-lg">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center gap-3">
-          <button onClick={goLanding} aria-label="Canvix home" className="shrink-0 md:hidden">
+          <button onClick={goLanding} aria-label="Ranva нүүр" className="shrink-0 md:hidden">
             <Logo size={26} />
           </button>
           <div className="relative flex-1 max-w-md">
@@ -626,9 +626,9 @@ export function Dashboard() {
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search your designs"
+              placeholder="Өөрийн дизайнаас хайх"
               className="pl-10 h-10 rounded-full bg-white/[0.06] border-white/10 text-white placeholder:text-white/35 focus-visible:ring-[#7630D7]/50 focus-visible:border-[#7630D7]/60"
-              aria-label="Search designs"
+              aria-label="Дизайн хайх"
             />
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -637,14 +637,14 @@ export function Dashboard() {
               className="btn-cv rounded-full px-4 gap-1.5 h-10"
               onClick={() => setCustomOpen(true)}
             >
-              <Plus size={16} /> <span className="hidden sm:inline">Custom size</span>
+              <Plus size={16} /> <span className="hidden sm:inline">Хэмжээ тохируулах</span>
             </Button>
             {/* ── account area (v0.9: real accounts, free forever) ── */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   className="h-10 w-10 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#7630D7] text-white text-[13px] font-extrabold flex items-center justify-center shrink-0 hover:brightness-110 transition-all"
-                  aria-label="Account menu"
+                  aria-label="Бүртгэлийн цэс"
                   title={user ? `Signed in as ${user.username}` : 'Sign in — free forever'}
                   // v0.26 perf: warm the profile dialog's two API calls the
                   // moment the user shows intent (menu open) — the dialog
@@ -665,11 +665,11 @@ export function Dashboard() {
                   {user ? (
                     <>
                       <div className="text-[13px] font-semibold text-[#00C4CC]">@{user.username}</div>
-                      <div className="text-[11px] text-white/45">Your designs are private to your account</div>
+                      <div className="text-[11px] text-white/45">Таны дизайныг зөвхөн та харна</div>
                     </>
                   ) : (
                     <>
-                      <div className="text-[13px] font-semibold">You are browsing anonymously</div>
+                      <div className="text-[13px] font-semibold">Та зочноор үзэж байна</div>
                       <div className="text-[11px] text-white/45">Free account — keep your designs yours</div>
                     </>
                   )}
@@ -723,31 +723,31 @@ export function Dashboard() {
                       </DropdownMenuItem>
                     )}
                     <DropdownMenuItem className="gap-2" onClick={() => setProfileOpen(true)}>
-                      <UserRound size={14} /> Profile &amp; AI keys
+                      <UserRound size={14} /> Хувийн мэдээлэл ба AI түлхүүр
                     </DropdownMenuItem>
                     <DropdownMenuItem className="gap-2" onClick={() => void logout().then(() => { void refreshAuth(); void refresh() })}>
-                      <LogOut size={14} /> Sign out
+                      <LogOut size={14} /> Гарах
                     </DropdownMenuItem>
                   </>
                 ) : (
                   <>
                     <DropdownMenuItem className="gap-2" onClick={() => { setAuthMode('login'); setAuthOpen(true) }}>
-                      <LogIn size={14} /> Sign in
+                      <LogIn size={14} /> Нэвтрэх
                     </DropdownMenuItem>
                     <DropdownMenuItem className="gap-2" onClick={() => { setAuthMode('register'); setAuthOpen(true) }}>
-                      <LogIn size={14} /> Create a free account
+                      <LogIn size={14} /> Үнэгүй бүртгүүлэх
                     </DropdownMenuItem>
                   </>
                 )}
                 <div className="my-1 border-t border-white/[0.07]" />
                 <DropdownMenuCheckboxItem checked={projectsFirst} onCheckedChange={writeProjectsFirst}>
-                  Show projects first
+                  Төслүүдийг эхэнд харуулах
                 </DropdownMenuCheckboxItem>
                 <DropdownMenuItem className="gap-2" onClick={() => setHelpOpen(true)}>
-                  <CircleHelp size={14} /> Help &amp; shortcuts
+                  <CircleHelp size={14} /> Тусламж ба товчлуурын хослол
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" onClick={goLanding}>
-                  <Info size={14} /> About Canvix
+                  <Info size={14} /> Ranva-ийн тухай
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" asChild>
                   <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
@@ -756,7 +756,7 @@ export function Dashboard() {
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" asChild>
                   <a href="https://github.com/mir-ashiq/canvix/stargazers" target="_blank" rel="noreferrer">
-                    <Heart size={14} /> Star the project
+                    <Heart size={14} /> Төсөлд од өгөх
                   </a>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -769,9 +769,9 @@ export function Dashboard() {
         {/* ── Hero — canva “What will you design today?” ── */}
         <section className="pt-8 pb-2">
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">
-            What will you <span className="text-brand-gradient">design</span> today?
+            Өнөөдөр та юу <span className="text-brand-gradient">бүтээх вэ?</span>
           </h1>
-          <p className="mt-2 text-center text-sm text-white/50">Free, open-source, and yours forever.</p>
+          <p className="mt-2 text-center text-sm text-white/50">Үнэгүй, нээлттэй эхтэй. Та үргэлжлүүлэн ашиглах эрхтэй.</p>
         </section>
 
         {sectionOrder.map((section) => section === 'discovery' ? (
@@ -779,7 +779,7 @@ export function Dashboard() {
             {/* ── Start a new design ── */}
             <section className={projectsFirst ? 'pt-12' : 'pt-6'}>
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold">Start a new design</h2>
+                <h2 className="text-xl font-bold">Шинэ дизайн эхлүүлэх</h2>
               </div>
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-3">
                 {PRESET_SIZES.map((preset, i) => {
@@ -804,12 +804,12 @@ export function Dashboard() {
                   onClick={() => { setSizesOpen(true); setSizeQuery('') }}
                   disabled={creating}
                   className="group flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/20 bg-transparent p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
-                  aria-label="Browse all design sizes"
+                  aria-label="Бүх хэмжээг харах"
                 >
                   <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#A78BFA] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Maximize size={19} />
                   </span>
-                  <span className="text-[13px] font-semibold text-center leading-tight">More sizes</span>
+                  <span className="text-[13px] font-semibold text-center leading-tight">Бусад хэмжээ</span>
                   <span className="text-[11px] text-white/40">60+ presets</span>
                 </button>
               </div>
@@ -818,7 +818,7 @@ export function Dashboard() {
             {/* ── Templates ── */}
             <section id="cv-templates" className="pt-12 scroll-mt-20">
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <h2 className="text-xl font-bold">Templates</h2>
+                <h2 className="text-xl font-bold">Бэлэн загвар</h2>
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     onClick={() => setCategory('all')}
@@ -829,7 +829,7 @@ export function Dashboard() {
                         : 'bg-transparent border-white/12 text-white/60 hover:border-white/30 hover:text-white'
                     )}
                   >
-                    <LayoutGrid size={14} /> All
+                    <LayoutGrid size={14} /> Бүгд
                   </button>
                   {TEMPLATE_CATEGORIES.map((c) => {
                     const Icon = CATEGORY_ICONS[c.id] ?? LayoutGrid
@@ -898,7 +898,7 @@ export function Dashboard() {
 
             {/* ── Brand kit ── */}
             <section id="cv-brand" className="pt-12 scroll-mt-20">
-              <h2 className="text-xl font-bold">Brand kit</h2>
+              <h2 className="text-xl font-bold">Брэндийн багц</h2>
               <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
                 <div className="flex gap-2">
                   {(['#7630D7', '#02C0CC', '#FF5C8A', '#1F142E', '#FFD166'] as const).map((c) => (
@@ -918,7 +918,7 @@ export function Dashboard() {
                     else toast({ title: 'Open a design first, then click the Brand tab' })
                   }}
                 >
-                  Open editor
+                  Засварлагч нээх
                 </Button>
               </div>
             </section>
@@ -935,7 +935,7 @@ export function Dashboard() {
                 <div className="text-sm">
                   <p className="font-semibold text-amber-200">Database needs attention</p>
                   <p className="text-white/70 mt-1">
-                    Designs and templates can’t be saved until the database is set up on this host.
+                    Өгөгдлийн санг тохируулсны дараа дизайн, загвар хадгалах боломжтой.
                     Run <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">npm run db:setup</code> in the project
                     (migrations + template seed), then reload. Full diagnosis:{' '}
                     <a href="/api/health" target="_blank" rel="noreferrer" className="underline text-amber-200 hover:text-amber-100">
@@ -951,11 +951,11 @@ export function Dashboard() {
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <h2 className="text-xl font-bold">
                   {activeFolder
-                    ? (folders ?? []).find((f) => f.id === activeFolder)?.name ?? 'Folder'
-                    : 'Recent designs'}
+                    ? (folders ?? []).find((f) => f.id === activeFolder)?.name ?? 'Хавтас'
+                    : 'Сүүлийн дизайнууд'}
                 </h2>
                 {/* v0.4: canva-style sort control */}
-                <div className="flex items-center gap-1 rounded-full border border-white/10 p-0.5" role="group" aria-label="Sort designs">
+                <div className="flex items-center gap-1 rounded-full border border-white/10 p-0.5" role="group" aria-label="Дизайн эрэмбэлэх">
                   {(['recent', 'name'] as const).map((mode) => (
                     <button
                       key={mode}
@@ -966,14 +966,14 @@ export function Dashboard() {
                       )}
                       aria-pressed={sort === mode}
                     >
-                      {mode === 'recent' ? 'Recent' : 'Name'}
+                      {mode === 'recent' ? 'Сүүлийнх' : 'Нэр'}
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* v0.14 (D6): folder chips — All designs + the caller's folders. */}
-              <div className="mt-3 flex items-center gap-2 flex-wrap" role="group" aria-label="Design folders">
+              <div className="mt-3 flex items-center gap-2 flex-wrap" role="group" aria-label="Дизайны хавтас">
                 <button
                   onClick={() => setActiveFolder(null)}
                   className={cn(
@@ -984,7 +984,7 @@ export function Dashboard() {
                   )}
                   aria-pressed={activeFolder === null}
                 >
-                  <LayoutGrid size={14} /> All designs
+                  <LayoutGrid size={14} /> Бүх дизайн
                 </button>
                 {(folders ?? []).map((f) => (
                   <span
@@ -1018,10 +1018,10 @@ export function Dashboard() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="start" className="w-40 bg-[#16181D] border-white/10 text-white">
                         <DropdownMenuItem onClick={() => openRenameFolder(f.id, f.name)}>
-                          <Pencil size={14} className="mr-2" /> Rename
+                          <Pencil size={14} className="mr-2" /> Нэр солих
                         </DropdownMenuItem>
                         <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => void doDeleteFolder(f.id, f.name)}>
-                          <Trash2 size={14} className="mr-2" /> Delete folder
+                          <Trash2 size={14} className="mr-2" /> Хавтас устгах
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -1030,9 +1030,9 @@ export function Dashboard() {
                 <button
                   onClick={openCreateFolder}
                   className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium border border-dashed border-white/20 text-white/50 hover:border-white/40 hover:text-white transition-colors"
-                  aria-label="New folder"
+                  aria-label="Хавтас үүсгэх"
                 >
-                  <FolderPlus size={14} /> New folder
+                  <FolderPlus size={14} /> Хавтас үүсгэх
                 </button>
               </div>
               {loading ? (
@@ -1050,7 +1050,7 @@ export function Dashboard() {
                   <div className="mx-auto h-14 w-14 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#A78BFA]">
                     {activeFolder ? <Folder size={24} /> : <Plus size={24} />}
                   </div>
-                  <p className="mt-4 font-semibold">{activeFolder ? 'This folder is empty' : 'No designs yet'}</p>
+                  <p className="mt-4 font-semibold">{activeFolder ? 'Энэ хавтас хоосон байна' : 'Одоогоор дизайн алга'}</p>
                   <p className="mt-1 text-sm text-white/45">
                     {activeFolder
                       ? 'Open a design’s ⋯ menu and “Move to folder”, or create something new — it lands here.'
@@ -1088,7 +1088,7 @@ export function Dashboard() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="w-44 bg-[#16181D] border-white/10 text-white">
                             <DropdownMenuItem onClick={() => openDesign(d.id)}>
-                              <Pencil size={14} className="mr-2" /> Open
+                              <Pencil size={14} className="mr-2" /> Нээх
                             </DropdownMenuItem>
                             {user && d.ownerId === null && d.claimable && (
                               <DropdownMenuItem
@@ -1102,23 +1102,23 @@ export function Dashboard() {
                                   }
                                 }}
                               >
-                                <FolderInput size={14} className="mr-2" /> Save to my account
+                                <FolderInput size={14} className="mr-2" /> Миний бүртгэлд хадгалах
                               </DropdownMenuItem>
                             )}
                             <DropdownMenuItem onClick={() => { setRenameTarget({ id: d.id, name: d.name }); setRenameValue(d.name) }}>
-                              <Pencil size={14} className="mr-2" /> Rename
+                              <Pencil size={14} className="mr-2" /> Нэр солих
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => void doDuplicate(d)}>
-                              <Copy size={14} className="mr-2" /> Duplicate
+                              <Copy size={14} className="mr-2" /> Хувилах
                             </DropdownMenuItem>
                             <DropdownMenuSub>
                               <DropdownMenuSubTrigger className="gap-2">
-                                <Folder size={14} /> Move to folder
+                                <Folder size={14} /> Хавтас руу зөөх
                               </DropdownMenuSubTrigger>
                               <DropdownMenuSubContent className="w-44 bg-[#16181D] border-white/10 text-white">
                                 {(folders ?? []).length === 0 ? (
                                   <DropdownMenuItem disabled>
-                                    Create a folder first — “New folder” above
+                                    Эхлээд дээрх “Хавтас үүсгэх” товчийг дарна уу
                                   </DropdownMenuItem>
                                 ) : (
                                   (folders ?? []).map((f) => (
@@ -1140,14 +1140,14 @@ export function Dashboard() {
                                   <>
                                     <DropdownMenuSeparator className="bg-white/10" />
                                     <DropdownMenuItem onClick={() => void doMoveDesign(d.id, null, d.name)}>
-                                      <FolderMinus size={14} className="mr-2" /> Remove from folder
+                                      <FolderMinus size={14} className="mr-2" /> Хавтаснаас гаргах
                                     </DropdownMenuItem>
                                   </>
                                 )}
                               </DropdownMenuSubContent>
                             </DropdownMenuSub>
                             <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => setDeleteTarget(d.id)}>
-                              <Trash2 size={14} className="mr-2" /> Delete
+                              <Trash2 size={14} className="mr-2" /> Устгах
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -1163,7 +1163,7 @@ export function Dashboard() {
                     className="rounded-full px-6 gap-2 border-white/15 text-white/80 hover:bg-white/10 hover:text-white"
                     onClick={() => void loadMore()}
                   >
-                    Load more designs
+                    Бусад дизайныг харах
                   </Button>
                 </div>
               )}
@@ -1180,7 +1180,7 @@ export function Dashboard() {
             aria-controls="trash-list"
           >
             <ChevronDown size={18} className={cn('text-white/50 transition-transform', trashOpen ? '' : '-rotate-90')} />
-            <h2 className="text-xl font-bold group-hover:text-[#A78BFA] transition-colors">Trash</h2>
+            <h2 className="text-xl font-bold group-hover:text-[#A78BFA] transition-colors">Хогийн сав</h2>
             {trash !== null && (
               <span className="text-xs text-white/40 font-medium">· {trash.length} item{trash.length === 1 ? '' : 's'}</span>
             )}
@@ -1199,7 +1199,7 @@ export function Dashboard() {
                 </div>
               ) : trash.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/12 p-8 text-center text-sm text-white/45">
-                  Trash is empty. Deleted designs land here first — nothing is lost forever.
+                  Хогийн сав хоосон байна. Устгасан дизайн эхлээд энд орно.
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -1231,7 +1231,7 @@ export function Dashboard() {
                             className="h-7 w-7 rounded-lg text-white/60 hover:bg-white/10 hover:text-white"
                             onClick={() => void doRestore(d.id, d.name)}
                             aria-label={`Restore ${d.name}`}
-                            title="Restore"
+                            title="Сэргээх"
                           >
                             <RotateCcw size={14} />
                           </Button>
@@ -1241,7 +1241,7 @@ export function Dashboard() {
                             className="h-7 w-7 rounded-lg text-white/60 hover:bg-red-500/15 hover:text-red-400"
                             onClick={() => void doDeleteForever(d.id, d.name)}
                             aria-label={`Delete ${d.name} forever`}
-                            title="Delete forever"
+                            title="Бүрмөсөн устгах"
                           >
                             <Trash2 size={14} />
                           </Button>
@@ -1279,8 +1279,8 @@ export function Dashboard() {
       <button
         onClick={() => setHelpOpen(true)}
         className="fixed bottom-5 right-5 z-50 h-12 w-12 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-xl shadow-[#7630D7]/40 transition-colors"
-        aria-label="Get help"
-        title="Get help"
+        aria-label="Тусламж авах"
+        title="Тусламж авах"
       >
         <CircleHelp size={22} />
       </button>
@@ -1290,24 +1290,24 @@ export function Dashboard() {
         <DialogContent className="rounded-[28px] sm:max-w-md bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <CircleHelp size={18} className="text-[#02C0CC]" /> Help &amp; shortcuts
+              <CircleHelp size={18} className="text-[#02C0CC]" /> Тусламж ба товчлуурын хослол
             </DialogTitle>
             <DialogDescription className="text-white/55">Everything you need to design faster.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 max-h-[60vh] overflow-y-auto cv-scroll-dark">
             <div>
-              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">Editor shortcuts</div>
+              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">Товчлуурын хослолууд</div>
               <div className="space-y-1.5">
                 {[
                   ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo'],
-                  ['Ctrl+D', 'Duplicate'],
+                  ['Ctrl+D', 'Хувилах'],
                   ['Ctrl+G / Ctrl+Shift+G', 'Group / ungroup'],
-                  ['Ctrl+A', 'Select all'],
+                  ['Ctrl+A', 'Бүгдийг сонгох'],
                   ['Ctrl+L', 'Lock / unlock'],
                   ['Ctrl+Alt+S', 'Save a version snapshot'],
                   ['Shift+R', 'Show / hide rulers'],
                   ['V', 'Select tool'],
-                  ['Delete', 'Delete selection'],
+                  ['Устгах', 'Delete selection'],
                   ['Double-click text', 'Edit text inline'],
                   ['Double-click layer', 'Rename a layer'],
                   ['Space + drag', 'Pan the canvas'],
@@ -1325,12 +1325,12 @@ export function Dashboard() {
               <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">Where things live</div>
               <ul className="text-[12px] text-white/70 space-y-1.5 leading-relaxed">
                 <li>· <b className="text-white/90">Templates / Elements / Text</b> — left rail in the editor</li>
-                <li>· <b className="text-white/90">Brand</b> — colors, palettes, fonts &amp; logos (saved locally)</li>
-                <li>· <b className="text-white/90">Apps</b> — charts, QR codes, icons, palettes &amp; placeholder text</li>
-                <li>· <b className="text-white/90">Uploads</b> — drop images onto the canvas anytime</li>
-                <li>· <b className="text-white/90">Layers</b> — rename (double-click), reorder, lock &amp; hide</li>
-                <li>· <b className="text-white/90">File menu</b> — rulers, version history &amp; downloads</li>
-                <li>· <b className="text-white/90">Crop</b> — select an image → Crop button or right-click</li>
+                <li>· <b className="text-white/90">Брэнд</b> — colors, palettes, fonts &amp; logos (saved locally)</li>
+                <li>· <b className="text-white/90">Аппууд</b> — charts, QR codes, icons, palettes &amp; placeholder text</li>
+                <li>· <b className="text-white/90">Оруулсан файл</b> — drop images onto the canvas anytime</li>
+                <li>· <b className="text-white/90">Давхарга</b> — rename (double-click), reorder, lock &amp; hide</li>
+                <li>· <b className="text-white/90">Файлын цэс</b> — rulers, version history &amp; downloads</li>
+                <li>· <b className="text-white/90">Тайрах</b> — select an image → Crop button or right-click</li>
               </ul>
             </div>
             <a
@@ -1339,7 +1339,7 @@ export function Dashboard() {
               rel="noreferrer"
               className="flex items-center gap-2 text-[12px] text-[#02C0CC] hover:underline"
             >
-              <Github size={13} /> Still stuck? Ask in GitHub discussions
+              <Github size={13} /> Асуух зүйл байвал GitHub хэлэлцүүлэгт бичээрэй
             </a>
           </div>
         </DialogContent>
@@ -1349,21 +1349,21 @@ export function Dashboard() {
       <Dialog open={customOpen} onOpenChange={setCustomOpen}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>Create a custom design</DialogTitle>
-            <DialogDescription className="text-white/55">Pick any pixel size — you can resize later.</DialogDescription>
+            <DialogTitle>Хүссэн хэмжээгээр дизайн үүсгэх</DialogTitle>
+            <DialogDescription className="text-white/55">Хэмжээг пикселээр оруулна уу. Дараа нь өөрчилж болно.</DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium" htmlFor="custom-w">Width (px)</label>
+              <label className="text-sm font-medium" htmlFor="custom-w">Өргөн (пиксел)</label>
               <Input id="custom-w" type="number" min={40} max={8000} value={customW} onChange={(e) => setCustomW(e.target.value)} className="mt-1 bg-white/[0.06] border-white/10 text-white [color-scheme:dark]" />
             </div>
             <div>
-              <label className="text-sm font-medium" htmlFor="custom-h">Height (px)</label>
+              <label className="text-sm font-medium" htmlFor="custom-h">Өндөр (пиксел)</label>
               <Input id="custom-h" type="number" min={40} max={8000} value={customH} onChange={(e) => setCustomH(e.target.value)} className="mt-1 bg-white/[0.06] border-white/10 text-white [color-scheme:dark]" />
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setCustomOpen(false)}>Cancel</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setCustomOpen(false)}>Цуцлах</Button>
             <Button
               className="btn-cv"
               onClick={() => {
@@ -1377,7 +1377,7 @@ export function Dashboard() {
                 void startBlank(w, h)
               }}
             >
-              Create
+              Үүсгэх
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1459,7 +1459,7 @@ export function Dashboard() {
               <FileSpreadsheet size={16} className="text-[#02C0CC]" /> Bulk-fill “{csvTarget?.name}”
             </DialogTitle>
             <DialogDescription className="text-white/55">
-              Upload a CSV whose header row names the fields — one design is created per data row (up to 100).
+              Эхний мөрөнд талбарын нэрсийг агуулсан CSV оруулна уу. Мөр бүрээр нэг дизайн үүсгэнэ (100 хүртэл).
             </DialogDescription>
           </DialogHeader>
 
@@ -1480,7 +1480,7 @@ export function Dashboard() {
                     setCsvText(`${header}\n${sample}\n`)
                   }}
                 >
-                  Insert a sample CSV
+                  Жишээ CSV оруулах
                 </button>
               </div>
 
@@ -1519,7 +1519,7 @@ export function Dashboard() {
 
           <DialogFooter>
             <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setCsvTarget(null)}>
-              Cancel
+              Цуцлах
             </Button>
             <Button className="btn-cv" disabled={!csvParsed?.rows.length || csvBusy} onClick={() => void generateCsvDesigns()}>
               {csvBusy ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}
@@ -1537,8 +1537,8 @@ export function Dashboard() {
           </DialogHeader>
           <Input value={renameValue} onChange={(e) => setRenameValue(e.target.value)} autoFocus onKeyDown={(e) => e.key === 'Enter' && doRename()} className="bg-white/[0.06] border-white/10 text-white" />
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setRenameTarget(null)}>Cancel</Button>
-            <Button className="btn-cv" onClick={doRename}>Save</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setRenameTarget(null)}>Цуцлах</Button>
+            <Button className="btn-cv" onClick={doRename}>Хадгалах</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1549,11 +1549,11 @@ export function Dashboard() {
           <DialogHeader>
             <DialogTitle>Delete this design?</DialogTitle>
             <DialogDescription className="text-white/55">
-              It will move to your Trash. You can restore it anytime — or delete it forever from there.
+              Хогийн сав руу зөөнө. Тэндээс хүссэн үедээ сэргээх эсвэл бүрмөсөн устгах боломжтой.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setDeleteTarget(null)}>Cancel</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setDeleteTarget(null)}>Цуцлах</Button>
             <Button variant="destructive" onClick={() => deleteTarget && doDelete(deleteTarget)}>Move to Trash</Button>
           </DialogFooter>
         </DialogContent>
@@ -1563,10 +1563,10 @@ export function Dashboard() {
       <Dialog open={!!folderDialog} onOpenChange={(open) => !open && setFolderDialog(null)}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>{folderDialog?.mode === 'rename' ? 'Rename folder' : 'New folder'}</DialogTitle>
+            <DialogTitle>{folderDialog?.mode === 'rename' ? 'Хавтасны нэр солих' : 'Хавтас үүсгэх'}</DialogTitle>
             {folderDialog?.mode === 'create' && (
               <DialogDescription className="text-white/55">
-                Folders organize your designs — deleting one never deletes the designs inside.
+                Хавтас устгахад доторх дизайн устахгүй.
               </DialogDescription>
             )}
           </DialogHeader>
@@ -1575,15 +1575,15 @@ export function Dashboard() {
             onChange={(e) => setFolderValue(e.target.value)}
             autoFocus
             maxLength={60}
-            placeholder="Folder name"
+            placeholder="Хавтасны нэр"
             onKeyDown={(e) => e.key === 'Enter' && void doFolderSubmit()}
             className="bg-white/[0.06] border-white/10 text-white"
-            aria-label="Folder name"
+            aria-label="Хавтасны нэр"
           />
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setFolderDialog(null)}>Cancel</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setFolderDialog(null)}>Цуцлах</Button>
             <Button className="btn-cv" onClick={() => void doFolderSubmit()}>
-              {folderDialog?.mode === 'rename' ? 'Save' : 'Create'}
+              {folderDialog?.mode === 'rename' ? 'Хадгалах' : 'Үүсгэх'}
             </Button>
           </DialogFooter>
         </DialogContent>

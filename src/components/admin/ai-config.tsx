@@ -80,7 +80,7 @@ function newProviderId(): string {
 }
 
 const SLOT_INFO: { key: string; label: string; hint: string; placeholder: string }[] = [
-  { key: 'text', label: 'Text', hint: 'Magic Write · Translate · Assistant', placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
+  { key: 'text', label: 'Текст', hint: 'Magic Write · Translate · Assistant', placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
   { key: 'vision', label: 'Vision', hint: 'Magic Layers — image understanding', placeholder: 'e.g. meta/llama-3.2-90b-vision-instruct' },
   { key: 'image', label: 'Image generation', hint: 'Text-to-image in the Photos panel', placeholder: 'provider default' },
   { key: 'imageEdit', label: 'Image editing', hint: 'Magic Eraser / Enhance', placeholder: 'provider default' },
@@ -89,11 +89,11 @@ const SLOT_INFO: { key: string; label: string; hint: string; placeholder: string
 ]
 
 const FEATURE_INFO: { key: string; label: string; hint: string }[] = [
-  { key: 'magicWrite', label: 'Magic Write', hint: 'AI copy suggestions in the text toolbar' },
+  { key: 'magicWrite', label: 'Ухаалаг бичвэр', hint: 'AI copy suggestions in the text toolbar' },
   { key: 'imageGeneration', label: 'Image generation', hint: 'Text-to-image in the Photos panel' },
   { key: 'imageEditing', label: 'Image editing', hint: 'Magic Eraser / Enhance on selected images' },
-  { key: 'vision', label: 'Magic Layers', hint: 'Image understanding that rebuilds layered designs' },
-  { key: 'translation', label: 'Translate', hint: 'Text translation in the text toolbar' },
+  { key: 'vision', label: 'Ухаалаг давхарга', hint: 'Image understanding that rebuilds layered designs' },
+  { key: 'translation', label: 'Орчуулах', hint: 'Text translation in the text toolbar' },
   { key: 'assistant', label: 'Assistant', hint: 'The chat assistant that edits designs' },
   { key: 'photoSearch', label: 'Photo search', hint: 'Stock photo search in the Photos panel — Pexels/Pixabay keys, not an AI provider' },
   { key: 'soundSearch', label: 'Sound search', hint: 'Stock sound search in the Audio panel — Freesound key (CC0 by default), not an AI provider' },

@@ -42,7 +42,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
       <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <History size={18} className="text-[#02C0CC]" /> Version history
+            <History size={18} className="text-[#02C0CC]" /> Хувилбарын түүх
           </DialogTitle>
           <DialogDescription className="text-white/55">
             Snapshots are stored in this browser for this design. Restoring keeps your current state on undo (Ctrl+Z).
@@ -61,7 +61,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
             aria-label="Version label"
           />
           <Button size="sm" className="btn-cv-white h-9 px-4 rounded-xl font-semibold shrink-0" onClick={save}>
-            <Save size={14} /> Save
+            <Save size={14} /> Хадгалах
           </Button>
         </div>
 
@@ -111,7 +111,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
                   toast({ title: `Restored “${v.label}”`, description: 'Ctrl+Z brings your previous state back.' })
                 }}
               >
-                <RotateCcw size={13} /> Restore
+                <RotateCcw size={13} /> Сэргээх
               </Button>
               <Button
                 variant="ghost"

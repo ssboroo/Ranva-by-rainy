@@ -26,7 +26,7 @@ const ROWS: { kind: ChartKind; icon: typeof BarChart3; desc: string }[] = [
 export function ChartsApp({ onClose }: AppPanelProps) {
   return (
     <div>
-      <AppHeader icon={BarChart3} title="Charts" onClose={onClose} />
+      <AppHeader icon={BarChart3} title="Диаграмм" onClose={onClose} />
       <p className="text-[11px] text-white/45 leading-relaxed mb-3">
         Charts are native data-bound elements — select one on the canvas and hit <span className="text-white/70">Edit data</span> in the toolbar to change labels, values and colours.
       </p>
@@ -60,7 +60,7 @@ function ChartRow({ icon: Icon, name, desc, onAdd }: { icon: typeof BarChart3; n
         <div className="text-[11px] text-white/45 truncate">{desc}</div>
       </div>
       <button className="btn-cv h-8 px-3.5 text-[11px] shrink-0" onClick={(e) => { e.stopPropagation(); onAdd() }}>
-        Add
+        Нэмэх
       </button>
     </div>
   )

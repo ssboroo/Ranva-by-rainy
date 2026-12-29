@@ -90,43 +90,43 @@ function EditorMockup() {
 const FEATURES = [
   {
     icon: Shapes,
-    title: 'Drag-and-drop editor',
-    text: 'Shapes, lines, graphics, stickers and images — move, resize and rotate everything with buttery-smooth canvas rendering.',
+    title: 'Чирж байрлуулах засварлагч',
+    text: 'Дүрс, шугам, зураг, стикерээ чирж зөөх, эргүүлэх, хэмжээг нь өөрчлөх боломжтой.',
   },
   {
     icon: Type,
-    title: 'Beautiful typography',
-    text: '369 hand-picked Google Fonts with on-demand loading, styles and pairings. Bold, italic, spacing, alignment and colors at your fingertips.',
+    title: 'Үсгийн хэвийн сонголт',
+    text: 'Google Fonts-ийн 369 үсгийн хэвээс сонгож, өнгө, зай, зэрэгцүүлэлтээ тохируулаарай.',
   },
   {
     icon: Palette,
-    title: 'Templates for everything',
-    text: 'All 366 templates are free — Instagram posts, stories, pitch decks, posters, logos and thumbnails. Start from a template, make it yours.',
+    title: 'Төрөл бүрийн загвар',
+    text: 'Instagram нийтлэл, стори, танилцуулга, постер, лого зэрэг 366 загварыг үнэгүй ашиглаарай.',
   },
   {
     icon: Layers,
-    title: 'Layers & smart guides',
-    text: 'Reorder layers, lock elements and snap things into perfect alignment with magenta smart guides.',
+    title: 'Давхарга ба ухаалаг чиглүүлэгч',
+    text: 'Давхаргын дарааллыг сольж, элементүүдийг түгжиж, чиглүүлэгч шугамаар зэрэгцүүлээрэй.',
   },
   {
     icon: Undo2,
-    title: 'Undo, redo & autosave',
-    text: 'A full history stack with keyboard shortcuts, plus automatic saving so your work is never lost.',
+    title: 'Үйлдлийн түүх ба автомат хадгалалт',
+    text: 'Товчлуурын хослолоор үйлдлээ буцаах, дахин хийх боломжтой. Өөрчлөлтийг автоматаар хадгална.',
   },
   {
     icon: Download,
-    title: 'Export anywhere',
-    text: 'PNG, JPG, WebP, SVG, PDF, PPTX, even GIF and video — crisp up to 3× resolution. No watermarks, ever.',
+    title: 'Олон форматаар хадгалах',
+    text: 'PNG, JPG, WebP, SVG, PDF, PPTX, GIF болон видео хэлбэрээр усан тэмдэггүй, гурав хүртэл дахин өндөр нягтаршилтай хадгалаарай.',
   },
   {
     icon: Smartphone,
-    title: 'Works on every device',
-    text: 'The same editor adapts from desktop workstations to tablets and phones with touch-native interactions.',
+    title: 'Бүх төхөөрөмж дээр ажиллана',
+    text: 'Компьютер, таблет, утасны дэлгэцэд тохирно. Мэдрэгчтэй дэлгэц дээр хуруугаараа засварлаж болно.',
   },
   {
     icon: Heart,
-    title: 'Free & open source',
-    text: 'MIT licensed, self-hostable, community-driven. No accounts, no paywalls, no locked premium elements.',
+    title: 'Үнэгүй, нээлттэй эхтэй',
+    text: 'MIT лицензтэй нээлттэй эхийг өөрийн сервер дээр ажиллуулж болно.',
   },
 ]
 
@@ -136,58 +136,58 @@ const FEATURES = [
 const BIG_FEATURES = [
   {
     icon: Users,
-    title: 'Real-time collaboration',
-    text: 'Invite anyone with a link and design together live — cursors, selections and edits sync instantly. No seat pricing, no viewer limits, no “upgrade to invite more editors”.',
+    title: 'Хамтдаа зэрэг засварлах',
+    text: 'Холбоосоор бусдыг уриарай. Хамтран ажиллагчдын заагч, сонголт, засвар шууд харагдана.',
     accent: 'from-[#02C0CC] to-[#0090AA]',
   },
   {
     icon: Bot,
-    title: 'AI that works for you',
-    text: 'A design-aware assistant that fixes overlaps and balances layouts automatically, background remover, magic eraser, auto-adjust and more. Bring your own API key — or run the local on-device engines with zero setup.',
+    title: 'Хиймэл оюунт туслах',
+    text: 'Давхардлыг засах, байрлал тэнцүүлэх, дэвсгэр арилгах хэрэгслүүдтэй. Төхөөрөмж дээрээ ажиллуулах эсвэл өөрийн API түлхүүрийг ашиглаарай.',
     accent: 'from-[#7630D7] to-[#9B6BFF]',
   },
   {
     icon: Server,
-    title: 'Self-host in one command',
-    text: 'Your designs live in your own Postgres. One docker compose command and the whole platform — editor, collab, templates — runs on your hardware, forever.',
+    title: 'Нэг командаар сервертээ суулгах',
+    text: 'Дизайнаа өөрийн PostgreSQL санд хадгална. Docker Compose ашиглан засварлагч, хамтын ажиллагааны үйлчилгээ, загваруудаа нэг дор ажиллуулаарай.',
     accent: 'from-[#FF5C8A] to-[#FF8A5C]',
   },
 ]
 
 const TEMPLATE_SHOWCASE = [
-  { label: 'Instagram post', from: '#FF5C8A', to: '#FFB84C', icon: Instagram, title: 'MEGA SALE' },
-  { label: 'Story', from: '#B8E986', to: '#7ED957', icon: Instagram, title: 'NEW DROP' },
-  { label: 'Presentation', from: '#FFFFFF', to: '#E8F6F7', icon: Presentation, title: 'Nimbus', dark: true },
-  { label: 'Poster', from: '#FFD166', to: '#FFC93C', icon: Printer, title: 'LIVE MUSIC', dark: true },
-  { label: 'Thumbnail', from: '#0D1117', to: '#161B22', icon: Video, title: 'TOP 10 AI' },
-  { label: 'Logo', from: '#FFFFFF', to: '#F4F5F7', icon: BadgeCheck, title: 'NOVA', dark: true },
+  { label: 'Instagram нийтлэл', from: '#FF5C8A', to: '#FFB84C', icon: Instagram, title: 'MEGA SALE' },
+  { label: 'Стори', from: '#B8E986', to: '#7ED957', icon: Instagram, title: 'NEW DROP' },
+  { label: 'Танилцуулга', from: '#FFFFFF', to: '#E8F6F7', icon: Presentation, title: 'Nimbus', dark: true },
+  { label: 'Зурагт хуудас', from: '#FFD166', to: '#FFC93C', icon: Printer, title: 'LIVE MUSIC', dark: true },
+  { label: 'Нүүр зураг', from: '#0D1117', to: '#161B22', icon: Video, title: 'TOP 10 AI' },
+  { label: 'Лого', from: '#FFFFFF', to: '#F4F5F7', icon: BadgeCheck, title: 'NOVA', dark: true },
 ]
 
 /** v0.26: short FAQ answering the questions new visitors actually ask. */
 const FAQ = [
   {
-    q: 'Is it really free? What’s the catch?',
-    a: 'Really free, MIT licensed. There is no paid tier — no watermarks, no export limits, no locked elements. The hosted instance at canvix.app is the same code you can self-host.',
+    q: 'Үнэхээр үнэгүй юу?',
+    a: 'Тийм. MIT лицензтэй. Усан тэмдэг, татах тооны хязгаар, төлбөртэй элемент байхгүй.',
   },
   {
-    q: 'Do I need an account?',
-    a: 'No. You can open the editor and start designing immediately. Accounts are free and optional — they just keep your designs private and sync-able across devices.',
+    q: 'Заавал бүртгүүлэх үү?',
+    a: 'Үгүй. Шууд дизайн хийж эхэлж болно. Бүртгүүлбэл дизайнаа хувийн горимд хадгалж, өөр төхөөрөмжөөс нэвтрэх боломжтой.',
   },
   {
-    q: 'How does the AI work without spying on me?',
-    a: 'Every AI feature has an on-device engine that runs entirely in your browser. The provider-backed engines run server-side, and you can plug in your own API key so your work never spends anyone else’s quota.',
+    q: 'Хиймэл оюун миний мэдээллийг хэрхэн ашигладаг вэ?',
+    a: 'Дотоод горимд тооцооллыг хөтөч дээр хийнэ. Гаднын үйлчилгээ сонговол серверээр дамжуулан өөрийн API түлхүүрийг ашиглаж болно.',
   },
   {
-    q: 'Can AI agents use Canvix?',
-    a: 'Yes — Canvix ships an MCP server. Connect Claude, Cursor or any MCP client to your account and let the agent create and edit designs for you, scoped to your designs only.',
+    q: 'Хиймэл оюунт агент холбож болох уу?',
+    a: 'Болно. MCP серверээр Claude, Cursor зэрэг програмыг холбож өөрийн дизайныг үүсгэж, засварлуулна.',
   },
   {
-    q: 'What formats can I export?',
-    a: 'PNG, JPG, WebP, SVG, PDF, PPTX, GIF and video — at up to 3× resolution, with no watermarks on any of them.',
+    q: 'Ямар форматаар татаж болох вэ?',
+    a: 'PNG, JPG, WebP, SVG, PDF, PPTX, GIF болон видео хэлбэрээр усан тэмдэггүй хадгална.',
   },
   {
-    q: 'How do I self-host it?',
-    a: 'git clone, one docker compose command, done. Designs are stored in your own Postgres database; everything else runs statelessly in the container.',
+    q: 'Өөрийн сервер дээр яаж ажиллуулах вэ?',
+    a: 'Эх кодыг татаж, орчны тохиргоог бөглөөд Docker Compose ашиглан ажиллуулна. Суулгах зааврыг README файлаас үзээрэй.',
   },
 ]
 
@@ -217,15 +217,15 @@ export function Landing() {
       {/* ── Nav ── */}
       <header className="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur-lg">
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between">
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Canvix home">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Ranva нүүр">
             <Logo size={30} />
           </button>
           <div className="hidden md:flex items-center gap-1 text-sm font-medium text-muted-foreground">
-            <a href="#features" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Features</a>
-            <a href="#collab" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Collaborate</a>
-            <a href="#templates" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Templates</a>
-            <a href="#faq" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">FAQ</a>
-            <a href="#opensource" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Open source</a>
+            <a href="#features" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Боломжууд</a>
+            <a href="#collab" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Хамтран ажиллах</a>
+            <a href="#templates" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Бэлэн загвар</a>
+            <a href="#faq" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Түгээмэл асуулт</a>
+            <a href="#opensource" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Нээлттэй эх</a>
           </div>
           <div className="flex items-center gap-2">
             <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
@@ -239,7 +239,7 @@ export function Landing() {
               </span>
             )}
             <Button size="sm" className="btn-brand-gradient rounded-full px-4" onClick={goDashboard}>
-              {user ? 'Back to your designs' : 'Start designing'}
+              {user ? 'Миний дизайн руу буцах' : 'Дизайн эхлүүлэх'}
             </Button>
           </div>
         </nav>
@@ -254,31 +254,31 @@ export function Landing() {
           <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full blur-3xl opacity-20 bg-[#00C4CC] animate-float" style={{ animationDelay: '2s' }} aria-hidden="true" />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-[#7D2AE8] shadow-sm animate-fade-up">
-              <Sparkles size={14} /> Free forever · No account needed · MIT licensed · Self-hostable
+              <Sparkles size={14} /> Үнэгүй · Бүртгэл шаардахгүй · MIT лицензтэй · Өөрийн серверт суулгах боломжтой
             </div>
             <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] animate-fade-up delay-100">
-              Design anything.
+              Санаагаа загвар болгоорой.
               <br />
-              <span className="text-brand-gradient">Free for everyone.</span>
+              <span className="text-brand-gradient">Хүн бүрд үнэгүй.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground animate-fade-up delay-200">
-              Canvix is the open-source design tool for social posts, presentations, posters, logos and
-              more — with real-time collaboration and AI that works for you, not against you.
+              Ranva дээр сошиал нийтлэл, танилцуулга, зурагт хуудас, лого бүтээж,
+              хиймэл оюуны тусламжтайгаар багийнхантайгаа хамт засварлаарай.
               Drag, drop, export — right in your browser, on any device.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-up delay-300">
               <Button size="lg" className="btn-brand-gradient rounded-full px-8 text-base h-12 gap-2" onClick={goDashboard}>
-                Start designing — it&apos;s free <ArrowRight size={18} />
+                Үнэгүй эхлэх <ArrowRight size={18} />
               </Button>
               <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" variant="outline" className="rounded-full px-8 text-base h-12 gap-2 w-full sm:w-auto">
-                  <Github size={18} /> Star on GitHub
+                  <Github size={18} /> GitHub дээр од өгөх
                 </Button>
               </a>
             </div>
             {/* hero proof line */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground animate-fade-up delay-300">
-              {['No credit card, ever', 'No watermarks, ever', 'Export in 8 formats', 'Runs on your server too'].map((t) => (
+              {['Банкны карт шаардахгүй', 'Усан тэмдэггүй', '8 форматаар хадгална', 'Өөрийн сервер дээр ажиллуулж болно'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5">
                   <Check size={13} className="text-[#12A594]" /> {t}
                 </span>
@@ -312,12 +312,12 @@ export function Landing() {
         <section id="collab" className="mx-auto max-w-7xl px-4 sm:px-6 py-20 sm:py-28">
           <div className="text-center">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              What the paid tools charge for,{' '}
-              <span className="text-brand-gradient">Canvix gives away</span>
+              Багаараа ажиллахад{' '}
+              <span className="text-brand-gradient">үнэ төлбөргүй</span>
             </h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-              The features that cost the most elsewhere — collaboration seats, AI credits, team
-              workspaces — are core parts of Canvix, free and open.
+              Засварлагч, хиймэл оюунт туслах, хамтын ажлын талбар
+              бүгд Ranva-д багтсан.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -340,11 +340,11 @@ export function Landing() {
         <section id="features" className="bg-[#FAFAFC] border-y border-black/5">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20 sm:py-28">
             <h2 className="text-center text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Everything you need to <span className="text-brand-gradient">create</span>
+              Дизайн хийхэд хэрэгтэй <span className="text-brand-gradient">бүх зүйл</span>
             </h2>
             <p className="mt-4 text-center text-muted-foreground max-w-2xl mx-auto">
-              A serious editor, not a toy. Canvix packs the features people actually use from
-              commercial design tools — minus the price tag.
+              Өдөр тутам ашигладаг дизайны хэрэгслүүдээ
+              нэг дороос үнэгүй ашиглаарай.
             </p>
             <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {FEATURES.map((f) => (
@@ -368,11 +368,11 @@ export function Landing() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center">
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Start from a <span className="text-brand-gradient">template</span>
+                Бэлэн загвараас <span className="text-brand-gradient">эхлэх</span>
               </h2>
               <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-                Sized and styled for every platform. Open one, tweak everything — every template is
-                free, forever.
+                Платформ бүрд тохирсон хэмжээ, загвараас сонгоод хүссэнээрээ өөрчлөөрэй.
+                Бүх загвар үнэгүй.
               </p>
             </div>
             <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -400,7 +400,7 @@ export function Landing() {
             </div>
             <div className="mt-10 text-center">
               <Button variant="outline" className="rounded-full px-6 gap-2" onClick={goDashboard}>
-                Browse all 366 templates <ArrowRight size={16} />
+                366 загварыг бүгдийг харах <ArrowRight size={16} />
               </Button>
             </div>
           </div>
@@ -410,7 +410,7 @@ export function Landing() {
         <section id="faq" className="bg-[#FAFAFC] border-y border-black/5 py-20 sm:py-28">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 className="text-center text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Questions, <span className="text-brand-gradient">answered</span>
+              Түгээмэл асуулт, <span className="text-brand-gradient">хариулт</span>
             </h2>
             <div className="mt-10 space-y-3">
               {FAQ.map((f, i) => (
@@ -425,20 +425,20 @@ export function Landing() {
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-[#7D2AE8] shadow-sm">
-                <Star size={14} /> Built in the open
+                <Star size={14} /> Нээлттэй хөгжүүлэлт
               </div>
               <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                The design tool that <span className="text-brand-gradient">belongs to you</span>
+                Таны мэдэлд байх <span className="text-brand-gradient">дизайны хэрэгсэл</span>
               </h2>
               <p className="mt-5 text-muted-foreground leading-relaxed">
-                Commercial design tools lock your creativity behind subscriptions. Canvix is
-                different — the code is on GitHub, the license is MIT, and every design you make
-                is exportable at full quality. Self-host it, fork it, improve it.
+                Эх код GitHub дээр MIT лицензтэй нээлттэй.
+                Бүтээлээ бүрэн чанараар нь татаж, программыг өөрийн серверт
+                суулгаж, хэрэгцээндээ тохируулан хөгжүүлээрэй.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
                   <Button size="lg" className="btn-brand-gradient rounded-full px-8 gap-2 h-12 w-full sm:w-auto">
-                    <Github size={18} /> View the source
+                    <Github size={18} /> Эх код үзэх
                   </Button>
                 </a>
                 <Button
@@ -447,7 +447,7 @@ export function Landing() {
                   className="rounded-full px-8 h-12 w-full sm:w-auto"
                   onClick={goDashboard}
                 >
-                  Try it now
+                  Одоо турших
                 </Button>
               </div>
             </div>
@@ -476,13 +476,13 @@ export function Landing() {
           <div className="absolute inset-0 bg-brand-gradient-soft" aria-hidden="true" />
           <div className="relative mx-auto max-w-3xl px-4 sm:px-6 py-20 sm:py-24 text-center">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Your next design is <span className="text-brand-gradient">one click away</span>
+              Дараагийн бүтээлээ <span className="text-brand-gradient">нэг товшилтоор эхлээрэй</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
-              No signup, no credit card, no watermark. Open the editor and start creating right now.
+              Бүртгэл, банкны карт шаардахгүй. Усан тэмдэггүйгээр бүтээлээ хадгалаарай.
             </p>
             <Button size="lg" className="btn-brand-gradient rounded-full px-10 text-base h-13 gap-2 mt-8 py-3.5" onClick={goDashboard}>
-              Start designing <ArrowRight size={18} />
+              Дизайн эхлүүлэх <ArrowRight size={18} />
             </Button>
           </div>
         </section>
@@ -494,7 +494,7 @@ export function Landing() {
           <div className="flex items-center gap-3">
             <Logo size={24} />
             <span className="text-sm text-muted-foreground">
-              © 2026 Canvix · MIT License
+              Ranva by Rainy · Canvix © 2026 · MIT лиценз
             </span>
           </div>
           <div className="flex items-center gap-5 text-sm text-muted-foreground">
@@ -502,8 +502,8 @@ export function Landing() {
               <Github size={15} /> GitHub
             </a>
             <a href="https://github.com/mir-ashiq/canvix#-ai--development-disclosure" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">AI Disclosure</a>
-            <a href="#features" className="hover:text-foreground transition-colors">Features</a>
-            <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
+            <a href="#features" className="hover:text-foreground transition-colors">Боломжууд</a>
+            <a href="#faq" className="hover:text-foreground transition-colors">Түгээмэл асуулт</a>
           </div>
         </div>
       </footer>

@@ -103,7 +103,7 @@ export function TemplatesPanel() {
     <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-sm">Templates</h3>
+          <h3 className="font-bold text-sm">Бэлэн загвар</h3>
           {/* v0.7: the promise — every template, free forever */}
           <span className="flex items-center gap-1 text-[10px] font-bold text-[#00E5A0] bg-[#00E5A0]/10 border border-[#00E5A0]/25 rounded-full px-2 py-0.5">
             <BadgeCheck size={11} /> 100% free forever
@@ -115,8 +115,8 @@ export function TemplatesPanel() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-            placeholder="Search templates"
-            aria-label="Search templates"
+            placeholder="Загвар хайх"
+            aria-label="Загвар хайх"
           />
           {query && (
             <button onClick={() => setQuery('')} aria-label="Clear search" className="text-white/40 hover:text-white">
@@ -126,7 +126,7 @@ export function TemplatesPanel() {
         </div>
         {/* v0.11.3: single-row swipeable chips — full-bleed scroll under the panel padding */}
         <div className="cv-tabscroll -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4">
-          {[{ id: 'all', label: 'All' }, ...TEMPLATE_CATEGORIES.map((c) => ({ id: c.id, label: c.label }))].map((c) => (
+          {[{ id: 'all', label: 'Бүгд' }, ...TEMPLATE_CATEGORIES.map((c) => ({ id: c.id, label: c.label }))].map((c) => (
             <button
               key={c.id}
               onClick={() => setCategory(c.id)}
@@ -366,7 +366,7 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
           className="w-full h-8 rounded-lg bg-[#7630D7] hover:bg-[#8b5cf6] text-white text-[11px] font-bold transition-colors"
           aria-label={`Apply ${t.name}`}
         >
-          Apply
+          Хэрэглэх
         </button>
       </div>
     </div>

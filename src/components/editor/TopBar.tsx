@@ -71,7 +71,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
 
   return (
     <header className="h-14 cv-topbar-gradient flex items-center gap-1 px-2 sm:px-3 z-40 shrink-0 shadow-[0_1px_0_rgba(0,0,0,0.15)]">
-      <Button variant="ghost" size="icon" className="rounded-full text-white hover:bg-white/15 hover:text-white shrink-0" onClick={goDashboard} aria-label="Back to home" title="Home">
+      <Button variant="ghost" size="icon" className="rounded-full text-white hover:bg-white/15 hover:text-white shrink-0" onClick={goDashboard} aria-label="Нүүр рүү буцах" title="Нүүр">
         <Home size={19} />
       </Button>
 
@@ -86,15 +86,15 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       >
         {saving ? (
           <>
-            <Loader2 size={12} className="animate-spin" /> Saving…
+            <Loader2 size={12} className="animate-spin" /> Хадгалж байна…
           </>
         ) : dirty ? (
           <>
-            <Cloud size={12} /> Unsaved
+            <Cloud size={12} /> Хадгалаагүй
           </>
         ) : savedAt ? (
           <>
-            <Check size={12} /> All changes saved
+            <Check size={12} /> Бүх өөрчлөлтийг хадгаллаа
           </>
         ) : null}
       </span>
@@ -110,44 +110,44 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       {/* File menu */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className={item} aria-label="File menu">
-            File <ChevronDown size={12} className="opacity-70" />
+          <button className={item} aria-label="Файлын цэс">
+            Файл <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-56 bg-[#16181D] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={goDashboard}>
-            <Home size={15} /> Home
+            <Home size={15} /> Нүүр
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => void onSave()}>
-            <Cloud size={15} /> Save changes
+            <Cloud size={15} /> Өөрчлөлтийг хадгалах
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setResizeOpen(true)}>
-            <Play size={15} /> Magic Resize
+            <Play size={15} /> Ухаалгаар хэмжээг өөрчлөх
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setMagicLayersOpen(true)}>
-            <Wand2 size={15} /> Magic Layers — edit a flat design
+            <Wand2 size={15} /> Зургийг давхаргад задлах
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setTranslateOpen(true)}>
-            <Languages size={15} /> Translate design…
+            <Languages size={15} /> Дизайныг орчуулах…
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={toggleRulers}>
             <Ruler size={15} /> {showRulers ? 'Hide rulers' : 'Show rulers'}
             <span className="ml-auto text-[10px] text-white/40 font-semibold">⇧R</span>
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setVersionsOpen(true)}>
-            <History size={15} /> Version history
+            <History size={15} /> Хувилбарын түүх
           </DropdownMenuItem>
           {/* v0.17 (Wave 2): save the open design as a reusable template */}
           <DropdownMenuItem className="gap-2" onClick={() => setSaveTplOpen(true)}>
-            <BookMarked size={15} /> Save as template…
+            <BookMarked size={15} /> Загвар болгон хадгалах…
           </DropdownMenuItem>
           <DropdownMenuSeparator className="bg-white/10" />
           <DropdownMenuItem className="gap-2" onClick={() => setExportOpen(true)}>
-            <Download size={15} /> Download
+            <Download size={15} /> Татах
           </DropdownMenuItem>
           <DropdownMenuSeparator className="bg-white/10" />
           <DropdownMenuItem className="gap-2" onClick={onShortcuts}>
-            Keyboard shortcuts
+            Товчлуурын хослолууд
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" asChild>
             <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
@@ -158,13 +158,13 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       </DropdownMenu>
 
       {/* Magic Layers */}
-      <button className={cn(item, 'hidden sm:flex')} onClick={() => setMagicLayersOpen(true)} aria-label="Magic Layers">
-        <Wand2 size={13} className="text-white/80" /> Magic Layers
+      <button className={cn(item, 'hidden sm:flex')} onClick={() => setMagicLayersOpen(true)} aria-label="Ухаалаг давхарга">
+        <Wand2 size={13} className="text-white/80" /> Ухаалаг давхарга
       </button>
 
       {/* Magic Resize */}
-      <button className={cn(item, 'hidden md:flex')} onClick={() => setResizeOpen(true)} aria-label="Magic Resize">
-        Magic Resize
+      <button className={cn(item, 'hidden md:flex')} onClick={() => setResizeOpen(true)} aria-label="Ухаалгаар хэмжээг өөрчлөх">
+        Ухаалгаар хэмжээг өөрчлөх
       </button>
 
       {/* Editing / Draw / Viewing mode — v0.11.6 (F3): ONE derivation
@@ -172,20 +172,20 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           drawing directly, where previously only the Tools panel could */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className={item} aria-label="Editing mode">
+          <button className={item} aria-label="Засварлах горим">
             {mode === 'viewing' ? <Eye size={13} className="text-white/80" /> : mode === 'draw' ? <Brush size={13} className="text-white/80" /> : <MousePointer2 size={13} className="text-white/80" />}
             {mode === 'viewing' ? 'Viewing' : mode === 'draw' ? 'Draw' : 'Editing'} <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-44 bg-[#16181D] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={() => { setEditingMode('editing'); setTool('select') }}>
-            <MousePointer2 size={15} /> Editing — select & edit
+            <MousePointer2 size={15} /> Засварлах — сонгох ба өөрчлөх
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => { setEditingMode('editing'); setTool('draw') }}>
-            <Brush size={15} /> Draw — freehand brush
+            <Brush size={15} /> Зурах — бийрээр чөлөөтэй зурах
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setEditingMode('viewing')}>
-            <Eye size={15} /> Viewing — read only
+            <Eye size={15} /> Зөвхөн харах
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -200,9 +200,9 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           onBlur={() => void onSave()}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
           className="text-sm font-semibold bg-transparent text-white outline-none rounded-lg px-2 py-1.5 hover:bg-white/15 focus:bg-white/20 min-w-0 w-32 sm:w-48 truncate placeholder:text-white/60"
-          aria-label="Design name"
+          aria-label="Дизайны нэр"
           maxLength={80}
-          placeholder="Untitled design"
+          placeholder="Нэргүй дизайн"
         />
       </div>
       </>
@@ -211,13 +211,13 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       <div className="ml-auto flex items-center gap-0.5 sm:gap-1 shrink-0">
         {/* v0.5: collaborators + connection status */}
         <PresenceAvatars />
-        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo (Ctrl+Z)">
+        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={undo} disabled={!canUndo} aria-label="Буцаах" title="Буцаах (Ctrl+Z)">
           <Undo2 size={17} />
         </Button>
-        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
+        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={redo} disabled={!canRedo} aria-label="Дахин хийх" title="Дахин хийх (Ctrl+Shift+Z)">
           <Redo2 size={17} />
         </Button>
-        <Button variant="ghost" size="icon" className={cn('relative rounded-lg hover:bg-white/15 hover:text-white', commentsOpen ? 'text-white bg-white/15' : 'text-white')} onClick={() => { toggleComments(); if (!commentsOpen && designId) markAllCommentsRead(designId) }} aria-label="Comments" title="Comments">
+        <Button variant="ghost" size="icon" className={cn('relative rounded-lg hover:bg-white/15 hover:text-white', commentsOpen ? 'text-white bg-white/15' : 'text-white')} onClick={() => { toggleComments(); if (!commentsOpen && designId) markAllCommentsRead(designId) }} aria-label="Сэтгэгдэл" title="Сэтгэгдэл">
           <MessageCircle size={17} className={cn(commentsOpen && 'fill-white/20')} />
           {unreadCount > 0 && (
             <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#FF5C8A] text-white text-[9px] font-bold flex items-center justify-center">
@@ -225,26 +225,26 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             </span>
           )}
         </Button>
-        <button className={cn(item, 'hidden sm:flex')} onClick={toggleAnimate} aria-label="Animate">
-          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> Animate
+        <button className={cn(item, 'hidden sm:flex')} onClick={toggleAnimate} aria-label="Хөдөлгөөн оруулах">
+          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> Хөдөлгөөн оруулах
         </button>
-        <button className={cn(item, 'hidden sm:flex')} onClick={() => setPreviewOpen(true)} aria-label="Preview design">
-          <Play size={14} /> Preview
+        <button className={cn(item, 'hidden sm:flex')} onClick={() => setPreviewOpen(true)} aria-label="Урьдчилан харах">
+          <Play size={14} /> Урьдчилан харах
         </button>
         {/* v0.18 (Wave 3): present with speaker notes */}
         <button
           className={cn(item, 'hidden md:flex')}
           onClick={() => useEditorStore.getState().setPresentOpen(true)}
-          aria-label="Present with speaker notes"
-          title="Present with speaker notes"
+          aria-label="Илтгэгчийн тэмдэглэлтэй үзүүлэх"
+          title="Илтгэгчийн тэмдэглэлтэй үзүүлэх"
           data-testid="present-notes-button"
         >
-          <Presentation size={14} /> Present
+          <Presentation size={14} /> Үзүүлэх
         </button>
         <Button size="sm" className="btn-cv-white h-10 px-4 sm:px-5 gap-1.5 font-semibold" onClick={() => setShareOpen(true)}>
-          <Share2 size={15} /> <span className="hidden sm:inline">Share</span>
+          <Share2 size={15} /> <span className="hidden sm:inline">Хуваалцах</span>
         </Button>
-        <Button size="icon" variant="ghost" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={() => setExportOpen(true)} aria-label="Download" title="Download">
+        <Button size="icon" variant="ghost" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={() => setExportOpen(true)} aria-label="Татах" title="Татах">
           <Download size={17} />
         </Button>
       </div>

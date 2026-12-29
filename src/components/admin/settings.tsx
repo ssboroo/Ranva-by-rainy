@@ -102,7 +102,7 @@ export function AdminSettings() {
           <dd className="text-right font-medium tabular-nums">{instance ? `${instance.dbLatencyMs} ms` : '—'}</dd>
           <dt className="text-muted-foreground">Designs</dt>
           <dd className="text-right font-medium tabular-nums">{instance ? fmt(instance.totals.designs) : '—'}</dd>
-          <dt className="text-muted-foreground">Media</dt>
+          <dt className="text-muted-foreground">Медиа</dt>
           <dd className="text-right font-medium tabular-nums">
             {instance ? `${fmt(instance.totals.mediaCount)} files · ${fmtBytes(instance.totals.mediaBytes)}` : '—'}
           </dd>

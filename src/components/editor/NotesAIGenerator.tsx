@@ -96,7 +96,7 @@ export function NotesAIGenerator() {
             {draft.map((n, i) => (
               <div key={n.page}>
                 <div className="text-[11px] font-semibold text-white/60 mb-1 flex items-baseline gap-2">
-                  Page {n.page}
+                  Хуудас {n.page}
                   <span className="text-white/35 font-normal truncate">
                     {pages[n.page - 1]
                       ? (pages[n.page - 1].elements ?? [])
@@ -119,7 +119,7 @@ export function NotesAIGenerator() {
           </div>
           <div className="flex justify-end gap-2 mt-1">
             <Button variant="ghost" className="h-9 text-[12px] text-white/70 hover:text-white" onClick={() => setOpen(false)}>
-              Cancel
+              Цуцлах
             </Button>
             <Button className="btn-cv h-9 px-4 text-[12px]" onClick={apply}>
               Apply to pages

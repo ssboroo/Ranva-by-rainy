@@ -158,7 +158,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
           />
           <div className="flex justify-end gap-1.5 mt-2">
             <Button size="sm" variant="ghost" className="h-7 text-[11px] text-white/60 hover:bg-white/10 hover:text-white" onClick={() => setDraft(null)}>
-              Cancel
+              Цуцлах
             </Button>
             <Button size="sm" className="h-7 px-3 text-[11px] btn-brand-gradient gap-1" disabled={!draftText.trim() || busy} onClick={() => void postDraft()}>
               <Send size={10} /> Post
@@ -288,7 +288,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
         </button>
         {root.authorId === serverMeId && (
           <button className="text-[10px] font-semibold text-white/50 hover:text-red-300 flex items-center gap-1 cursor-pointer" onClick={() => void del()}>
-            <X size={10} /> Delete
+            <X size={10} /> Устгах
           </button>
         )}
         <span className="ml-auto text-[9px] text-white/25 flex items-center gap-0.5">

@@ -168,7 +168,7 @@ export function UploadsPanel() {
       await renameLibraryItem(id, trimmed)
     } catch {
       setItems(prev)
-      toast({ title: 'Could not rename', variant: 'destructive' })
+      toast({ title: 'Нэрийг сольж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -193,7 +193,7 @@ export function UploadsPanel() {
   return (
     <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
-        <h3 className="font-bold text-sm">Uploads</h3>
+        <h3 className="font-bold text-sm">Оруулсан файл</h3>
         <p className="text-xs text-white/50 mt-0.5">
           {hasImageSelected ? 'Click a file to replace the selected image.' : 'Your files follow your account.'}
         </p>
@@ -332,7 +332,7 @@ export function UploadsPanel() {
                       <button
                         onClick={() => setRenaming({ id: item.id, value: item.name ?? '' })}
                         className="h-6 w-6 rounded-lg bg-black/60 backdrop-blur text-white/90 items-center justify-center hover:bg-black/80 flex"
-                        title="Rename"
+                        title="Нэр солих"
                         aria-label={`Rename ${item.name ?? 'file'}`}
                       >
                         <Pencil size={11} />

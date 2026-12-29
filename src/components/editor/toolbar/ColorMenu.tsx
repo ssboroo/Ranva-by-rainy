@@ -21,7 +21,7 @@ interface ColorMenuProps {
 }
 
 /** canva-style colour menu: quick row, brand kit, solid grid, gradient rows. */
-export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Colour', children }: ColorMenuProps) {
+export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өнгө', children }: ColorMenuProps) {
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null)
   const [hex, setHex] = useState(value)
@@ -151,7 +151,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Colo
             </div>
 
             {/* brand kit */}
-            <Section label="Brand Kit" icon="palette">
+            <Section label="Брэндийн багц" icon="palette">
               <div className="flex flex-wrap gap-2 px-3 pb-2.5">
                 {brand.colors.map((c) => (
                   <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={`Brand colour ${c}`} />

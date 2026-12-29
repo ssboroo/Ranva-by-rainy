@@ -208,7 +208,7 @@ export function AudioPanel() {
   useEffect(() => () => stopRecording(), [])
 
   return (
-    <PanelShell title="Audio" subtitle="Sound library, Freesound search and voiceover">
+    <PanelShell title="Аудио" subtitle="Sound library, Freesound search and voiceover">
       <div className="space-y-5 p-3">
         {/* ── 1. offline pack ── */}
         <section aria-label="Sound library">

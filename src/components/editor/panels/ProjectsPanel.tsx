@@ -56,7 +56,7 @@ export function ProjectsPanel() {
   const filtered = (designs ?? []).filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))
 
   return (
-    <PanelShell title="Projects" subtitle="Your saved designs" searchPlaceholder="Search your designs" onSearch={setQuery}>
+    <PanelShell title="Төслүүд" subtitle="Your saved designs" searchPlaceholder="Search your designs" onSearch={setQuery}>
       {designs === null ? (
         <div className="py-10 text-center text-white/40 text-sm">Loading your projects…</div>
       ) : filtered.length === 0 ? (
@@ -86,7 +86,7 @@ export function ProjectsPanel() {
                   </div>
                 )}
                 {d.id === designId && (
-                  <span className="absolute top-1.5 left-1.5 text-[9px] font-bold bg-[#02C0CC] text-black px-1.5 py-0.5 rounded-md uppercase">Open</span>
+                  <span className="absolute top-1.5 left-1.5 text-[9px] font-bold bg-[#02C0CC] text-black px-1.5 py-0.5 rounded-md uppercase">Нээх</span>
                 )}
               </div>
               <div className="px-2 py-1.5 bg-[#16181D]">

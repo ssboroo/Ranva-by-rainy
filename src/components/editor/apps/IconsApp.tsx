@@ -85,7 +85,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
 
   return (
     <div>
-      <AppHeader icon={Shapes} title="Icons" onClose={onClose} />
+      <AppHeader icon={Shapes} title="Дүрс тэмдэг" onClose={onClose} />
       <div className="flex items-center gap-2 mb-3">
         <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 flex-1">
           <Search size={12} className="text-white/40 shrink-0" />

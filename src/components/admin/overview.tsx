@@ -101,7 +101,7 @@ export function AdminOverview() {
         />
         <StatCard label="Active sessions" value={fmt(data.totals.activeSessions)} sub="unexpired" />
         <StatCard label="Media stored" value={fmtBytes(data.totals.mediaBytes)} sub={`${fmt(data.totals.mediaCount)} files`} />
-        <StatCard label="Comments" value={fmt(data.totals.comments)} sub="all designs" />
+        <StatCard label="Сэтгэгдэл" value={fmt(data.totals.comments)} sub="all designs" />
         <StatCard
           label="AI providers"
           value={data.provider.configured ? (data.provider.source === 'multi' ? String(data.provider.providerCount) : 'configured') : 'none'}

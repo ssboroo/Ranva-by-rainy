@@ -378,7 +378,7 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} disabled={busy} title="BG Remover — remove the image background" aria-label="Remove background">
+        <button className={btnBase} data-active={open} disabled={busy} title="BG Remover — remove the image background" aria-label="Дэвсгэр арилгах">
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Eraser size={14} />}
           <span className="text-[12px] hidden lg:inline">{label}</span>
         </button>
@@ -1049,7 +1049,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
                   setTimeout(() => setOpen(true), 60)
                 }}
               >
-                Try again
+                Дахин оролдох
               </button>
             </div>
           )}
@@ -1070,12 +1070,12 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             className="text-[11px] text-white/55 hover:text-white px-2 h-7 rounded-md hover:bg-white/10"
             onClick={clearMask}
           >
-            Clear
+            Цэвэрлэх
           </button>
         </div>
         <div className="flex justify-end gap-2 mt-1">
           <Button variant="ghost" className="h-9 text-[12px] text-white/70 hover:text-white" onClick={() => setOpen(false)}>
-            Cancel
+            Цуцлах
           </Button>
           <Button className="btn-cv h-9 px-4 text-[12px]" onClick={() => void run()} disabled={busy || !painted}>
             {busy ? <Loader2 size={13} className="animate-spin" /> : 'Erase painted area'}
@@ -1175,7 +1175,7 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
             Generate
           </Button>
           <Button className="btn-cv h-9 px-3 ml-auto text-[12px]" onClick={save}>
-            Save
+            Хадгалах
           </Button>
         </div>
       </PopoverContent>

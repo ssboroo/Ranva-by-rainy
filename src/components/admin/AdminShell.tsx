@@ -12,7 +12,7 @@ const NAV = [
   { href: '/admin/users', label: 'Users', icon: Users, exact: false },
   { href: '/admin/ai', label: 'AI & models', icon: Sparkles, exact: false },
   { href: '/admin/logs', label: 'Logs', icon: ScrollText, exact: false },
-  { href: '/admin/settings', label: 'Settings', icon: Settings, exact: false },
+  { href: '/admin/settings', label: 'Тохиргоо', icon: Settings, exact: false },
 ] as const
 
 /**
@@ -37,7 +37,7 @@ export function AdminShell({
           <div className="flex items-center gap-3">
             <Logo size={30} />
             <div>
-              <h1 className="text-lg font-bold leading-tight">Admin console</h1>
+              <h1 className="text-lg font-bold leading-tight">Удирдлагын самбар</h1>
               <p className="text-xs text-muted-foreground">
                 signed in as <span className="font-medium text-foreground">{username}</span>
               </p>

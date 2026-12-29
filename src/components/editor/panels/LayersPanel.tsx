@@ -69,7 +69,7 @@ export function LayersPanel() {
   return (
     <div className="flex flex-col h-full">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07]">
-        <h3 className="font-bold text-sm">Layers</h3>
+        <h3 className="font-bold text-sm">Давхарга</h3>
         <p className="text-xs text-white/50 mt-0.5">Top of the list is the front-most element.</p>
       </div>
       <div className="flex-1 overflow-y-auto cv-scroll-dark p-2">
@@ -119,7 +119,7 @@ export function LayersPanel() {
               )}
 
               <div className="hidden group-hover:flex items-center gap-0.5">
-                <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-white/10" title="Bring to front" aria-label="Bring to front" onClick={(e) => { e.stopPropagation(); moveLayer(el.id, 'front') }}>
+                <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-white/10" title="Хамгийн урд гаргах" aria-label="Хамгийн урд гаргах" onClick={(e) => { e.stopPropagation(); moveLayer(el.id, 'front') }}>
                   <ChevronsUp size={13} />
                 </button>
                 <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-white/10" title="Move up" aria-label="Move up" onClick={(e) => { e.stopPropagation(); moveLayer(el.id, 'up') }}>
@@ -128,10 +128,10 @@ export function LayersPanel() {
                 <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-white/10" title="Move down" aria-label="Move down" onClick={(e) => { e.stopPropagation(); moveLayer(el.id, 'down') }}>
                   <ChevronDown size={13} />
                 </button>
-                <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-white/10" title="Send to back" aria-label="Send to back" onClick={(e) => { e.stopPropagation(); moveLayer(el.id, 'back') }}>
+                <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-white/10" title="Хамгийн ард оруулах" aria-label="Хамгийн ард оруулах" onClick={(e) => { e.stopPropagation(); moveLayer(el.id, 'back') }}>
                   <ChevronsDown size={13} />
                 </button>
-                <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-red-500/20 hover:text-red-400" title="Delete" aria-label="Delete layer" onClick={(e) => { e.stopPropagation(); setSelection([el.id]); deleteSelection() }}>
+                <button className="h-6 w-6 flex items-center justify-center rounded hover:bg-red-500/20 hover:text-red-400" title="Устгах" aria-label="Delete layer" onClick={(e) => { e.stopPropagation(); setSelection([el.id]); deleteSelection() }}>
                   <Trash2 size={13} />
                 </button>
               </div>

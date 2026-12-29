@@ -56,35 +56,35 @@ function triggerDownload(url: string, filename: string) {
 }
 
 const SCALES = [
-  { id: 1, label: '1×', hint: 'Standard' },
-  { id: 2, label: '2×', hint: 'High-res' },
-  { id: 3, label: '3×', hint: 'Max quality' },
+  { id: 1, label: '1×', hint: 'Стандарт' },
+  { id: 2, label: '2×', hint: 'Өндөр нягтаршил' },
+  { id: 3, label: '3×', hint: 'Дээд чанар' },
 ]
 
 const FORMATS = [
-  { id: 'png', label: 'PNG', hint: 'Lossless · transparency', icon: FileImage },
-  { id: 'jpg', label: 'JPG', hint: 'Smaller file', icon: FileImage },
-  { id: 'webp', label: 'WebP', hint: 'Modern · smallest file', icon: FileImage },
-  { id: 'pdf', label: 'PDF', hint: 'Vector text · all pages', icon: FileType2 },
-  { id: 'pptx', label: 'PPTX', hint: 'PowerPoint · editable slides', icon: Presentation },
-  { id: 'svg', label: 'SVG', hint: 'Vector · editable', icon: FileCode2 },
-  { id: 'mp4', label: 'Video', hint: 'MP4 / WebM · animated', icon: Film },
-  { id: 'gif', label: 'GIF', hint: 'Animated · loops', icon: ImagePlay },
+  { id: 'png', label: 'PNG', hint: 'Чанар алдахгүй · тунгалаг', icon: FileImage },
+  { id: 'jpg', label: 'JPG', hint: 'Бага хэмжээтэй файл', icon: FileImage },
+  { id: 'webp', label: 'WebP', hint: 'Орчин үеийн · хамгийн бага хэмжээ', icon: FileImage },
+  { id: 'pdf', label: 'PDF', hint: 'Вектор текст · бүх хуудас', icon: FileType2 },
+  { id: 'pptx', label: 'PPTX', hint: 'PowerPoint · засах боломжтой слайд', icon: Presentation },
+  { id: 'svg', label: 'SVG', hint: 'Вектор · засах боломжтой', icon: FileCode2 },
+  { id: 'mp4', label: 'Видео', hint: 'MP4 / WebM · хөдөлгөөнт', icon: Film },
+  { id: 'gif', label: 'GIF', hint: 'Хөдөлгөөнт · давталттай', icon: ImagePlay },
 ] as const
 
 /** v0.15 (R5): GIF export options — size caps, centisecond-friendly
  *  frame rates, and dithering (the roadmap acceptance: "size cap +
  *  dithering options"). */
 const GIF_SIZES = [
-  { id: 480, label: 'Small', hint: '480 px' },
-  { id: 720, label: 'Medium', hint: '720 px' },
-  { id: 1080, label: 'Large', hint: '1080 px' },
+  { id: 480, label: 'Жижиг', hint: '480 px' },
+  { id: 720, label: 'Дунд', hint: '720 px' },
+  { id: 1080, label: 'Том', hint: '1080 px' },
 ] as const
 
 const GIF_FPSES = [
-  { id: 10, label: '10 fps', hint: 'Smallest file' },
-  { id: 15, label: '15 fps', hint: 'Balanced' },
-  { id: 20, label: '20 fps', hint: 'Smooth' },
+  { id: 10, label: '10 fps', hint: 'Хамгийн бага хэмжээ' },
+  { id: 15, label: '15 fps', hint: 'Тэнцвэртэй' },
+  { id: 20, label: '20 fps', hint: 'Жигд' },
 ] as const
 
 type FormatId = (typeof FORMATS)[number]['id']
@@ -367,8 +367,8 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       toast({ title: `Downloaded ${pageCount} ${pageCount > 1 ? 'files' : 'file'}` })
       onOpenChange(false)
     } catch (err) {
-      console.error('Export failed', err)
-      toast({ title: 'Export failed', variant: 'destructive' })
+      console.error('Экспорт хийж чадсангүй', err)
+      toast({ title: 'Экспорт хийж чадсангүй', variant: 'destructive' })
     } finally {
       setBusy(false)
     }
@@ -385,12 +385,12 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <DialogTitle className="flex items-center gap-2">
             <FileImage size={18} className="text-[#7D2AE8]" /> Download your design
           </DialogTitle>
-          <DialogDescription>No watermarks. Files are generated locally in your browser.</DialogDescription>
+          <DialogDescription>Усан тэмдэггүй. Файлыг таны хөтөч дээр үүсгэнэ.</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-5 py-2">
           <div>
-            <h4 className="text-xs font-semibold text-muted-foreground mb-2">File type</h4>
+            <h4 className="text-xs font-semibold text-muted-foreground mb-2">Файлын төрөл</h4>
             <div className="grid grid-cols-3 gap-1.5">
               {FORMATS.filter((f) => f.id !== 'webp' || webpSupported === true).map((f) => {
                 const Ico = f.icon
@@ -414,7 +414,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-muted-foreground mb-2">Quality</h4>
+            <h4 className="text-xs font-semibold text-muted-foreground mb-2">Чанар</h4>
             {format === 'svg' ? (
               <p className="text-[11px] text-muted-foreground py-3">
                 Vector export — resolution-independent, opens in browsers & vector editors.
@@ -492,13 +492,13 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                           onChange={() => setGifRangeMode(m)}
                           className="accent-[#00C4CC]"
                         />
-                        {m === 'all' ? 'All pages' : m === 'current' ? 'Current page' : 'Range'}
+                        {m === 'all' ? 'Бүх хуудас' : m === 'current' ? 'Одоогийн хуудас' : 'Range'}
                       </label>
                     ))}
                   </div>
                   {gifRangeMode === 'range' && (
                     <div className="flex items-center gap-2 pl-6">
-                      <span>Pages</span>
+                      <span>Хуудаснууд</span>
                       <input
                         type="number"
                         min={1}
@@ -506,7 +506,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                         value={gifFrom}
                         onChange={(e) => setGifFrom(Math.max(1, Math.round(Number(e.target.value) || 1)))}
                         className="w-16 rounded-lg border border-black/15 px-2 py-1 text-sm"
-                        aria-label="First page"
+                        aria-label="Эхний хуудас"
                       />
                       <span>to</span>
                       <input
@@ -516,7 +516,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                         value={gifTo}
                         onChange={(e) => setGifTo(Math.max(1, Math.round(Number(e.target.value) || 1)))}
                         className="w-16 rounded-lg border border-black/15 px-2 py-1 text-sm"
-                        aria-label="Last page"
+                        aria-label="Сүүлийн хуудас"
                       />
                       <span className="text-muted-foreground">of {pages.length}</span>
                     </div>
@@ -577,7 +577,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 <p className="text-[11px] text-muted-foreground mb-1.5">
                   File size (quality)
                 </p>
-                <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="File size">
+                <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Файлын хэмжээ">
                   {QUALITY_PRESETS.map((p) => {
                     const q = presetFor(format, p.id)
                     return (
@@ -610,7 +610,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             ) : supports.alpha ? (
               <label className="mt-3 flex items-center justify-between rounded-xl border border-black/10 px-4 py-3 cursor-pointer">
                 <span className="text-sm font-medium">
-                  Transparent background
+                  Тунгалаг дэвсгэр
                   <span className="block text-[11px] text-muted-foreground font-normal">
                     Skip the page background — logos, stickers & overlays without a box
                   </span>
@@ -645,7 +645,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>
-            Cancel
+            Цуцлах
           </Button>
           <Button className="btn-brand-gradient gap-2 px-6" onClick={run} disabled={busy || (format === 'gif' && gifError !== null)}>
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}

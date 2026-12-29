@@ -11,9 +11,9 @@ import { toast } from '@/hooks/use-toast'
 
 const SUB_TABS = [
   { id: 'draw', label: 'Draw', icon: Brush },
-  { id: 'position', label: 'Position', icon: ArrowUp },
-  { id: 'background', label: 'Background', icon: Palette },
-  { id: 'layers', label: 'Layers', icon: LayersIcon },
+  { id: 'position', label: 'Байрлал', icon: ArrowUp },
+  { id: 'background', label: 'Дэвсгэр', icon: Palette },
+  { id: 'layers', label: 'Давхарга', icon: LayersIcon },
 ] as const
 
 type SubTab = (typeof SUB_TABS)[number]['id']
@@ -25,7 +25,7 @@ export function ToolsPanel() {
   return (
     <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
-        <h3 className="font-bold text-sm">Tools</h3>
+        <h3 className="font-bold text-sm">Хэрэгслүүд</h3>
         <div className="flex gap-1 mt-2.5 bg-white/[0.05] rounded-xl p-1">
           {SUB_TABS.map((t) => (
             <button
@@ -216,15 +216,15 @@ function PositionTab() {
       <div>
         <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Arrange</h4>
         <div className="grid grid-cols-4 gap-2">
-          <button className={btn} onClick={() => moveLayer(ids[0], 'front')} aria-label="Bring to front" title="Bring to front"><BringToFront size={16} /></button>
+          <button className={btn} onClick={() => moveLayer(ids[0], 'front')} aria-label="Хамгийн урд гаргах" title="Хамгийн урд гаргах"><BringToFront size={16} /></button>
           <button className={btn} onClick={() => moveLayer(ids[0], 'up')} aria-label="Forward" title="Forward"><ArrowUp size={16} /></button>
           <button className={btn} onClick={() => moveLayer(ids[0], 'down')} aria-label="Backward" title="Backward"><ArrowDown size={16} /></button>
-          <button className={btn} onClick={() => moveLayer(ids[0], 'back')} aria-label="Send to back" title="Send to back"><SendToBack size={16} /></button>
+          <button className={btn} onClick={() => moveLayer(ids[0], 'back')} aria-label="Хамгийн ард оруулах" title="Хамгийн ард оруулах"><SendToBack size={16} /></button>
         </div>
       </div>
 
       <div>
-        <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Align</h4>
+        <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Зэрэгцүүлэх</h4>
         <div className="grid grid-cols-3 gap-2">
           <button className={btn} onClick={() => applyAlign('left')} aria-label="Align left"><AlignLeft size={15} /></button>
           <button className={btn} onClick={() => applyAlign('center-h')} aria-label="Align horizontal center"><AlignVerticalJustifyCenter size={15} className="rotate-90" /></button>
@@ -236,7 +236,7 @@ function PositionTab() {
       </div>
 
       <div>
-        <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Flip</h4>
+        <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Толин тусгал</h4>
         <div className="grid grid-cols-2 gap-2">
           <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('x')}>
             <FlipHorizontal2 size={15} /> Horizontal

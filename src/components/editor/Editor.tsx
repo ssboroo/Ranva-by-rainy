@@ -655,7 +655,7 @@ export default function Editor() {
             {isMobile && (
               <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] shrink-0">
                 <h2 className="font-bold text-sm text-white">{PANEL_TITLES[panel]}</h2>
-                <Button variant="ghost" size="icon" className="rounded-full text-white hover:bg-white/10 hover:text-white" onClick={() => setPanel(null)} aria-label="Close panel">
+                <Button variant="ghost" size="icon" className="rounded-full text-white hover:bg-white/10 hover:text-white" onClick={() => setPanel(null)} aria-label="Самбар хаах">
                   <X size={16} />
                 </Button>
               </div>
@@ -701,7 +701,7 @@ export default function Editor() {
       {/* save indicator (mobile) */}
       {isMobile && saving && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 text-xs bg-[#7630D7] text-white px-3 py-1 rounded-full">
-          Saving…
+          Хадгалж байна…
         </div>
       )}
 
@@ -718,7 +718,7 @@ export default function Editor() {
         <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-              <Keyboard size={18} className="text-[#02C0CC]" /> Keyboard shortcuts
+              <Keyboard size={18} className="text-[#02C0CC]" /> Товчлуурын хослолууд
             </DialogTitle>
           </DialogHeader>
           <div className="divide-y divide-white/[0.07]">
