@@ -55,19 +55,19 @@ const CanvasStage = dynamic(() => import('./canvas/CanvasStage'), { ssr: false }
 const PluginServiceLayer = dynamic(() => import('./apps/PluginServiceLayer').then((m) => m.PluginServiceLayer), { ssr: false })
 
 const PANEL_TITLES: Record<Exclude<PanelId, null>, string> = {
-  templates: 'Templates',
-  elements: 'Elements',
-  text: 'Text',
-  brand: 'Brand',
-  uploads: 'Uploads',
-  photos: 'Photos',
-  videos: 'Videos',
-  audio: 'Audio',
-  tools: 'Tools',
-  projects: 'Projects',
-  apps: 'Apps',
-  background: 'Background',
-  layers: 'Layers',
+  templates: 'Бэлэн загвар',
+  elements: 'Элементүүд',
+  text: 'Текст',
+  brand: 'Брэнд',
+  uploads: 'Оруулсан файл',
+  photos: 'Зураг',
+  videos: 'Видео',
+  audio: 'Аудио',
+  tools: 'Хэрэгслүүд',
+  projects: 'Төслүүд',
+  apps: 'Аппууд',
+  background: 'Дэвсгэр',
+  layers: 'Давхарга',
 }
 
 const SHORTCUTS: [string, string][] = [
@@ -253,7 +253,7 @@ export default function Editor() {
         if (saved.aiProvenance !== undefined || saved.aiProvenanceRejected !== undefined) {
           if (saved.aiProvenanceRejected) {
             toast({
-              title: 'AI contract not saved',
+              title: 'AI тохиролцоог хадгалаагүй',
               description: saved.aiProvenanceRejected.slice(0, 160),
               variant: 'destructive',
             })
@@ -350,7 +350,7 @@ export default function Editor() {
       if (mod && e.altKey && (e.code === 'KeyS' || e.key.toLowerCase() === 's')) {
         e.preventDefault()
         state.saveVersion()
-        toast({ title: 'Version saved' })
+        toast({ title: 'Хувилбарыг хадгаллаа' })
         return
       }
 
@@ -371,7 +371,7 @@ export default function Editor() {
         // optimistic toast claimed "saved" even when the in-flight guard
         // skipped the save (or the request later failed)
         void save(true).then((saved) => {
-          if (saved) toast({ title: 'Design saved' })
+          if (saved) toast({ title: 'Дизайныг хадгаллаа' })
         })
         return
       }
@@ -620,7 +620,7 @@ export default function Editor() {
       <TopBar onSave={async () => { await save(true) }} onShortcuts={() => setShortcutsOpen(true)} />
       {readOnly && (
         <div className="flex items-center justify-center gap-2 bg-[#3B2A00] border-b border-[#F59E0B]/25 px-4 py-1.5 text-[12px] text-[#FBBF24]" role="status">
-          <Eye size={13} /> View-only — this design belongs to another account. Sign in as its owner to edit it.
+          <Eye size={13} /> Өөр хэрэглэгчийн дизайн тул зөвхөн харна. Засахын тулд эзэмшигчийн бүртгэлээр нэвтэрнэ үү.
         </div>
       )}
 
@@ -667,7 +667,7 @@ export default function Editor() {
         )}
 
         {/* canvas workspace */}
-        <main className="flex-1 relative min-w-0 min-h-0" aria-label="Design canvas">
+        <main className="flex-1 relative min-w-0 min-h-0" aria-label="Зургийн талбар">
           <CanvasStage />
           <PageBar />
           <ZoomControls />

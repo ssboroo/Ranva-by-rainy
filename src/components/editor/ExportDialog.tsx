@@ -43,7 +43,7 @@ import {
 import { cn } from '@/lib/utils'
 
 function sanitizeFilename(name: string): string {
-  return (name || 'canvix-design').trim().toLowerCase().replace(/[^a-z0-9-_ ]/g, '').replace(/\s+/g, '-') || 'canvix-design'
+  return (name || 'ranva-by-rainy').trim().toLowerCase().replace(/[^a-zа-яёөү0-9_\- ]/g, '').replace(/\s+/g, '-') || 'ranva-by-rainy'
 }
 
 function triggerDownload(url: string, filename: string) {
@@ -222,7 +222,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         return
       }
       if (format === 'gif') {
-        if (!gifPages) throw new Error(gifError ?? 'The GIF export has no pages.')
+        if (!gifPages) throw new Error(gifError ?? 'GIF үүсгэх хуудас алга.')
         // the encoder (quantizer + LZW writer) loads on demand — the
         // editor page's module graph stays as light as it was (the
         // pdf-export precedent)
@@ -241,7 +241,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         })
         downloadGif(result, base)
         toast({
-          title: 'GIF downloaded',
+          title: 'GIF татаж авлаа',
           description: `${result.frames} frames · ${result.durationSec.toFixed(1)}s · ${(result.bytes / 1048576).toFixed(1)} MB · loops forever · rendered locally in your browser`,
         })
         onOpenChange(false)
@@ -295,7 +295,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         }
         toast({
           title: `SVG downloaded (${svgs.length} file${svgs.length > 1 ? 's' : ''})`,
-          description: 'Text keeps font-family references — viewers fall back to installed fonts.',
+          description: 'Үсгийн хэвийн нэр хадгалагдана. Нээх төхөөрөмжид байгаа үсгийн хэвийг ашиглана.',
         })
         onOpenChange(false)
         return
@@ -325,7 +325,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         downloadPdf(result, `${base}.pdf`)
         toast({
           title: `PDF downloaded (${result.pages} page${result.pages > 1 ? 's' : ''})`,
-          description: 'Vector text — selectable & searchable, fonts embedded when available.',
+          description: 'Вектор текстийг сонгож, хайж болно. Боломжтой бол үсгийн хэвийг хавсаргана.',
         })
         onOpenChange(false)
         return
@@ -383,7 +383,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       <DialogContent className="max-h-[calc(100vh-4rem)] overflow-y-auto rounded-[28px] sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileImage size={18} className="text-[#7D2AE8]" /> Download your design
+            <FileImage size={18} className="text-[#7D2AE8]" /> Дизайнаа татах
           </DialogTitle>
           <DialogDescription>Усан тэмдэггүй. Файлыг таны хөтөч дээр үүсгэнэ.</DialogDescription>
         </DialogHeader>
@@ -417,28 +417,26 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             <h4 className="text-xs font-semibold text-muted-foreground mb-2">Чанар</h4>
             {format === 'svg' ? (
               <p className="text-[11px] text-muted-foreground py-3">
-                Vector export — resolution-independent, opens in browsers & vector editors.
+                Хэмжээнээс үл хамаарах вектор файл. Хөтөч болон вектор засварлагчид нээгдэнэ.
               </p>
             ) : format === 'pdf' ? (
               <p className="text-[11px] text-muted-foreground py-3">
-                Vector text with embedded fonts — selectable & searchable, print-ready.
-                The detail level sets the resolution of photos, stickers and other raster content.
+                Үсгийн хэвийг хавсаргасан, сонгож хайх боломжтой вектор текст хэвлэхэд бэлэн. Нарийвчлалын тохиргоо зураг, наалтын нягтаршилд нөлөөлнө.
               </p>
             ) : format === 'pptx' ? (
               <p className="text-[11px] text-muted-foreground py-3">
-                Editable PowerPoint — text, shapes and images stay native objects, speaker notes
-                ride along. The detail level sets the resolution of chart/table/plugin snapshots.
+                PowerPoint дээр текст, дүрс, зургийг засах боломжтой. Илтгэгчийн тэмдэглэл хадгалагдана. Нарийвчлалын тохиргоо диаграмм, хүснэгт, нэмэлтийн зурагт нөлөөлнө.
               </p>
             ) : format === 'gif' ? (
               <div className="text-[11px] text-muted-foreground space-y-3 py-1">
                 <p>
-                  Renders <strong>{gifDuration.toFixed(1)}s</strong> from {gifPages ? gifPages.length : 0} page{gifPages && gifPages.length > 1 ? 's' : ''} — {gifFrames} frames,{' '}
-                  <strong>looping forever</strong>.
+                  Дүрслэл <strong>{gifDuration.toFixed(1)}s</strong> эхлэл {gifPages ? gifPages.length : 0} page{gifPages && gifPages.length > 1 ? 's' : ''} — {gifFrames} frames,{' '}
+                  <strong>тасралтгүй давтана</strong>.
                 </p>
                 {pagesHaveAutoplayVideo(pages) ? (
-                  <p>Autoplay videos export with their moving content frame-accurately — non-autoplay videos keep their poster.</p>
+                  <p>Автоматаар тоглодог видеог хөдөлгөөнтэй нь, бусдыг нүүр зургаар нь хадгална.</p>
                 ) : null}
-                <p>GIFs are <strong>silent</strong> — the format has no audio track. Capped at 25 MB and 1 800 frames; the export stops with advice if it would exceed either.</p>
+                <p>GIF нь <strong>дуугүй</strong> — the format has no audio track. Capped at 25 MB and 1 800 frames; the export stops with advice if it would exceed either.</p>
                 <div>
                   <div className="grid grid-cols-3 gap-2">
                     {GIF_SIZES.map((sz) => (
@@ -455,7 +453,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       </button>
                     ))}
                   </div>
-                  <p className="mt-1.5">Output: {gifSize2d.width} × {gifSize2d.height} px</p>
+                  <p className="mt-1.5">Гаралт {gifSize2d.width} × {gifSize2d.height} px</p>
                 </div>
                 <div>
                   <div className="grid grid-cols-3 gap-2">
@@ -476,8 +474,8 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 </div>
                 <label className="flex items-center justify-between rounded-xl border border-black/10 px-4 py-3 cursor-pointer">
                   <span>
-                    Dithering
-                    <span className="block font-normal">Smoother gradients, slightly larger file</span>
+                    Өнгөний шилжилт жигдрүүлэх
+                    <span className="block font-normal">Өнгөний шилжилт зөөлрөх ч файлын хэмжээ бага зэрэг өснө.</span>
                   </span>
                   <input type="checkbox" checked={gifDither} onChange={(e) => setGifDither(e.target.checked)} className="accent-[#00C4CC] h-4 w-4" />
                 </label>
@@ -492,7 +490,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                           onChange={() => setGifRangeMode(m)}
                           className="accent-[#00C4CC]"
                         />
-                        {m === 'all' ? 'Бүх хуудас' : m === 'current' ? 'Одоогийн хуудас' : 'Range'}
+                        {m === 'all' ? 'Бүх хуудас' : m === 'current' ? 'Одоогийн хуудас' : 'Муж'}
                       </label>
                     ))}
                   </div>
@@ -527,29 +525,29 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             ) : format === 'mp4' ? (
               <div className="text-[11px] text-muted-foreground space-y-1.5 py-1">
                 <p>
-                  Renders <strong>{videoDuration.toFixed(1)}s</strong> of animated playback ({pages.length} page{pages.length > 1 ? 's' : ''}) — element animations and page transitions included.
+                  Дүрслэл <strong>{videoDuration.toFixed(1)}s</strong> хөдөлгөөнтэй дүрслэл ({pages.length} page{pages.length > 1 ? 's' : ''}) — element animations and page transitions included.
                 </p>
                 <p>
                   {engine === null ? (
-                    <>Choosing the export engine…</>
+                    <>Экспортын хөдөлгүүр сонгож байна…</>
                   ) : engine.engine === 'webcodecs' ? (
-                    <>Engine: <strong>WebCodecs → WebM (VP9)</strong> — frame-exact timeline, explicit bitrate, rendered locally (no upload)</>
+                    <>Хөдөлгүүр <strong>WebCodecs → WebM (VP9)</strong> — frame-exact timeline, explicit bitrate, rendered locally (no upload)</>
                   ) : engine.engine === 'mediarecorder' && videoFormat ? (
                     <>
-                      Engine: <strong>MediaRecorder → {videoFormat.label}</strong>
+                      Хөдөлгүүр <strong>MediaRecorder → {videoFormat.label}</strong>
                       {engine.reason.includes('page audio') ? (
                         <> — renders the page audio</>
                       ) : videoFormat.extension === 'webm' ? (
-                        <> — this browser can’t encode MP4, so Canvix produces WebM (plays everywhere)</>
+                        <> — энэ хөтөч MP4 үүсгэж чадахгүй тул WebM хэлбэрээр хадгална</>
                       ) : null}
                       {' '}· rendered locally (no upload)
                     </>
                   ) : (
-                    <span className="text-red-500">This browser cannot export video — try Chrome or Edge.</span>
+                    <span className="text-red-500">Энэ хөтөч видео хадгалах боломжгүй. Chrome эсвэл Edge ашиглана уу.</span>
                   )}
                 </p>
                 {pagesHaveAutoplayVideo(pages) ? (
-                  <p>Autoplay videos export with their moving content frame-accurately — non-autoplay videos keep their poster.</p>
+                  <p>Автоматаар тоглодог видеог хөдөлгөөнтэй нь, бусдыг нүүр зургаар нь хадгална.</p>
                 ) : null}
               </div>
             ) : (
@@ -570,12 +568,12 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               ))}
             </div>
             <p className="text-[11px] text-muted-foreground mt-2">
-              Output: {estWidth} × {estHeight} px per file
+              Гаралт {estWidth} × {estHeight} px per file
             </p>
             {supports.quality && (
               <div className="mt-3">
                 <p className="text-[11px] text-muted-foreground mb-1.5">
-                  File size (quality)
+                  Файлын хэмжээ (чанар)
                 </p>
                 <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Файлын хэмжээ">
                   {QUALITY_PRESETS.map((p) => {
@@ -605,14 +603,14 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             )}
             {format === 'jpg' ? (
               <p className="text-[11px] text-muted-foreground mt-2">
-                JPEG has no transparency — the page background is always flattened in.
+                JPEG тунгалаг дэвсгэр дэмждэггүй тул хуудасны дэвсгэрийг нэгтгэнэ.
               </p>
             ) : supports.alpha ? (
               <label className="mt-3 flex items-center justify-between rounded-xl border border-black/10 px-4 py-3 cursor-pointer">
                 <span className="text-sm font-medium">
                   Тунгалаг дэвсгэр
                   <span className="block text-[11px] text-muted-foreground font-normal">
-                    Skip the page background — logos, stickers & overlays without a box
+                    Лого, наалт, давхаргыг хуудасны дэвсгэргүй хадгалах
                   </span>
                 </span>
                 <input
@@ -628,7 +626,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           {pages.length > 1 && format !== 'mp4' && format !== 'gif' && (
             <label className="flex items-center justify-between rounded-xl border border-black/10 px-4 py-3 cursor-pointer">
               <span className="text-sm font-medium">
-                {format === 'pdf' || format === 'pptx' ? 'Include all pages' : 'Download all pages'}
+                {format === 'pdf' || format === 'pptx' ? 'Бүх хуудас оруулах' : 'Бүх хуудсыг татах'}
                 <span className="block text-[11px] text-muted-foreground font-normal">{format === 'pdf' || format === 'pptx' ? `${pages.length} pages in one ${format.toUpperCase()} file` : `${pages.length} files, one per page`}</span>
               </span>
               <input type="checkbox" checked={allPages} onChange={(e) => setAllPages(e.target.checked)} className="accent-[#00C4CC] h-4 w-4" />
@@ -649,7 +647,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </Button>
           <Button className="btn-brand-gradient gap-2 px-6" onClick={run} disabled={busy || (format === 'gif' && gifError !== null)}>
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
-            {busy ? 'Exporting…' : format === 'gif' ? 'Download GIF' : `Download ${pageCount} ${format.toUpperCase()}`}
+            {busy ? 'Экспортолж байна…' : format === 'gif' ? 'GIF татах' : `Download ${pageCount} ${format.toUpperCase()}`}
           </Button>
         </DialogFooter>
       </DialogContent>

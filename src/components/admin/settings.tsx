@@ -58,19 +58,19 @@ export function AdminSettings() {
       {error && <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}
       {notice && <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700">{notice}</div>}
 
-      <Card title="Access">
+      <Card title="Хандах эрх">
         <ul className="divide-y">
           <li className="flex items-center justify-between gap-4 py-4">
             <div className="max-w-lg">
-              <p className="text-sm font-medium">Allow new sign-ups</p>
+              <p className="text-sm font-medium">Шинээр бүртгүүлэхийг зөвшөөрөх</p>
               <p className="text-xs text-muted-foreground">
-                When off, <code className="rounded bg-muted px-1">POST /api/auth/register</code> answers 503 with a
+                Унтраасан үед <code className="rounded bg-muted px-1">POST /api/auth/register</code> answers 503 with a
                 friendly message — before the rate limiter, so a closed instance burns none of a visitor&apos;s attempt
                 budget. Existing accounts sign in as usual.
               </p>
             </div>
             <Toggle
-              label="Allow new sign-ups"
+              label="Шинээр бүртгүүлэхийг зөвшөөрөх"
               checked={view.settings.signupsOpen}
               disabled={busy}
               onChange={(next) => void save({ ...view.settings, signupsOpen: next })}
@@ -78,14 +78,13 @@ export function AdminSettings() {
           </li>
           <li className="flex items-center justify-between gap-4 py-4">
             <div className="max-w-lg">
-              <p className="text-sm font-medium">Anonymous editing</p>
+              <p className="text-sm font-medium">Бүртгэлгүй засварлах</p>
               <p className="text-xs text-muted-foreground">
-                When off, only signed-in accounts can create or save designs. Reading, sharing and exporting existing
-                designs (including the anonymous commons) keeps working — this gates writes, not reads.
+                Унтраавал нэвтэрсэн хэрэглэгч л дизайн үүсгэж, хадгална. Өмнөх дизайныг үзэх, хуваалцах, татах боломж хэвээр үлдэнэ.
               </p>
             </div>
             <Toggle
-              label="Anonymous editing"
+              label="Бүртгэлгүй засварлах"
               checked={view.settings.anonymousEditing}
               disabled={busy}
               onChange={(next) => void save({ ...view.settings, anonymousEditing: next })}
@@ -94,36 +93,36 @@ export function AdminSettings() {
         </ul>
       </Card>
 
-      <Card title="Instance">
+      <Card title="Сервер">
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted-foreground">Canvix version</dt>
+          <dt className="text-muted-foreground">Ranva by Rainy хувилбар</dt>
           <dd className="text-right font-medium tabular-nums">{instance?.version ?? '—'}</dd>
-          <dt className="text-muted-foreground">Database latency</dt>
+          <dt className="text-muted-foreground">Өгөгдлийн сангийн хариу өгөх хугацаа</dt>
           <dd className="text-right font-medium tabular-nums">{instance ? `${instance.dbLatencyMs} ms` : '—'}</dd>
-          <dt className="text-muted-foreground">Designs</dt>
+          <dt className="text-muted-foreground">Дизайнууд</dt>
           <dd className="text-right font-medium tabular-nums">{instance ? fmt(instance.totals.designs) : '—'}</dd>
           <dt className="text-muted-foreground">Медиа</dt>
           <dd className="text-right font-medium tabular-nums">
             {instance ? `${fmt(instance.totals.mediaCount)} files · ${fmtBytes(instance.totals.mediaBytes)}` : '—'}
           </dd>
-          <dt className="text-muted-foreground">AI provider</dt>
+          <dt className="text-muted-foreground">AI үйлчилгээ</dt>
           <dd className="text-right">
             {view.provider.configured ? <Chip tone="good">{view.provider.source}</Chip> : <Chip tone="bad">none</Chip>}
           </dd>
         </dl>
         <p className="mt-4 text-xs text-muted-foreground">
-          First administrator: set{' '}
+          Эхний администраторын тохиргоо{' '}
           <code className="rounded bg-muted px-1">CANVIX_ADMIN_USERS=&quot;your-username&quot;</code> and sign in — the
           Admin link appears on the dashboard. Everything else is operable from these pages.
         </p>
       </Card>
 
-      <Card title="Privacy posture">
+      <Card title="Нууцлал">
         <ul className="list-disc space-y-1.5 pl-4 text-xs text-muted-foreground">
-          <li>Traffic counters are per-day aggregates: route, method, status, count. No ids, no IPs, no query strings.</li>
-          <li>Daily-active records store a userId or the hashed anonymous cookie key — first-party, admin-visible only.</li>
-          <li>Counters can be switched off entirely with <code className="rounded bg-muted px-1">CANVIX_TRAFFIC=0</code>; rows older than 90 days are swept automatically.</li>
-          <li>Provider API keys are write-only: stored once, echoed back only as a mask.</li>
+          <li>Хүсэлтийг зам, арга, төлөв, тоогоор өдрийн дүнгээр хадгална. IP, таних дугаар, хайлтын мөр хадгалахгүй.</li>
+          <li>Өдрийн идэвхийг хэрэглэгчийн дугаар эсвэл зочны күүкиний хэшээр бүртгэнэ. Зөвхөн администратор харна.</li>
+          <li>Тоолуурыг бүрэн унтраах тохиргоо <code className="rounded bg-muted px-1">CANVIX_TRAFFIC=0</code>; rows older than 90 days are swept automatically.</li>
+          <li>API түлхүүрийг хадгалсны дараа зөвхөн далдалж харуулна.</li>
         </ul>
       </Card>
     </>

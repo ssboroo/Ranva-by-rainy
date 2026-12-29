@@ -66,7 +66,7 @@ export function AdminOverview() {
 
   if (error) {
     return (
-      <Card title="Overview">
+      <Card title="Тойм">
         <p className="text-sm text-destructive">{error}</p>
       </Card>
     )
@@ -91,19 +91,19 @@ export function AdminOverview() {
       <AdminRealtime />
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <StatCard label="Users" value={fmt(data.totals.users)} sub={`${data.windows.dauToday} active today`} />
-        <StatCard label="Designs" value={fmt(data.totals.designs)} sub={`${fmt(data.totals.templates)} templates`} />
-        <StatCard label="API requests" value={fmt(data.windows.requests24h)} sub={`${fmt(data.windows.requests7d)} in 7 days`} />
+        <StatCard label="Хэрэглэгчид" value={fmt(data.totals.users)} sub={`${data.windows.dauToday} active today`} />
+        <StatCard label="Дизайнууд" value={fmt(data.totals.designs)} sub={`${fmt(data.totals.templates)} templates`} />
+        <StatCard label="API хүсэлт" value={fmt(data.windows.requests24h)} sub={`${fmt(data.windows.requests7d)} in 7 days`} />
         <StatCard
-          label="AI calls"
+          label="AI дуудлага"
           value={fmt(data.windows.ai7d)}
           sub={`7d · ${aiFail7d > 0 ? `${fmt(aiFail7d)} failed` : 'no failures'}`}
         />
-        <StatCard label="Active sessions" value={fmt(data.totals.activeSessions)} sub="unexpired" />
-        <StatCard label="Media stored" value={fmtBytes(data.totals.mediaBytes)} sub={`${fmt(data.totals.mediaCount)} files`} />
+        <StatCard label="Идэвхтэй холболт" value={fmt(data.totals.activeSessions)} sub="unexpired" />
+        <StatCard label="Хадгалсан медиа" value={fmtBytes(data.totals.mediaBytes)} sub={`${fmt(data.totals.mediaCount)} files`} />
         <StatCard label="Сэтгэгдэл" value={fmt(data.totals.comments)} sub="all designs" />
         <StatCard
-          label="AI providers"
+          label="AI үйлчилгээ үзүүлэгчид"
           value={data.provider.configured ? (data.provider.source === 'multi' ? String(data.provider.providerCount) : 'configured') : 'none'}
           sub={
             data.provider.configured
@@ -117,7 +117,7 @@ export function AdminOverview() {
             users = distinct accounts with ≥1 UserAIProvider row; the sub
             line counts how many of the five slots user keys cover. */}
         <StatCard
-          label="Own API keys"
+          label="Хувийн API түлхүүр"
           value={data.byok.users > 0 ? fmt(data.byok.users) : 'none'}
           sub={
             data.byok.users > 0
@@ -129,18 +129,18 @@ export function AdminOverview() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card
-          title="API traffic — last 14 days"
+          title="API хүсэлт — сүүлийн 14 хоног"
           right={<Chip>{fmt(data.series.traffic.reduce((a, p) => a + p.value, 0))} total</Chip>}
         >
           <BarChart bars={data.series.traffic.map((p) => ({ label: p.day, value: p.value }))} />
         </Card>
-        <Card title="Daily active users — last 14 days" right={<Chip tone={data.windows.dauToday > 0 ? 'good' : 'neutral'}>{data.windows.dauToday} today</Chip>}>
+        <Card title="Өдрийн идэвхтэй хэрэглэгч — сүүлийн 14 хоног" right={<Chip tone={data.windows.dauToday > 0 ? 'good' : 'neutral'}>{data.windows.dauToday} today</Chip>}>
           <LineChart points={data.series.dau.map((p) => ({ label: p.day, value: p.value }))} />
         </Card>
-        <Card title="New sign-ups — last 14 days">
+        <Card title="Шинэ бүртгэл — сүүлийн 14 хоног">
           <BarChart bars={data.series.signups.map((p) => ({ label: p.day, value: p.value }))} color="var(--cv-violet)" />
         </Card>
-        <Card title="AI calls — last 14 days" right={<Chip tone={aiFail7d > 0 ? 'bad' : 'good'}>teal = ok · red = failed</Chip>}>
+        <Card title="AI дуудлага — сүүлийн 14 хоног" right={<Chip tone={aiFail7d > 0 ? 'bad' : 'good'}>teal = ok · red = failed</Chip>}>
           <BarChart
             bars={data.series.aiCalls.map((p) => ({
               label: p.day,
@@ -152,7 +152,7 @@ export function AdminOverview() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="Top routes — last 7 days">
+        <Card title="Хамгийн олон хүсэлт авсан зам — 7 хоног">
           <HBars
             rows={data.topRoutes.map((r) => ({
               label: `${r.method} ${r.route.replace('/api/', '')}`,
@@ -161,7 +161,7 @@ export function AdminOverview() {
             }))}
           />
         </Card>
-        <Card title="AI usage by feature — last 7 days">
+        <Card title="AI хэрэглээ, үйлдлээр — 7 хоног">
           <HBars
             rows={data.aiByFeature.map((f) => ({
               label: f.feature,
@@ -174,9 +174,9 @@ export function AdminOverview() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="Newest accounts">
+        <Card title="Шинэ бүртгэлүүд">
           <ul className="divide-y">
-            {data.recentUsers.length === 0 && <li className="py-2 text-sm text-muted-foreground">no accounts yet</li>}
+            {data.recentUsers.length === 0 && <li className="py-2 text-sm text-muted-foreground">Одоогоор бүртгэл алга</li>}
             {data.recentUsers.map((u) => (
               <li key={u.id} className="flex items-center justify-between py-2 text-sm">
                 <span className="font-medium">{u.username}</span>
@@ -188,13 +188,13 @@ export function AdminOverview() {
             ))}
           </ul>
         </Card>
-        <Card title="Instance">
+        <Card title="Сервер">
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-            <dt className="text-muted-foreground">Canvix version</dt>
+            <dt className="text-muted-foreground">Ranva by Rainy хувилбар</dt>
             <dd className="text-right font-medium tabular-nums">{data.version}{data.build ? <span className="text-muted-foreground"> · {data.build}</span> : null}</dd>
-            <dt className="text-muted-foreground">Database latency</dt>
+            <dt className="text-muted-foreground">Өгөгдлийн сангийн хариу өгөх хугацаа</dt>
             <dd className="text-right font-medium tabular-nums">{data.dbLatencyMs} ms</dd>
-            <dt className="text-muted-foreground">AI providers</dt>
+            <dt className="text-muted-foreground">AI үйлчилгээ үзүүлэгчид</dt>
             <dd className="text-right font-medium">
               {data.provider.configured
                 ? data.provider.source === 'multi'

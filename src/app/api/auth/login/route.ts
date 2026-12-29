@@ -25,16 +25,16 @@ async function __canvix_post(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}))
     const uname = checkUsername(body?.username)
-    if (!uname.ok) return NextResponse.json({ error: 'Invalid username or password.' }, { status: 401 })
+    if (!uname.ok) return NextResponse.json({ error: 'Хэрэглэгчийн нэр эсвэл нууц үг буруу байна.' }, { status: 401 })
     if (typeof body?.password !== 'string' || !body.password) {
-      return NextResponse.json({ error: 'Invalid username or password.' }, { status: 401 })
+      return NextResponse.json({ error: 'Хэрэглэгчийн нэр эсвэл нууц үг буруу байна.' }, { status: 401 })
     }
 
     const username = canonicalUsername(body.username)
     const user = await db.user.findUnique({ where: { username } })
     const ok = user ? await verifyPassword(body.password, user.passwordHash) : false
     if (!user || !ok) {
-      return NextResponse.json({ error: 'Invalid username or password.' }, { status: 401 })
+      return NextResponse.json({ error: 'Хэрэглэгчийн нэр эсвэл нууц үг буруу байна.' }, { status: 401 })
     }
 
     // v0.14 (D1): this browser's anonymous uploads follow the account
@@ -46,7 +46,7 @@ async function __canvix_post(req: NextRequest) {
     return res
   } catch (error) {
     console.error('POST /api/auth/login failed', error)
-    return NextResponse.json({ error: 'Sign-in failed. Please try again.' }, { status: 500 })
+    return NextResponse.json({ error: 'Нэвтэрч чадсангүй. Дахин оролдоно уу.' }, { status: 500 })
   }
 }
 

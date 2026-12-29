@@ -158,7 +158,7 @@ async function runImageAI(
     const byokHint = " Tip: add your own AI key in Profile & AI keys (account menu) — it is used before this instance's providers."
     onDone(
       reason
-        ? `${r.error ?? 'The edit failed.'} — ${reason.slice(0, 220)}.${byokHint}`
+        ? `${r.error ?? 'Засвар амжилтгүй боллоо.'} — ${reason.slice(0, 220)}.${byokHint}`
         : `${r.error ?? 'The edit failed. Please try again.'}${byokHint}`,
     )
     return false
@@ -186,7 +186,7 @@ async function runImageAI(
 function EngineToggle({ engine, onChange }: { engine: ImageToolsEngine; onChange: (e: ImageToolsEngine) => void }) {
   return (
     <div>
-      <div className="flex gap-1 p-0.5 rounded-lg bg-white/[0.06] border border-white/10" role="group" aria-label="Engine — provider or this device">
+      <div className="flex gap-1 p-0.5 rounded-lg bg-white/[0.06] border border-white/10" role="group" aria-label="Боловсруулах орчин — үйлчилгээ эсвэл энэ төхөөрөмж">
         {IMAGE_TOOL_ENGINES.map((e) => (
           <button
             key={e.id}
@@ -337,7 +337,7 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
             height: newHeight,
             aiEntId: r.entId,
           })
-          toast({ title: 'Background removed', description: 'Provider cut-out swapped in. Ctrl+Z to undo.' })
+          toast({ title: 'Дэвсгэрийг арилгалаа', description: 'Үйлчилгээний боловсруулсан зургаар солилоо. Ctrl+Z дарж буцаана.' })
           setOpen(false)
         } else if (r.code === 'SOURCE_NOT_EDITABLE') {
           setError(
@@ -349,17 +349,17 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
           )
         } else {
           const reason = providerReason(r.detail)
-          setError(reason ? `${r.error ?? 'The edit failed.'} — ${reason.slice(0, 220)}` : (r.error ?? 'The edit failed. Please try again.'))
+          setError(reason ? `${r.error ?? 'Засвар амжилтгүй боллоо.'} — ${reason.slice(0, 220)}` : (r.error ?? 'The edit failed. Please try again.'))
         }
       } else {
         await runDevice()
-        toast({ title: 'Background removed', description: 'On-device cut-out replaced your image. Ctrl+Z to undo.' })
+        toast({ title: 'Дэвсгэрийг арилгалаа', description: 'Төхөөрөмж дээр боловсруулсан зургаар солилоо. Ctrl+Z дарж буцаана.' })
         setOpen(false)
       }
     } catch (e) {
       toast({
-        title: 'Background remover',
-        description: e instanceof Error ? e.message : 'Could not remove the background. Please try again.',
+        title: 'Дэвсгэр арилгагч',
+        description: e instanceof Error ? e.message : 'Дэвсгэрийг арилгаж чадсангүй. Дахин оролдоно уу.',
         variant: 'destructive',
       })
     } finally {
@@ -370,25 +370,25 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
 
   const label = busy
     ? phase === 'provider'
-      ? 'Removing…'
+      ? 'Арилгаж байна…'
       : phase === 'model'
-        ? 'Loading model…'
-        : 'Removing…'
-    : 'BG Remover'
+        ? 'Загварыг ачаалж байна…'
+        : 'Арилгаж байна…'
+    : 'Дэвсгэр арилгах'
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} disabled={busy} title="BG Remover — remove the image background" aria-label="Дэвсгэр арилгах">
+        <button className={btnBase} data-active={open} disabled={busy} title="Зургийн дэвсгэр арилгах" aria-label="Дэвсгэр арилгах">
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Eraser size={14} />}
           <span className="text-[12px] hidden lg:inline">{label}</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Eraser size={13} className="text-[#02C0CC]" /> BG Remover
+          <Eraser size={13} className="text-[#02C0CC]" /> Дэвсгэр арилгах
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
-          One click — the background disappears, the subject stays. Choose who does the work:
+          Гол дүрсийг үлдээж дэвсгэрийг арилгана. Боловсруулах орчноо сонгоно уу.
         </p>
         <div className="mb-2.5">
           <EngineToggle engine={engine} onChange={setEngine} />
@@ -414,11 +414,11 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
         )}
         {busy && engine === 'provider' && (
           <div className="mb-2.5 text-[10px] text-white/50 flex items-center gap-1.5">
-            <Loader2 size={11} className="animate-spin" /> Sending the image to the AI provider — larger images can take up to a minute…
+            <Loader2 size={11} className="animate-spin" /> AI үйлчилгээнд зураг илгээж байна. Том зураг нэг минут хүртэл хугацаа шаардана…
           </div>
         )}
         <Button className="btn-cv w-full h-9 text-[12px]" onClick={() => void run()} disabled={busy}>
-          {busy ? <Loader2 size={13} className="animate-spin" /> : 'Remove background'}
+          {busy ? <Loader2 size={13} className="animate-spin" /> : 'Дэвсгэр арилгах'}
         </Button>
       </PopoverContent>
     </Popover>
@@ -435,11 +435,11 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
     if (!target.trim()) return
     setBusy(true)
     const ok = await runImageAI(el, { mode: 'erase', eraseTarget: target.trim() }, (msg) =>
-      toast({ title: 'Magic eraser', description: msg, variant: 'destructive' })
+      toast({ title: 'Ухаалаг баллуур', description: msg, variant: 'destructive' })
     )
     setBusy(false)
     if (ok) {
-      toast({ title: 'Erased', description: `"${target.trim()}" was removed. Ctrl+Z to undo.` })
+      toast({ title: 'Арилгалаа', description: `"${target.trim()}" was removed. Ctrl+Z to undo.` })
       setTarget('')
       setOpen(false)
     }
@@ -448,31 +448,30 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} title="Magic eraser — remove unwanted objects" aria-label="Magic eraser">
+        <button className={btnBase} data-active={open} title="Ухаалаг баллуураар илүүдэл зүйл арилгах" aria-label="Ухаалаг баллуур">
           <Sparkles size={14} />
-          <span className="text-[12px] hidden lg:inline">Magic eraser</span>
+          <span className="text-[12px] hidden lg:inline">Ухаалаг баллуур</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Wand2 size={13} className="text-[#02C0CC]" /> Magic eraser
+          <Wand2 size={13} className="text-[#02C0CC]" /> Ухаалаг баллуур
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
-          Remove an unwanted object from this photo. Describe it — e.g. &quot;the person in the
-          background&quot; or &quot;the trash can on the left&quot;.
+          Арилгах зүйлээ тайлбарлана уу. Жишээ нь “арын хүн” эсвэл “зүүн талын хогийн сав”.
         </p>
         <div className="flex gap-1.5">
           <Input
             value={target}
             onChange={(e) => setTarget(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !busy && void run()}
-            placeholder="What should disappear?"
+            placeholder="Юуг арилгах вэ?"
             className="h-9 bg-white/5 border-white/10 text-white text-[12px]"
-            aria-label="Object to remove"
+            aria-label="Арилгах зүйл"
             maxLength={200}
           />
           <Button className="btn-cv h-9 px-3 shrink-0 text-[12px]" onClick={() => void run()} disabled={busy || !target.trim()}>
-            {busy ? <Loader2 size={13} className="animate-spin" /> : 'Erase'}
+            {busy ? <Loader2 size={13} className="animate-spin" /> : 'Арилгах'}
           </Button>
         </div>
       </PopoverContent>
@@ -498,21 +497,21 @@ export function EnhanceButton({ el }: { el: ImageElement }) {
     setElapsed(0)
     setBusy(true)
     const ok = await runImageAI(el, { mode: 'enhance' }, (msg) =>
-      toast({ title: 'Enhance image', description: msg, variant: 'destructive' })
+      toast({ title: 'Зургийн чанар сайжруулах', description: msg, variant: 'destructive' })
     )
     setBusy(false)
-    if (ok) toast({ title: 'Image enhanced', description: 'Sharper, cleaner photo swapped in. Ctrl+Z to undo.' })
+    if (ok) toast({ title: 'Зургийн чанарыг сайжрууллаа', description: 'Илүү тод зургаар солилоо. Ctrl+Z дарж буцаана.' })
   }
   return (
-    <button className={btnBase} onClick={() => void run()} disabled={busy} title="Enhance image — sharpen & clean up with AI" aria-label="Enhance image" data-testid="enhance-button">
+    <button className={btnBase} onClick={() => void run()} disabled={busy} title="Зургийг хиймэл оюунаар цэвэрлэж, тодруулах" aria-label="Зургийн чанар сайжруулах" data-testid="enhance-button">
       {busy ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />}
-      <span className="text-[12px] hidden lg:inline">{busy ? `Enhancing… ${elapsed}s` : 'Enhance'}</span>
+      <span className="text-[12px] hidden lg:inline">{busy ? `Enhancing… ${elapsed}s` : 'Сайжруулах'}</span>
       {busy && <span className="text-[12px] lg:hidden">{elapsed}s</span>}
     </button>
   )
 }
 
-/** ── v0.26: "Auto adjust" — instant, local histogram auto-correction ──
+/** ── v0.26: "Автомат тохиргоо" — instant, local histogram auto-correction ──
  *  Canva's one-click "Auto" in the Adjust panel. Pure pixel math on a
  *  downscaled sample (fast on any image, no provider, no model): a
  *  percentile stretch on the luma histogram + gentle saturation lift.
@@ -575,13 +574,13 @@ export function AutoAdjustButton({ el, ids }: { el: ImageElement; ids: string[] 
       const update = useEditorStore.getState().updateElements
       update(ids, { brightness, contrast, saturation })
       toast({
-        title: 'Auto-adjusted',
+        title: 'Автоматаар тохирууллаа',
         description: `Brightness ${brightness >= 0 ? '+' : ''}${brightness}, contrast ${contrast >= 0 ? '+' : ''}${contrast}, saturation ${saturation >= 0 ? '+' : ''}${saturation}. Ctrl+Z to undo.`,
       })
     } catch (e) {
       toast({
-        title: 'Auto adjust',
-        description: e instanceof Error ? e.message : 'Could not analyze this image.',
+        title: 'Автомат тохиргоо',
+        description: e instanceof Error ? e.message : 'Зургийг шинжилж чадсангүй.',
         variant: 'destructive',
       })
     } finally {
@@ -593,12 +592,12 @@ export function AutoAdjustButton({ el, ids }: { el: ImageElement; ids: string[] 
       className={btnBase}
       onClick={() => void run()}
       disabled={busy}
-      title="Auto adjust — instant brightness, contrast & saturation correction"
-      aria-label="Auto adjust image"
+      title="Гэрэл, ялгарал, өнгөний ханалтыг автоматаар засах"
+      aria-label="Зургийг автоматаар тохируулах"
       data-testid="auto-adjust-button"
     >
       {busy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-      <span className="text-[12px] hidden lg:inline">{busy ? 'Adjusting…' : 'Auto'}</span>
+      <span className="text-[12px] hidden lg:inline">{busy ? 'Тохируулж байна…' : 'Автомат'}</span>
     </button>
   )
 }
@@ -696,7 +695,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
       const f = factorFor(src.width, src.height, factor)
       if (f === 1) {
         toast({
-          title: 'Upscale',
+          title: 'Нягтаршил өсгөх',
           description: `This image is already at the size cap (${src.width}×${src.height}px).`,
         })
         return
@@ -737,7 +736,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
             return
           } else {
             const reason = providerReason(r.detail)
-            setError(reason ? `${r.error ?? 'The edit failed.'} — ${reason.slice(0, 220)}` : (r.error ?? 'The edit failed. Please try again.'))
+            setError(reason ? `${r.error ?? 'Засвар амжилтгүй боллоо.'} — ${reason.slice(0, 220)}` : (r.error ?? 'The edit failed. Please try again.'))
             return
           }
         } else {
@@ -769,8 +768,8 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
       setOpen(false)
     } catch (e) {
       toast({
-        title: 'Upscale',
-        description: e instanceof Error ? e.message : 'Could not upscale this image.',
+        title: 'Нягтаршил өсгөх',
+        description: e instanceof Error ? e.message : 'Зургийг томруулж чадсангүй.',
         variant: 'destructive',
       })
     } finally {
@@ -782,17 +781,17 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} title="Upscale — enlarge this image (provider or on-device)" aria-label="Upscale image">
+        <button className={btnBase} data-active={open} title="Зургийг төхөөрөмж дээр эсвэл үйлчилгээгээр томруулах" aria-label="Зураг томруулах">
           <Maximize2 size={14} />
-          <span className="text-[12px] hidden lg:inline">Upscale</span>
+          <span className="text-[12px] hidden lg:inline">Нягтаршил өсгөх</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Maximize2 size={13} className="text-[#02C0CC]" /> Upscale
+          <Maximize2 size={13} className="text-[#02C0CC]" /> Нягтаршил өсгөх
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
-          Enlarge to {target}px with alpha discipline. Now {el.naturalWidth}×{el.naturalHeight}px.
+          Томруулах хэмжээ {target}px with alpha discipline. Now {el.naturalWidth}×{el.naturalHeight}px.
         </p>
         <div className="mb-2.5">
           <EngineToggle engine={engine} onChange={setEngine} />
@@ -874,7 +873,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
         mctx.clearRect(0, 0, w, h)
       } catch (err) {
         /* decode failure → show the reason, not an eternal hint */
-        if (!cancelled) setDecodeError(err instanceof Error ? err.message : 'Could not decode the image.')
+        if (!cancelled) setDecodeError(err instanceof Error ? err.message : 'Зургийг уншиж чадсангүй.')
       }
     })()
     return () => {
@@ -970,14 +969,14 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
       const dataUrl = srcCanvas.toDataURL('image/png')
       update([el.id], { src: dataUrl })
       toast({
-        title: 'Erased',
-        description: 'The painted region was reconstructed. Ctrl+Z to undo.',
+        title: 'Арилгалаа',
+        description: 'Будсан хэсгийг сэргээв. Ctrl+Z дарж буцаана.',
       })
       setOpen(false)
     } catch (e) {
       toast({
-        title: 'Brush eraser',
-        description: e instanceof Error ? e.message : 'Could not erase. Please try again.',
+        title: 'Бийрэн баллуур',
+        description: e instanceof Error ? e.message : 'Арилгаж чадсангүй. Дахин оролдоно уу.',
         variant: 'destructive',
       })
     } finally {
@@ -987,19 +986,18 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <button className={btnBase} onClick={() => setOpen(true)} title="Brush eraser — paint over anything to remove it" aria-label="Brush eraser">
+      <button className={btnBase} onClick={() => setOpen(true)} title="Арилгах зүйлээ бийрээр будна уу" aria-label="Бийрэн баллуур">
         <Brush size={14} />
-        <span className="text-[12px] hidden lg:inline">Brush eraser</span>
+        <span className="text-[12px] hidden lg:inline">Бийрэн баллуур</span>
       </button>
       <DialogContent className="max-w-[720px] rounded-2xl bg-[#14161B] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-1.5 text-[15px]">
-            <Brush size={15} className="text-[#02C0CC]" /> Brush eraser
+            <Brush size={15} className="text-[#02C0CC]" /> Бийрэн баллуур
           </DialogTitle>
         </DialogHeader>
         <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">
-          Paint over whatever should disappear — people, objects, watermarks. The region is rebuilt from
-          its surroundings, entirely on your device (works offline, on any image).
+          Арилгах хэсгээ будна уу. Таны төхөөрөмж ойр орчмын дүрслэлээр тэр хэсгийг нөхнө. Интернэт шаардахгүй.
         </p>
         <div
           ref={wrapRef}
@@ -1011,7 +1009,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             ref={maskRef}
             className="absolute inset-0 w-full h-full"
             style={{ cursor: 'crosshair' }}
-            aria-label="Erase brush area"
+            aria-label="Будсан хэсгийг арилгах"
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId)
               painting.current = true
@@ -1035,7 +1033,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
           />
           {!disp && !decodeError && (
             <div className="flex items-center justify-center h-56 text-[12px] text-white/45">
-              <Loader2 size={13} className="animate-spin mr-2" /> Decoding image…
+              <Loader2 size={13} className="animate-spin mr-2" /> Зургийг уншиж байна…
             </div>
           )}
           {decodeError && (
@@ -1055,7 +1053,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
           )}
         </div>
         <div className="flex items-center gap-3 mt-1">
-          <span className="text-[11px] text-white/55 shrink-0">Brush</span>
+          <span className="text-[11px] text-white/55 shrink-0">Бийр</span>
           <input
             type="range"
             min={8}
@@ -1063,7 +1061,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             value={brush}
             onChange={(e) => setBrush(Number(e.target.value))}
             className="flex-1 accent-[#02C0CC]"
-            aria-label="Brush size"
+            aria-label="Бийрийн хэмжээ"
           />
           <span className="text-[11px] text-white/40 w-8 text-right">{brush}px</span>
           <button
@@ -1078,7 +1076,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             Цуцлах
           </Button>
           <Button className="btn-cv h-9 px-4 text-[12px]" onClick={() => void run()} disabled={busy || !painted}>
-            {busy ? <Loader2 size={13} className="animate-spin" /> : 'Erase painted area'}
+            {busy ? <Loader2 size={13} className="animate-spin" /> : 'Будсан хэсгийг арилгах'}
           </Button>
         </div>
       </DialogContent>
@@ -1118,12 +1116,12 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
         body: JSON.stringify({ image }),
       })
       const data = (await res.json()) as { alt?: string; error?: string }
-      if (!res.ok || !data.alt) throw new Error(data.error ?? 'Generation failed')
+      if (!res.ok || !data.alt) throw new Error(data.error ?? 'Үүсгэж чадсангүй')
       setValue(data.alt)
     } catch (e) {
       toast({
-        title: 'Alt text',
-        description: e instanceof Error ? e.message : 'Could not generate. Try again.',
+        title: 'Зургийн тайлбар',
+        description: e instanceof Error ? e.message : 'Үүсгэж чадсангүй. Дахин оролдоно уу.',
         variant: 'destructive',
       })
     } finally {
@@ -1134,33 +1132,32 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
   const save = () => {
     const alt = value.trim().slice(0, 200)
     update([el.id], alt ? { alt } : { alt: undefined })
-    toast({ title: alt ? 'Alt text saved' : 'Alt text cleared', description: 'Used by screen readers — never shown visually.' })
+    toast({ title: alt ? 'Тайлбар хадгалагдлаа' : 'Тайлбар ариллаа', description: 'Зөвхөн дэлгэц уншигчид зориулагдсан. Зураг дээр харагдахгүй.' })
     setOpen(false)
   }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} title="Alt text — describe this image for screen readers" aria-label="Alt text">
+        <button className={btnBase} data-active={open} title="Дэлгэц уншигчид зориулсан зургийн тайлбар" aria-label="Зургийн тайлбар">
           <Accessibility size={14} />
-          <span className="text-[12px] hidden lg:inline">Alt</span>
-          {el.alt ? <span className="w-1.5 h-1.5 rounded-full bg-[#02C0CC]" title="Has alt text" /> : null}
+          <span className="text-[12px] hidden lg:inline">Тайлбар</span>
+          {el.alt ? <span className="w-1.5 h-1.5 rounded-full bg-[#02C0CC]" title="Тайлбартай" /> : null}
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Accessibility size={13} className="text-[#02C0CC]" /> Alt text
+          <Accessibility size={13} className="text-[#02C0CC]" /> Зургийн тайлбар
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
-          One sentence describing what is in the image — read aloud by screen readers, required for accessible
-          exports.
+          Зургийг нэг өгүүлбэрээр тайлбарлана уу. Дэлгэц уншигч энэ тайлбарыг унших тул хүртээмжтэй файл бэлтгэхэд шаардлагатай.
         </p>
         <textarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="e.g. A barista pouring latte art in a sunlit café"
+          placeholder="Жишээ нь нар туссан кафед бариста латте дээр хээ зурж байна"
           className="w-full h-20 resize-none rounded-lg bg-white/5 border border-white/10 px-2.5 py-2 text-[12px] text-white/85 placeholder:text-white/30 focus:outline-none focus:border-[#02C0CC]"
-          aria-label="Alt text"
+          aria-label="Зургийн тайлбар"
           maxLength={200}
           data-testid="alt-text-input"
         />

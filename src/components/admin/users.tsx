@@ -88,7 +88,7 @@ export function AdminUsers() {
         <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</div>
       )}
       <Card
-        title={data ? `${fmt(data.total)} account${data.total === 1 ? '' : 's'}` : 'Accounts'}
+        title={data ? `${fmt(data.total)} account${data.total === 1 ? '' : 's'}` : 'Бүртгэлүүд'}
         right={
           <div className="relative">
             <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -98,8 +98,8 @@ export function AdminUsers() {
                 setQ(e.target.value)
                 setPage(0)
               }}
-              placeholder="Search username…"
-              aria-label="Search users by username"
+              placeholder="Нэрээр хайх…"
+              aria-label="Хэрэглэгчийн нэрээр хайх"
               className="h-8 w-44 rounded-lg border bg-background pl-8 pr-2 text-sm outline-none focus:ring-2 focus:ring-ring sm:w-56"
             />
           </div>
@@ -109,27 +109,27 @@ export function AdminUsers() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                <th className="py-2 pr-3 font-medium">Username</th>
-                <th className="py-2 pr-3 font-medium">Role</th>
-                <th className="py-2 pr-3 text-right font-medium">Designs</th>
-                <th className="py-2 pr-3 text-right font-medium">Sessions</th>
-                <th className="py-2 pr-3 font-medium">Last active</th>
-                <th className="py-2 pr-3 font-medium">Joined</th>
-                <th className="py-2 text-right font-medium">Actions</th>
+                <th className="py-2 pr-3 font-medium">Хэрэглэгчийн нэр</th>
+                <th className="py-2 pr-3 font-medium">Эрх</th>
+                <th className="py-2 pr-3 text-right font-medium">Дизайнууд</th>
+                <th className="py-2 pr-3 text-right font-medium">Нэвтрэлт</th>
+                <th className="py-2 pr-3 font-medium">Сүүлд идэвхтэй байсан</th>
+                <th className="py-2 pr-3 font-medium">Бүртгүүлсэн</th>
+                <th className="py-2 text-right font-medium">Үйлдэл</th>
               </tr>
             </thead>
             <tbody>
               {!data && (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-muted-foreground">
-                    loading…
+                    Ачаалж байна…
                   </td>
                 </tr>
               )}
               {data?.users.length === 0 && (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-muted-foreground">
-                    no accounts match “{q}”
+                    Тохирох хэрэглэгч алга “{q}”
                   </td>
                 </tr>
               )}
@@ -157,14 +157,14 @@ export function AdminUsers() {
                               disabled={busy}
                               className="rounded-lg bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground disabled:opacity-50"
                             >
-                              confirm
+                              Батлах
                             </button>
                             <button
                               onClick={() => setPending(null)}
                               disabled={busy}
                               className="rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-50"
                             >
-                              cancel
+                              Цуцлах
                             </button>
                           </>
                         ) : (
@@ -172,7 +172,7 @@ export function AdminUsers() {
                             <button
                               onClick={() => setPending({ kind: 'role', row, next: row.admin ? 'user' : 'admin' })}
                               disabled={busy}
-                              title={row.admin ? 'Remove admin rights' : 'Grant admin rights'}
+                              title={row.admin ? 'Администраторын эрх хасах' : 'Администраторын эрх олгох'}
                               className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted disabled:opacity-50"
                             >
                               {row.admin ? <ShieldOff size={13} /> : <ShieldCheck size={13} />}
@@ -181,10 +181,10 @@ export function AdminUsers() {
                             <button
                               onClick={() => setPending({ kind: 'sessions', row })}
                               disabled={busy}
-                              title="Sign this user out everywhere"
+                              title="Хэрэглэгчийг бүх төхөөрөмжөөс гаргах"
                               className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted disabled:opacity-50"
                             >
-                              <LogOut size={13} /> sign out
+                              <LogOut size={13} /> Гаргах
                             </button>
                           </>
                         )}
@@ -195,14 +195,14 @@ export function AdminUsers() {
                               disabled={busy}
                               className="rounded-lg bg-destructive px-2.5 py-1 text-xs font-medium text-white disabled:opacity-50"
                             >
-                              confirm sign-out
+                              Гарахыг батлах
                             </button>
                             <button
                               onClick={() => setPending(null)}
                               disabled={busy}
                               className="rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-50"
                             >
-                              cancel
+                              Цуцлах
                             </button>
                           </>
                         )}
@@ -217,7 +217,7 @@ export function AdminUsers() {
         {data && data.total > data.pageSize && (
           <div className="mt-4 flex items-center justify-between text-sm">
             <span className="text-muted-foreground">
-              page {data.page + 1} / {pages}
+              Хуудас {data.page + 1} / {pages}
             </span>
             <div className="flex gap-2">
               <button
@@ -225,21 +225,21 @@ export function AdminUsers() {
                 disabled={data.page === 0}
                 className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-40"
               >
-                <ChevronLeft size={13} /> prev
+                <ChevronLeft size={13} /> Өмнөх
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(pages - 1, p + 1))}
                 disabled={data.page >= pages - 1}
                 className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-40"
               >
-                next <ChevronRight size={13} />
+                Дараах <ChevronRight size={13} />
               </button>
             </div>
           </div>
         )}
       </Card>
       <p className="text-xs text-muted-foreground">
-        Admin rights come from the <code className="rounded bg-muted px-1">CANVIX_ADMIN_USERS</code> environment variable
+        Администраторын эрхийг тодорхойлох тохиргоо <code className="rounded bg-muted px-1">CANVIX_ADMIN_USERS</code> environment variable
         (always wins, shown as <span className="font-medium">· env</span>) or from this table. Role changes refuse
         self-modification — a second administrator or the env variable is the recovery path.
       </p>

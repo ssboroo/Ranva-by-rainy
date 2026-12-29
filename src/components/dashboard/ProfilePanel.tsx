@@ -68,17 +68,17 @@ interface ApiKeyRow {
 }
 
 const API_SCOPE_OPTIONS = [
-  { id: 'designs:read', label: 'designs:read', hint: 'List and read your designs over the REST API' },
-  { id: 'designs:write', label: 'designs:write', hint: 'Create and update your designs (reserved — not enforced by any endpoint yet)' },
-  { id: 'mcp', label: 'mcp', hint: 'Connect AI agents (Claude, Cursor…) to YOUR designs via the MCP endpoint — tools are scoped to your account' },
+  { id: 'designs:read', label: 'designs:read', hint: 'REST API-аар дизайны жагсаалтыг харах, унших' },
+  { id: 'designs:write', label: 'designs:write', hint: 'Дизайн үүсгэх, шинэчлэх (эрхийн шалгалт хараахан хэрэгжээгүй)' },
+  { id: 'mcp', label: 'mcp', hint: 'AI агентыг MCP-ээр холбоно. Хандалт зөвхөн таны бүртгэлээр хязгаарлагдана.' },
 ] as const
 
 const SLOT_OPTIONS = [
-  { id: 'text', label: 'Текст', icon: Bot, hint: 'Magic Write, Assistant, Translate, Plan, Notes, Theme' },
-  { id: 'vision', label: 'Vision', icon: Eye, hint: 'Alt text, Magic Layers' },
-  { id: 'image', label: 'Зураг', icon: ImageIcon, hint: 'Image generation' },
-  { id: 'imageEdit', label: 'Image edit', icon: PenLine, hint: 'Magic Eraser / Enhance' },
-  { id: 'video', label: 'Видео', icon: Clapperboard, hint: 'Text-to-video' },
+  { id: 'text', label: 'Текст', icon: Bot, hint: 'Ухаалаг бичвэр, туслах, орчуулга, төлөвлөгөө, тэмдэглэл, хэв маяг' },
+  { id: 'vision', label: 'Зураг таних', icon: Eye, hint: 'Зургийн тайлбар, ухаалаг давхарга' },
+  { id: 'image', label: 'Зураг', icon: ImageIcon, hint: 'Зураг үүсгэх' },
+  { id: 'imageEdit', label: 'Зураг засах', icon: PenLine, hint: 'Ухаалаг баллуур, чанар сайжруулах' },
+  { id: 'video', label: 'Видео', icon: Clapperboard, hint: 'Бичвэрээс видео үүсгэх' },
 ] as const
 
 const EMPTY_FORM = {
@@ -109,11 +109,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         return
       }
       const data = (await res.json()) as { providers?: ProviderRow[]; error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not load providers.')
+      if (!res.ok) throw new Error(data.error ?? 'Үйлчилгээг ачаалж чадсангүй.')
       setProviders(data.providers ?? [])
       setLoadError(null)
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Could not load providers.')
+      setLoadError(err instanceof Error ? err.message : 'Үйлчилгээг ачаалж чадсангүй.')
       setProviders([])
     }
   }, [])
@@ -172,12 +172,12 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         body: JSON.stringify(body),
       })
       const data = (await res.json()) as { error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not save the provider.')
-      toast({ title: editing ? 'Provider updated' : 'Provider saved' })
+      if (!res.ok) throw new Error(data.error ?? 'Үйлчилгээг хадгалж чадсангүй.')
+      toast({ title: editing ? 'Үйлчилгээг шинэчиллээ' : 'Үйлчилгээг хадгаллаа' })
       setFormOpen(false)
       await load()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not save the provider.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : 'Үйлчилгээг хадгалж чадсангүй.', variant: 'destructive' })
     } finally {
       setSaving(false)
     }
@@ -188,11 +188,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
     try {
       const res = await fetch(`/api/profile/ai-providers?id=${encodeURIComponent(p.id)}`, { method: 'DELETE' })
       const data = (await res.json()) as { error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not remove the provider.')
-      toast({ title: 'Provider removed' })
+      if (!res.ok) throw new Error(data.error ?? 'Үйлчилгээг хасаж чадсангүй.')
+      toast({ title: 'Үйлчилгээг хаслаа' })
       await load()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not remove the provider.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : 'Үйлчилгээг хасаж чадсангүй.', variant: 'destructive' })
     }
   }
 
@@ -209,7 +209,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         ...r,
         [p.id]: res.ok && data.ok
           ? { ok: true, msg: `Connection ok — model answered “${(data.sample ?? 'ok').slice(0, 24)}”` }
-          : { ok: false, msg: data.error ?? 'Test failed.' },
+          : { ok: false, msg: data.error ?? 'Шалгалт амжилтгүй боллоо.' },
       }))
     } catch {
       setTestResult((r) => ({ ...r, [p.id]: { ok: false, msg: 'Test failed — network error.' } }))
@@ -237,7 +237,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         return
       }
       const data = (await res.json()) as { keys?: ApiKeyRow[]; error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not load API keys.')
+      if (!res.ok) throw new Error(data.error ?? 'API түлхүүр ачаалж чадсангүй.')
       setApiKeys(data.keys ?? [])
     } catch {
       setApiKeys([])
@@ -259,14 +259,14 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         body: JSON.stringify({ label: keyLabel, scopes: keyScopes }),
       })
       const data = (await res.json()) as { key?: string; error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not create the key.')
+      if (!res.ok) throw new Error(data.error ?? 'Түлхүүр үүсгэж чадсангүй.')
       setFreshKey(data.key ?? null)
       setKeyLabel('')
       setKeyScopes(['designs:read'])
       setKeyFormOpen(false)
       await loadKeys()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not create the key.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : 'Түлхүүр үүсгэж чадсангүй.', variant: 'destructive' })
     } finally {
       setKeySaving(false)
     }
@@ -277,11 +277,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
     try {
       const res = await fetch(`/api/keys/${encodeURIComponent(k.id)}`, { method: 'DELETE' })
       const data = (await res.json()) as { error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not revoke the key.')
-      toast({ title: 'Key revoked' })
+      if (!res.ok) throw new Error(data.error ?? 'Түлхүүрийг хүчингүй болгож чадсангүй.')
+      toast({ title: 'Түлхүүрийг хүчингүй болголоо' })
       await loadKeys()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not revoke the key.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : 'Түлхүүрийг хүчингүй болгож чадсангүй.', variant: 'destructive' })
     }
   }
 
@@ -303,8 +303,8 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#16181D] border-white/10 text-white">
         <DialogHeader>
-          <DialogTitle>Your profile</DialogTitle>
-          <DialogDescription>Your account and your own AI provider keys (used before this instance&apos;s providers).</DialogDescription>
+          <DialogTitle>Миний бүртгэл</DialogTitle>
+          <DialogDescription>Таны бүртгэл болон серверийн түлхүүрээс түрүүлж ашиглах хувийн AI түлхүүрүүд.</DialogDescription>
         </DialogHeader>
 
         {/* ── account card ── */}
@@ -321,7 +321,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 </span>
               )}
             </div>
-            <div className="text-[12px] text-white/45">Member since {memberSince} · designs stay private to your account</div>
+            <div className="text-[12px] text-white/45">Бүртгүүлсэн огноо {memberSince} · designs stay private to your account</div>
           </div>
         </div>
 
@@ -329,14 +329,14 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 font-semibold text-[14px]">
-              <KeyRound size={15} className="text-[#00C4CC]" /> Your AI providers
+              <KeyRound size={15} className="text-[#00C4CC]" /> Миний AI үйлчилгээнүүд
             </div>
             <Button size="sm" className="btn-cv rounded-full px-3 h-8 gap-1.5" onClick={openAdd}>
-              <Plus size={14} /> Add provider
+              <Plus size={14} /> Үйлчилгээ нэмэх
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
-            Bring your own key: providers you save here answer the AI features <span className="text-white/75 font-medium">before</span> the
+            Энд хадгалсан хувийн түлхүүрүүдийг <span className="text-white/75 font-medium">түрүүлж ашиглана</span> the
             instance-wide ones — your work never spends the operator&apos;s quota. Keys stay on the server and are never shown back.
           </p>
 
@@ -350,7 +350,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
             </div>
           ) : providers.length === 0 && !formOpen ? (
             <div className="text-center py-8 text-white/45 text-[13px]">
-              No providers yet — add one to power the AI features with your own key.
+              Үйлчилгээ алга. Өөрийн түлхүүрээр хиймэл оюун ашиглахын тулд үйлчилгээ нэмнэ үү.
             </div>
           ) : (
             <div className="space-y-2">
@@ -364,7 +364,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Test connection" disabled={testingId === p.id} onClick={() => void test(p)}>
+                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Холболт шалгах" disabled={testingId === p.id} onClick={() => void test(p)}>
                         {testingId === p.id ? <Loader2 size={14} className="animate-spin" /> : <PlugZap size={14} />}
                       </Button>
                       <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Засах" onClick={() => openEdit(p)}>
@@ -403,17 +403,17 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
             <div className="mt-3 rounded-lg border border-white/10 bg-[#0F1115] p-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Label</label>
+                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Нэр</label>
                   <Input
                     className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px]"
-                    placeholder="My OpenAI key"
+                    placeholder="Миний OpenAI түлхүүр"
                     value={form.label}
                     maxLength={60}
                     onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))}
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">API key</label>
+                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">API түлхүүр</label>
                   <Input
                     className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px] font-mono"
                     type="password"
@@ -424,7 +424,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 </div>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Base URL (OpenAI-compatible)</label>
+                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Үндсэн хаяг (OpenAI-тай нийцтэй)</label>
                 <Input
                   className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px]"
                   placeholder="https://api.openai.com/v1"
@@ -433,7 +433,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Capability slots</label>
+                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Үйлдлийн тохиргоо</label>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {SLOT_OPTIONS.map((o) => {
                     const active = form.slots.includes(o.id)
@@ -466,7 +466,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                       </label>
                       <Input
                         className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px] font-mono"
-                        placeholder="provider default"
+                        placeholder="Үйлчилгээний үндсэн тохиргоо"
                         maxLength={120}
                         value={form.models[slot] ?? ''}
                         onChange={(e) => setForm((f) => ({ ...f, models: { ...f.models, [slot]: e.target.value } }))}
@@ -480,7 +480,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                   Цуцлах
                 </Button>
                 <Button size="sm" className="btn-cv h-8 gap-1.5" disabled={saving || !form.label.trim() || !form.baseUrl.trim() || (!editing && !form.apiKey)} onClick={() => void save()}>
-                  {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {editing ? 'Save changes' : 'Save provider'}
+                  {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {editing ? 'Өөрчлөлтийг хадгалах' : 'Үйлчилгээ хадгалах'}
                 </Button>
               </div>
             </div>
@@ -490,7 +490,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4" data-testid="api-keys-card">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 font-semibold text-[14px]">
-              <Braces size={15} className="text-[#00C4CC]" /> API keys
+              <Braces size={15} className="text-[#00C4CC]" /> API түлхүүрүүд
             </div>
             <Button
               size="sm"
@@ -500,11 +500,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 setKeyFormOpen((v) => !v)
               }}
             >
-              <Plus size={14} /> Create key
+              <Plus size={14} /> Түлхүүр үүсгэх
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
-            Script against Canvix over REST: send <span className="font-mono text-white/75">Authorization: Bearer &lt;key&gt;</span> to{' '}
+            Ranva by Rainy REST API-д хүсэлт илгээхдээ <span className="font-mono text-white/75">Authorization: Bearer &lt;key&gt;</span> to{' '}
             <span className="font-mono text-white/75">/api/v1/designs</span>. Keys are shown once at creation and can be revoked any
             time — see docs/API.md for the full surface.
           </p>
@@ -512,11 +512,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
           {/* the raw key, shown exactly once */}
           {freshKey && (
             <div className="mb-3 rounded-lg border border-[#00C4CC]/30 bg-[#00C4CC]/10 p-3">
-              <div className="text-[12px] text-[#8fe8ef] font-semibold mb-1.5">Copy this key now — it will not be shown again.</div>
+              <div className="text-[12px] text-[#8fe8ef] font-semibold mb-1.5">Түлхүүрээ одоо хуулна уу. Дахин харуулахгүй.</div>
               <div className="flex items-center gap-2">
                 <code className="flex-1 min-w-0 break-all font-mono text-[12px] text-white/90 bg-black/30 rounded px-2 py-1.5">{freshKey}</code>
                 <Button size="sm" className="btn-cv h-8 px-3 gap-1.5 shrink-0" onClick={() => void copyFreshKey()}>
-                  {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+                  {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Хууллаа' : 'Хуулах'}
                 </Button>
               </div>
             </div>
@@ -525,18 +525,18 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
           {keyFormOpen && (
             <div className="mb-3 rounded-lg border border-white/10 bg-[#0F1115] p-4 space-y-3" data-testid="api-key-form">
               <div>
-                <label htmlFor="api-key-label" className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Label</label>
+                <label htmlFor="api-key-label" className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Нэр</label>
                 <Input
                   id="api-key-label"
                   className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px]"
-                  placeholder="CI export script"
+                  placeholder="CI экспортын скрипт"
                   value={keyLabel}
                   maxLength={40}
                   onChange={(e) => setKeyLabel(e.target.value)}
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Scopes</label>
+                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Хандах эрх</label>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {API_SCOPE_OPTIONS.map((o) => {
                     const active = keyScopes.includes(o.id)
@@ -575,7 +575,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               <Loader2 size={15} className="animate-spin" /> Ачаалж байна…
             </div>
           ) : apiKeys.length === 0 ? (
-            <div className="text-center py-6 text-white/45 text-[13px]">No API keys yet.</div>
+            <div className="text-center py-6 text-white/45 text-[13px]">API түлхүүр алга.</div>
           ) : (
             <div className="space-y-2">
               {apiKeys.map((k) => {
@@ -588,12 +588,12 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                           {k.label}
                           {revoked && (
                             <span className="text-[10px] font-bold uppercase tracking-wide bg-red-500/15 text-red-300 border border-red-500/30 rounded px-1.5 py-0.5">
-                              revoked
+                              хүчингүй
                             </span>
                           )}
                         </div>
                         <div className="text-[11px] text-white/45">
-                          created {fmtKeyDate(k.createdAt)} · last used {fmtKeyDate(k.lastUsedAt)}
+                          үүсгэсэн {fmtKeyDate(k.createdAt)} · last used {fmtKeyDate(k.lastUsedAt)}
                         </div>
                       </div>
                       {!revoked && (
@@ -601,7 +601,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                           size="sm"
                           variant="ghost"
                           className="h-8 w-8 p-0 text-white/70 hover:text-red-300 shrink-0"
-                          title="Revoke key"
+                          title="Түлхүүр хүчингүй болгох"
                           aria-label={`Revoke API key ${k.label}`}
                           onClick={() => void revokeKey(k)}
                         >

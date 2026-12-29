@@ -27,9 +27,9 @@ internal sealed record RuntimeUpdateInfo(
 
 internal sealed class MainForm : Form
 {
-    private const string RepositoryUrl = "https://github.com/mir-ashiq/canvix";
-    private const string LatestReleaseApiUrl = "https://api.github.com/repos/mir-ashiq/canvix/releases/latest";
-    private const string InstallerAssetName = "CanvixSetup.exe";
+    private const string RepositoryUrl = "https://github.com/ssboroo/Ranva-by-rainy";
+    private const string LatestReleaseApiUrl = "https://api.github.com/repos/ssboroo/Ranva-by-rainy/releases/latest";
+    private const string InstallerAssetName = "RanvaByRainySetup.exe";
     private const int AppPort = 3000;
     private const int PostgresPort = 54321;
 
@@ -38,7 +38,7 @@ internal sealed class MainForm : Form
     private readonly string _runtimeDirectory = Path.Combine(AppContext.BaseDirectory, "runtime");
     private readonly string _applicationDirectory = Path.Combine(AppContext.BaseDirectory, "app");
     private readonly string _dataDirectory = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Canvix");
+        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Ranva by Rainy");
     private readonly Version _currentVersion = GetCurrentVersion();
     private readonly Label _status = new() { AutoSize = true, MaximumSize = new Size(410, 0) };
     private readonly ProgressBar _progress = new()
@@ -49,10 +49,10 @@ internal sealed class MainForm : Form
         Visible = false,
         Height = 8,
     };
-    private readonly Button _startButton = new() { Text = "Start Canvix", AutoSize = true };
-    private readonly Button _stopButton = new() { Text = "Stop", AutoSize = true };
-    private readonly Button _checkButton = new() { Text = "Check for updates", AutoSize = true };
-    private readonly Button _openButton = new() { Text = "Open GitHub", AutoSize = true };
+    private readonly Button _startButton = new() { Text = "Эхлүүлэх", AutoSize = true };
+    private readonly Button _stopButton = new() { Text = "Зогсоох", AutoSize = true };
+    private readonly Button _checkButton = new() { Text = "Шинэчлэлт шалгах", AutoSize = true };
+    private readonly Button _openButton = new() { Text = "GitHub нээх", AutoSize = true };
     private Process? _applicationProcess;
 
     private string EnvPath => Path.Combine(_dataDirectory, ".env");
@@ -64,20 +64,20 @@ internal sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "Canvix";
+        Text = "Ranva by Rainy";
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(460, 220);
+        ClientSize = new Size(620, 265);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
 
         var title = new Label
         {
-            Text = "Canvix",
+            Text = "Ranva by Rainy",
             AutoSize = true,
             Font = new Font(Font.FontFamily, 18, FontStyle.Bold),
         };
-        var version = new Label { Text = $"Version {_currentVersion}", AutoSize = true };
-        _status.Text = "Checking for updates...";
+        var version = new Label { Text = $"Хувилбар {_currentVersion}", AutoSize = true };
+        _status.Text = "Шинэчлэлт шалгаж байна…";
 
         _startButton.Click += async (_, _) => await StartCanvixAsync();
         _stopButton.Click += async (_, _) => await StopCanvixAsync();
@@ -130,35 +130,35 @@ internal sealed class MainForm : Form
     private async Task StartCanvixAsync()
     {
         var elapsed = Stopwatch.StartNew();
-        var phase = "Starting local Canvix";
+        var phase = "Ranva by Rainy-г эхлүүлж байна";
         using var statusTimer = new System.Windows.Forms.Timer { Interval = 1000 };
         statusTimer.Tick += (_, _) => SetStatus($"{phase} ({elapsed.Elapsed:mm\\:ss})");
         SetBusy(true, $"{phase} (00:00)");
         statusTimer.Start();
         try
         {
-            phase = "Checking the standalone runtime";
+            phase = "Ажиллах орчныг шалгаж байна";
             SetStatus($"{phase} ({elapsed.Elapsed:mm\\:ss})");
             EnsureRuntimeFiles();
             EnsureEnvironmentFile();
 
-            phase = "Starting local PostgreSQL";
+            phase = "PostgreSQL-г эхлүүлж байна";
             SetStatus($"{phase} ({elapsed.Elapsed:mm\\:ss})");
             await EnsurePostgresAsync();
 
-            phase = "Preparing the local database";
+            phase = "Өгөгдлийн санг бэлдэж байна";
             SetStatus($"{phase} ({elapsed.Elapsed:mm\\:ss})");
             await RunDatabaseSetupAsync();
 
-            phase = "Starting the Canvix server";
+            phase = "Серверийг эхлүүлж байна";
             SetStatus($"{phase} ({elapsed.Elapsed:mm\\:ss})");
             await StartApplicationAsync();
-            SetStatus($"Canvix is running at http://127.0.0.1:{AppPort} ({elapsed.Elapsed:mm\\:ss})");
+            SetStatus($"Ranva by Rainy ажиллаж байна http://127.0.0.1:{AppPort} ({elapsed.Elapsed:mm\\:ss})");
             OpenUrl($"http://127.0.0.1:{AppPort}");
         }
         catch (Exception ex)
         {
-            SetStatus($"Could not start Canvix after {elapsed.Elapsed:mm\\:ss}: {ex.Message}");
+            SetStatus($"Эхлүүлж чадсангүй. Зарцуулсан хугацаа {elapsed.Elapsed:mm\\:ss}: {ex.Message}");
         }
         finally
         {
@@ -169,16 +169,16 @@ internal sealed class MainForm : Form
 
     private async Task StopCanvixAsync()
     {
-        SetBusy(true, "Stopping local Canvix...");
+        SetBusy(true, "Программыг зогсоож байна…");
         try
         {
             await StopApplicationAsync();
             await StopPostgresAsync();
-            SetStatus("Canvix is stopped. Local PostgreSQL data was kept.");
+            SetStatus("Программыг зогсоолоо. PostgreSQL өгөгдөл хэвээр үлдлээ.");
         }
         catch (Exception ex)
         {
-            SetStatus($"Could not stop Canvix: {ex.Message}");
+            SetStatus($"Зогсоож чадсангүй: {ex.Message}");
         }
         finally
         {
@@ -188,7 +188,7 @@ internal sealed class MainForm : Form
 
     private async Task CheckForUpdateAsync(bool automatic)
     {
-        SetBusy(true, "Checking GitHub for updates...");
+        SetBusy(true, "GitHub дээр шинэ хувилбар шалгаж байна…");
         try
         {
             ReleaseInfo? release = null;
@@ -204,8 +204,8 @@ internal sealed class MainForm : Form
 
             var rows = BuildUpdateRows(release, githubError);
             var dialogMessage = rows.Any(update => update.CanUpdate)
-                ? "Download and install the latest Canvix package?"
-                : "Canvix is up to date.";
+                ? "Шинэ хувилбарыг татаж суулгах уу?"
+                : "Та хамгийн сүүлийн хувилбарыг ашиглаж байна.";
             using var dialog = new UpdateDialog(rows, dialogMessage);
             if (dialog.ShowDialog(this) == DialogResult.Yes && release?.DownloadUri is not null)
             {
@@ -213,11 +213,11 @@ internal sealed class MainForm : Form
                 return;
             }
 
-            SetStatus("Update check complete.");
+            SetStatus("Шинэчлэлт шалгаж дууслаа.");
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or InvalidOperationException)
         {
-            SetStatus(automatic ? "Startup update check skipped: " + ex.Message : "Update check failed: " + ex.Message);
+            SetStatus(automatic ? "Эхлэх үеийн шалгалтыг алгаслаа. " + ex.Message : "Шинэчлэлт шалгаж чадсангүй. " + ex.Message);
         }
         finally
         {
@@ -236,7 +236,7 @@ internal sealed class MainForm : Form
 
         return
         [
-            new RuntimeUpdateInfo("Canvix package", launcherVersion, availableVersion, launcherStatus, launcherCanUpdate),
+            new RuntimeUpdateInfo("Ranva by Rainy", launcherVersion, availableVersion, launcherStatus, launcherCanUpdate),
             new RuntimeUpdateInfo("Node.js runtime", "bundled", "bundled", "bundled", false),
             new RuntimeUpdateInfo("PostgreSQL runtime", "17.12", "bundled", "bundled", false),
         ];
@@ -244,19 +244,19 @@ internal sealed class MainForm : Form
 
     private async Task DownloadAndInstallAsync(ReleaseInfo release)
     {
-        SetBusy(true, $"Downloading Canvix {release.Version}...");
-        var installerPath = Path.Combine(Path.GetTempPath(), $"CanvixSetup-{release.Version}.exe");
+        SetBusy(true, $"{release.Version} хувилбарыг татаж байна…");
+        var installerPath = Path.Combine(Path.GetTempPath(), $"RanvaByRainySetup-{release.Version}.exe");
         try
         {
             await StopApplicationAsync();
             await StopPostgresAsync();
 
-            var downloadUri = release.DownloadUri ?? throw new InvalidOperationException("This release has no setup EXE.");
+            var downloadUri = release.DownloadUri ?? throw new InvalidOperationException("Энэ хувилбарт EXE суулгац алга.");
             using var response = await Http.GetAsync(downloadUri, HttpCompletionOption.ResponseHeadersRead);
             response.EnsureSuccessStatusCode();
             if (response.Content.Headers.ContentLength is > 4L * 1024 * 1024 * 1024)
             {
-                throw new InvalidOperationException("The installer is larger than the safety limit.");
+                throw new InvalidOperationException("Суулгацын хэмжээ зөвшөөрсөн хязгаараас их байна.");
             }
 
             await using (var input = await response.Content.ReadAsStreamAsync())
@@ -294,7 +294,7 @@ internal sealed class MainForm : Form
         var missing = required.Where(path => !File.Exists(path)).ToArray();
         if (missing.Length > 0)
         {
-            throw new InvalidOperationException("The standalone runtime is incomplete. Reinstall Canvix.");
+            throw new InvalidOperationException("Ажиллах орчин дутуу байна. Программыг дахин суулгана уу.");
         }
     }
 
@@ -307,7 +307,7 @@ internal sealed class MainForm : Form
             {
                 if (Directory.Exists(PostgresDataDirectory) && Directory.EnumerateFileSystemEntries(PostgresDataDirectory).Any())
                 {
-                    throw new InvalidOperationException("The local PostgreSQL data directory is incomplete. Back it up, then reinstall Canvix.");
+                    throw new InvalidOperationException("PostgreSQL өгөгдлийн хавтас дутуу байна. Нөөцлөөд дахин суулгана уу.");
                 }
 
                 await InitializePostgresAsync();
@@ -380,7 +380,7 @@ internal sealed class MainForm : Form
         if (result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                string.IsNullOrWhiteSpace(result.Error) ? "Local database setup failed." : result.Error.Trim());
+                string.IsNullOrWhiteSpace(result.Error) ? "Өгөгдлийн сан тохируулахад алдаа гарлаа." : result.Error.Trim());
         }
     }
 
@@ -399,20 +399,20 @@ internal sealed class MainForm : Form
         foreach (var pair in LoadEnvironment()) startInfo.Environment[pair.Key] = pair.Value;
 
         _applicationProcess = Process.Start(startInfo)
-            ?? throw new InvalidOperationException("Canvix server could not start.");
+            ?? throw new InvalidOperationException("Серверийг эхлүүлж чадсангүй.");
         File.WriteAllText(AppPidPath, _applicationProcess.Id.ToString(CultureInfo.InvariantCulture));
 
         for (var attempt = 0; attempt < 60; attempt++)
         {
             if (_applicationProcess.HasExited)
             {
-                throw new InvalidOperationException("Canvix server stopped during startup.");
+                throw new InvalidOperationException("Сервер эхлэх үедээ зогслоо.");
             }
             if (await IsApplicationHealthyAsync()) return;
             await Task.Delay(1000);
         }
 
-        throw new InvalidOperationException("Canvix server did not become ready within 60 seconds.");
+        throw new InvalidOperationException("Сервер 60 секундэд бэлэн болсонгүй.");
     }
 
     private async Task<bool> IsApplicationHealthyAsync()
@@ -482,7 +482,7 @@ internal sealed class MainForm : Form
         }
 
         using var process = Process.Start(startInfo)
-            ?? throw new InvalidOperationException($"{Path.GetFileName(fileName)} could not start.");
+            ?? throw new InvalidOperationException($"{Path.GetFileName(fileName)} эхэлсэнгүй.");
         using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
         if (!captureOutput)
         {
@@ -554,7 +554,7 @@ internal sealed class MainForm : Form
     private static string ReadPostgresFailure(string fallback)
     {
         return string.IsNullOrWhiteSpace(fallback)
-            ? "PostgreSQL could not start. Check the local PostgreSQL log in %ProgramData%\\Canvix."
+            ? "PostgreSQL эхэлсэнгүй. Бүртгэлийг дараах хавтсаас шалгана уу %ProgramData%\\Ranva by Rainy."
             : fallback.Trim();
     }
 
@@ -580,7 +580,7 @@ internal sealed class MainForm : Form
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("CanvixLauncher/0.23.2");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("RanvaByRainyLauncher/0.23.2");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return client;
     }
@@ -619,10 +619,10 @@ internal sealed class MainForm : Form
         await using var stream = await response.Content.ReadAsStreamAsync();
         using var document = await JsonDocument.ParseAsync(stream);
         var root = document.RootElement;
-        var tag = root.GetProperty("tag_name").GetString() ?? throw new JsonException("GitHub release has no tag.");
+        var tag = root.GetProperty("tag_name").GetString() ?? throw new JsonException("GitHub хувилбарын тэмдэглэгээ алга.");
         if (!UpdateChecker.TryParseReleaseVersion(tag, out var version))
         {
-            throw new InvalidOperationException($"GitHub release tag '{tag}' is not a stable version.");
+            throw new InvalidOperationException($"GitHub дээрх '{tag}' нь тогтвортой хувилбар биш.");
         }
 
         string? downloadUrl = null;
@@ -642,7 +642,7 @@ internal sealed class MainForm : Form
                 parsed.Scheme != Uri.UriSchemeHttps ||
                 !string.Equals(parsed.Host, "github.com", StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidOperationException("GitHub returned an invalid installer URL.");
+                throw new InvalidOperationException("GitHub-аас ирсэн суулгацын хаяг буруу байна.");
             }
             uri = parsed;
         }

@@ -4,7 +4,7 @@ internal sealed class UpdateDialog : Form
 {
     public UpdateDialog(IReadOnlyList<RuntimeUpdateInfo> updates, string messageText)
     {
-        Text = "Canvix updates";
+        Text = "Ranva by Rainy шинэчлэлт";
         StartPosition = FormStartPosition.CenterParent;
         ClientSize = new Size(720, 280);
         MinimizeBox = false;
@@ -21,17 +21,17 @@ internal sealed class UpdateDialog : Form
             RowHeadersVisible = false,
             SelectionMode = DataGridViewSelectionMode.FullRowSelect,
         };
-        grid.Columns.Add("component", "Component");
-        grid.Columns.Add("installed", "Installed version");
-        grid.Columns.Add("available", "Latest version");
+        grid.Columns.Add("component", "Бүрэлдэхүүн");
+        grid.Columns.Add("installed", "Суулгасан хувилбар");
+        grid.Columns.Add("available", "Шинэ хувилбар");
         foreach (var update in updates)
         {
             var latest = update.Status switch
             {
-                "latest" => "Latest",
-                "pinned" => "Pinned",
-                "required" => "Docker required",
-                _ when update.Status.StartsWith("check failed", StringComparison.Ordinal) => "Unavailable",
+                "latest" => "Хамгийн сүүлийнх",
+                "pinned" => "Тогтсон",
+                "required" => "Docker шаардлагатай",
+                _ when update.Status.StartsWith("check failed", StringComparison.Ordinal) => "Боломжгүй",
                 _ => update.AvailableVersion,
             };
             grid.Rows.Add(update.Component, update.InstalledVersion, latest);
@@ -45,13 +45,13 @@ internal sealed class UpdateDialog : Form
         };
         var updateButton = new Button
         {
-            Text = updates.Any(update => update.CanUpdate) ? "Yes" : "Close",
+            Text = updates.Any(update => update.CanUpdate) ? "Тийм" : "Хаах",
             AutoSize = true,
             DialogResult = updates.Any(update => update.CanUpdate) ? DialogResult.Yes : DialogResult.Cancel,
         };
         var cancelButton = new Button
         {
-            Text = "No",
+            Text = "Үгүй",
             AutoSize = true,
             DialogResult = DialogResult.Cancel,
             Visible = updates.Any(update => update.CanUpdate),

@@ -68,7 +68,7 @@ export function CommentsPanel() {
           size="icon"
           className="rounded-full text-white/70 hover:bg-white/10 hover:text-white h-7 w-7"
           onClick={() => setCommentsOpen(false)}
-          aria-label="Close comments"
+          aria-label="Сэтгэгдэл хаах"
         >
           <X size={14} />
         </Button>
@@ -97,10 +97,10 @@ export function CommentsPanel() {
           <div className="text-center py-10 px-4">
             <MessageCircle size={26} className="mx-auto text-white/20 mb-2" />
             <div className="text-[13px] font-semibold text-white/60">
-              {filter === 'open' ? 'No open comments' : filter === 'resolved' ? 'No resolved comments' : 'No comments yet'}
+              {filter === 'open' ? 'Шийдээгүй сэтгэгдэл алга' : filter === 'resolved' ? 'Шийдсэн сэтгэгдэл алга' : 'Сэтгэгдэл алга'}
             </div>
             <p className="text-[11px] text-white/40 mt-1">
-              In comments mode, click anywhere on the canvas to drop a pin.
+              Сэтгэгдлийн горимд талбар дээр дарж тэмдэглэгээ тавина уу.
             </p>
           </div>
         )}
@@ -164,7 +164,7 @@ function ThreadCard({
       setReplyText('')
       setReplyOpen(false)
     } catch {
-      toast({ title: 'Could not post the reply.' })
+      toast({ title: 'Хариу илгээж чадсангүй.' })
     } finally {
       setBusy(false)
     }
@@ -185,7 +185,7 @@ function ThreadCard({
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not update the comment.' })
+      toast({ title: 'Сэтгэгдэл шинэчилж чадсангүй.' })
     }
   }
 
@@ -198,7 +198,7 @@ function ThreadCard({
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not delete the comment.' })
+      toast({ title: 'Сэтгэгдэл устгаж чадсангүй.' })
     }
   }
 
@@ -225,7 +225,7 @@ function ThreadCard({
             <span className="text-[10px] text-white/35 shrink-0">{timeAgo(root.createdAt)}</span>
             {root.resolved && (
               <span className="text-[9px] font-semibold text-emerald-300/80 flex items-center gap-0.5 shrink-0">
-                <Check size={9} /> resolved
+                <Check size={9} /> Шийдсэн
               </span>
             )}
           </div>
@@ -268,7 +268,7 @@ function ThreadCard({
                 void toggleResolve()
               }}
             >
-              <CheckCircle2 size={10} /> {root.resolved ? 'Reopen' : 'Resolve'}
+              <CheckCircle2 size={10} /> {root.resolved ? 'Дахин нээх' : 'Шийдсэн гэж тэмдэглэх'}
             </button>
             {root.authorId === meId && (
               <button
@@ -301,7 +301,7 @@ function ThreadCard({
                 disabled={!replyText.trim() || busy}
                 onClick={() => void addReply()}
               >
-                Send
+                Илгээх
               </Button>
             </div>
           )}

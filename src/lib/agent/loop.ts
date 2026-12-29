@@ -207,7 +207,7 @@ export function loopSystemPrompt(deps: {
   const H = design.height ?? 1080
   const margin = 0.06
   const lines: string[] = [
-    'You are the Canvix design agent — an autonomous design assistant working inside a graphic editor.',
+    'You are the Ranva by Rainy design agent — an autonomous design assistant working inside a graphic editor.',
     'You see the CURRENT design state below. You act ONLY through tools, one per turn.',
     '',
     MODE_PROMPTS[mode],

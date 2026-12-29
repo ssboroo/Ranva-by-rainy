@@ -37,20 +37,20 @@ async function pollVideo(
       const res = await fetch(`/api/ai/video?id=${encodeURIComponent(id)}`)
       const data = (await res.json()) as VideoStatus & { error?: string }
       if (token.current !== myToken) return
-      if (!res.ok) throw new Error(data.error ?? 'Polling failed')
+      if (!res.ok) throw new Error(data.error ?? 'Төлөв шалгаж чадсангүй')
       if (data.status === 'completed') {
         onDone(data)
         return
       }
       if (data.status === 'failed') {
-        onFail(data.error ?? 'Generation failed')
+        onFail(data.error ?? 'Үүсгэж чадсангүй')
         return
       }
       onStatus(data)
     } catch (e) {
       // transient network blips keep the loop going (3 strikes out)
       if (i >= 2 || token.current !== myToken) {
-        onFail(e instanceof Error ? e.message : 'Polling failed')
+        onFail(e instanceof Error ? e.message : 'Төлөв шалгаж чадсангүй')
         return
       }
     }
@@ -102,7 +102,7 @@ export function AIVideoCard() {
         body: JSON.stringify({ prompt: prompt.trim(), size: '1024x576' }),
       })
       const data = (await res.json()) as { id?: string; error?: string; detail?: string }
-      if (!res.ok || !data.id) throw new Error(data.detail ?? data.error ?? 'Generation failed')
+      if (!res.ok || !data.id) throw new Error(data.detail ?? data.error ?? 'Үүсгэж чадсангүй')
       const myToken = ++runToken.current
       void pollVideo(
         data.id,
@@ -119,7 +119,7 @@ export function AIVideoCard() {
         },
       )
     } catch (e) {
-      setFailed(e instanceof Error ? e.message : 'Generation failed')
+      setFailed(e instanceof Error ? e.message : 'Үүсгэж чадсангүй')
       setStatus(null)
     }
   }
@@ -129,7 +129,7 @@ export function AIVideoCard() {
     setAdding(true)
     try {
       await addGeneratedVideo(url)
-      toast({ title: 'AI video added', description: 'Downloaded into your media library.' })
+      toast({ title: 'AI видеог нэмлээ', description: 'Медиа санд татаж авлаа.' })
       // reset for the next generation
       setPrompt('')
       runToken.current += 1
@@ -137,8 +137,8 @@ export function AIVideoCard() {
       setFailed(null)
     } catch (e) {
       toast({
-        title: 'Could not add the video',
-        description: e instanceof Error ? e.message : 'Try again.',
+        title: 'Видео нэмэхэд алдаа гарлаа',
+        description: e instanceof Error ? e.message : 'Дахин оролдоно уу.',
         variant: 'destructive',
       })
     } finally {
@@ -163,9 +163,9 @@ export function AIVideoCard() {
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && !running && !done && void generate()}
-          placeholder="Describe a video — e.g. slow pan over misty mountains at dawn"
+          placeholder="Видеогоо тайлбарлаарай. Жишээ нь үүрийн манантай уулсыг алгуур тойрох зураглал"
           className="flex-1 h-9 rounded-lg bg-white/[0.06] border border-white/10 text-white text-[12px] px-2.5 focus:outline-none focus:border-[#7630D7]"
-          aria-label="Video prompt"
+          aria-label="Видеоны тайлбар"
           maxLength={1000}
           disabled={running}
           data-testid="ai-video-prompt"
@@ -174,11 +174,11 @@ export function AIVideoCard() {
           className="h-9 px-3 shrink-0 rounded-lg bg-[#7630D7] hover:bg-[#8a49e8] text-white text-[11.5px] font-bold flex items-center gap-1.5 disabled:opacity-60 transition-colors"
           onClick={() => void generate()}
           disabled={running || !prompt.trim()}
-          aria-label="Generate video"
+          aria-label="Видео үүсгэх"
           data-testid="ai-video-generate"
         >
           {running ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
-          {running ? `${status?.progress ?? 0}%` : 'Generate'}
+          {running ? `${status?.progress ?? 0}%` : 'Үүсгэх'}
         </button>
       </div>
 
@@ -191,7 +191,7 @@ export function AIVideoCard() {
             />
           </div>
           <p className="text-[10.5px] text-white/45 mt-1.5">
-            Videos take a few minutes — keep this panel open. You can keep editing meanwhile.
+            Хэдэн минут шаардана. Энэ самбарыг нээлттэй байлгаарай. Та үргэлжлүүлэн засварлаж болно.
           </p>
         </div>
       )}
@@ -205,7 +205,7 @@ export function AIVideoCard() {
           {/* v0.23.1: provider failures often mean "no key for this slot" —
               point people at their own profile keys before they give up */}
           <p className="mt-1.5 text-[10.5px] text-white/45 leading-snug">
-            Tip: add your own AI key in <span className="text-white/75 font-medium">Profile &amp; AI keys</span> (account menu) — your key is used before this
+            Хувийн AI түлхүүр нэмэх хэсэг <span className="text-white/75 font-medium">Бүртгэл ба AI түлхүүр</span> (account menu) — your key is used before this
             instance&apos;s providers.
           </p>
         </div>
@@ -227,10 +227,10 @@ export function AIVideoCard() {
               className="flex-1 h-9 rounded-lg bg-[#7630D7] hover:bg-[#8a49e8] text-white text-[11.5px] font-bold flex items-center justify-center gap-1.5 disabled:opacity-60 transition-colors"
               onClick={() => void add(status.videos[0]!.url)}
               disabled={adding}
-              aria-label="Add video to design"
+              aria-label="Дизайнд видео нэмэх"
             >
               {adding ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
-              {adding ? 'Adding…' : 'Add to design'}
+              {adding ? 'Нэмж байна…' : 'Дизайнд нэмэх'}
             </button>
             <button
               className="h-9 px-3 rounded-lg border border-white/15 text-white/70 hover:text-white text-[11.5px] font-semibold transition-colors"
@@ -240,7 +240,7 @@ export function AIVideoCard() {
                 setFailed(null)
               }}
             >
-              Discard
+              Хэрэгсэхгүй болгох
             </button>
           </div>
         </div>

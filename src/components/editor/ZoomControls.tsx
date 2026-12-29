@@ -53,10 +53,10 @@ export function ZoomControls() {
       <button
         className="h-10 min-w-[64px] px-2 rounded-xl text-[13px] font-semibold text-white/90 hover:bg-white/10 flex items-center justify-center gap-1"
         onClick={() => setOpen(!open)}
-        aria-label="Zoom options"
+        aria-label="Томруулах тохиргоо"
         aria-expanded={open}
         aria-haspopup="listbox"
-        title="Zoom options"
+        title="Томруулах тохиргоо"
       >
         {percent}% <ChevronsUpDown size={11} className="opacity-50" />
       </button>
@@ -70,8 +70,8 @@ export function ZoomControls() {
           if (canvasBridge.fitToScreen) canvasBridge.fitToScreen()
           else fitToScreen()
         }}
-        aria-label="Fit to screen"
-        title="Fit to screen"
+        aria-label="Дэлгэцэд багтаах"
+        title="Дэлгэцэд багтаах"
       >
         <Maximize size={16} />
       </button>
@@ -82,9 +82,9 @@ export function ZoomControls() {
           showGrid ? 'text-[#02C0CC] bg-white/10' : 'text-white/75'
         )}
         onClick={() => setShowGrid(!showGrid)}
-        aria-label="Toggle grid"
+        aria-label="Тор харуулах эсвэл нуух"
         aria-pressed={showGrid}
-        title="Grid overlay"
+        title="Тор давхарлах"
         data-testid="grid-toggle"
       >
         <Grid3x3 size={16} />
@@ -97,9 +97,9 @@ export function ZoomControls() {
             snapToGrid ? 'text-[#02C0CC] bg-white/10' : 'text-white/75'
           )}
           onClick={() => setSnapToGrid(!snapToGrid)}
-          aria-label="Snap to grid"
+          aria-label="Торонд тааруулах"
           aria-pressed={snapToGrid}
-          title="Snap to grid"
+          title="Торонд тааруулах"
           data-testid="snap-toggle"
         >
           <Magnet size={15} />
@@ -110,8 +110,8 @@ export function ZoomControls() {
           value={gridSize}
           onChange={(e) => setGridSize(Number(e.target.value))}
           className="h-8 rounded-lg bg-black/30 border border-white/10 text-[12px] text-white/80 px-1.5 focus:outline-none focus:border-[#02C0CC]"
-          aria-label="Grid size"
-          title="Grid size"
+          aria-label="Торны хэмжээ"
+          title="Торны хэмжээ"
           data-testid="grid-size"
         >
           {[10, 20, 40, 80, 120].map((g) => (
@@ -128,7 +128,7 @@ export function ZoomControls() {
           <div
             className="cv-menu !min-w-[128px] !max-w-[128px] !p-1.5"
             role="listbox"
-            aria-label="Zoom level"
+            aria-label="Харагдах хэмжээ"
             style={{ right: 12, bottom: 56, left: 'auto', top: 'auto' }}
           >
             {PRESETS.map((p) => (

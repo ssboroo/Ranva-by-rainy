@@ -25,7 +25,7 @@ export function TextPanel() {
       <div className="flex gap-2 mt-2">
         <button
           className="flex-1 h-10 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-white/10 text-[12px] font-semibold flex items-center justify-center gap-1.5 text-white/85 transition-colors"
-          onClick={() => addTextStyled({ text: 'Draft magic copy with Canvix AI…', fontSize: 28, fontFamily: 'Poppins', width: 640 })}
+          onClick={() => addTextStyled({ text: 'Хиймэл оюунаар эх бичвэр бэлдэх…', fontSize: 28, fontFamily: 'Poppins', width: 640 })}
           aria-label={t('Magic Write')}
         >
           <Sparkles size={13} className="text-[#02C0CC]" /> {t('Magic Write')}
@@ -117,8 +117,8 @@ export function TextPanel() {
           <button
             className="ml-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#7630D7] text-[11px] font-semibold text-white transition-colors shrink-0"
             onClick={() => {
-              addTextStyled({ text: 'Brand heading sample', fontFamily: brand.headingFont, bold: true, fontSize: 64, width: 700 })
-              addTextStyled({ text: 'And its matching brand body font.', fontFamily: brand.bodyFont, fontSize: 26, width: 620 })
+              addTextStyled({ text: 'Брэндийн гарчгийн жишээ', fontFamily: brand.headingFont, bold: true, fontSize: 64, width: 700 })
+              addTextStyled({ text: 'Үндсэн бичвэрийн тохирох хэв.', fontFamily: brand.bodyFont, fontSize: 26, width: 620 })
             }}
             aria-label={t('Add brand font pair')}
           >

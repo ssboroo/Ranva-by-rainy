@@ -15,7 +15,7 @@ interface ColorMenuProps {
   gradient?: GradientFill | null
   /** apply a gradient (null removes it and restores the solid fill) */
   onGradient?: (g: GradientFill | null, committed: boolean) => void
-  /** menu title (canva: "Text colour" / "Background colour" / "Fill") */
+  /** menu title (canva: "Текстийн өнгө" / "Background colour" / "Fill") */
   title?: string
   children?: React.ReactNode
 }
@@ -95,7 +95,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
             {/* header */}
             <div className="flex items-center justify-between px-3 h-10 border-b border-white/[0.07]">
               <span className="text-[13px] font-bold text-white">{title}</span>
-              <button className="text-white/60 hover:text-white" onClick={() => setOpen(false)} aria-label="Close colour menu">
+              <button className="text-white/60 hover:text-white" onClick={() => setOpen(false)} aria-label="Өнгөний цэс хаах">
                 <X size={15} />
               </button>
             </div>
@@ -110,7 +110,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
                   onKeyDown={(e) => { if (e.key === 'Enter') tryHex() }}
                   onBlur={tryHex}
                   className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-                  placeholder="Try “blue” or “#00c4cc”"
+                  placeholder="Цэнхэр эсвэл #00c4cc гэж оруулна уу"
                   maxLength={9}
                 />
               </div>
@@ -118,7 +118,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
 
             {/* quick row: spectrum / eyedropper / current */}
             <div className="flex items-center gap-3 px-3 py-2.5">
-              <label className="relative cursor-pointer" title="Spectrum">
+              <label className="relative cursor-pointer" title="Өнгөний хүрээ">
                 <span
                   className="block h-9 w-9 rounded-full relative"
                   style={{ background: 'conic-gradient(from 0deg, #ff004c, #ff7a00, #ffe600, #4dff00, #00ffc8, #00c2ff, #4d00ff, #ff00d4, #ff004c)' }}
@@ -135,17 +135,17 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
                   onChange={(e) => onChange(e.target.value, false)}
                   onBlur={(e) => onChange(e.target.value, true)}
                   className="absolute inset-0 opacity-0 cursor-pointer"
-                  aria-label="Open spectrum picker"
+                  aria-label="Өнгө сонгогч нээх"
                 />
               </label>
-              <button className="h-9 w-9 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/[0.14]" onClick={eyedropper} title="Eyedropper" aria-label="Eyedropper">
+              <button className="h-9 w-9 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/[0.14]" onClick={eyedropper} title="Өнгө соруулагч" aria-label="Өнгө соруулагч">
                 <Pipette size={14} />
               </button>
               <button
                 className="h-9 w-9 rounded-full border-2 border-white/80"
                 style={{ background: value === 'transparent' ? 'repeating-conic-gradient(#e3e3e8 0% 25%, #ffffff 0% 50%) 50% / 8px 8px' : value }}
-                title="Current colour"
-                aria-label="Current colour"
+                title="Одоогийн өнгө"
+                aria-label="Одоогийн өнгө"
                 onClick={() => apply(value)}
               />
             </div>
@@ -160,7 +160,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
             </Section>
 
             {/* default solid colours */}
-            <Section label="Default solid colours" icon="droplet">
+            <Section label="Үндсэн дан өнгө" icon="droplet">
               <div className="grid grid-cols-7 gap-2 px-3 pb-2.5">
                 {SOLID_SWATCHES.map((c) => (
                   <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={c} />
@@ -170,7 +170,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
 
             {/* gradients — element fills & page background */}
             {onGradient && (
-              <Section label="Default gradient colours" icon="gradient">
+              <Section label="Үндсэн ууссан өнгө" icon="gradient">
                 <div className="grid grid-cols-7 gap-2 px-3 pb-2.5">
                   {GRADIENT_PRESETS.map((g, i) => (
                     <button
@@ -185,8 +185,8 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
                     className="cv-swatch h-7 w-7"
                     style={{ background: `radial-gradient(circle, ${gradient?.from ?? '#7D2AE8'}, ${gradient?.to ?? '#00C4CC'})` }}
                     onClick={() => onGradient({ type: 'radial', from: gradient?.from ?? '#7D2AE8', to: gradient?.to ?? '#00C4CC', angle: 0 }, true)}
-                    aria-label="Radial gradient"
-                    title="Radial gradient"
+                    aria-label="Төвөөс уусах өнгө"
+                    title="Төвөөс уусах өнгө"
                   />
                 </div>
 
@@ -211,7 +211,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
                     {/* angle (linear only) */}
                     {gradient.type === 'linear' && (
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-white/50 w-8 shrink-0">Angle</span>
+                        <span className="text-[10px] text-white/50 w-8 shrink-0">Өнцөг</span>
                         <input
                           type="range"
                           min={0}
@@ -220,7 +220,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
                           onChange={(e) => onGradient({ ...gradient, angle: Number(e.target.value) }, false)}
                           onPointerUp={() => onGradient(gradient, true)}
                           className="flex-1 accent-[#7630D7] h-1.5"
-                          aria-label="Gradient angle"
+                          aria-label="Өнгө уусах өнцөг"
                         />
                         <span className="text-[10px] text-white/70 w-8 text-right tabular-nums">{gradient.angle}°</span>
                       </div>
@@ -250,7 +250,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = 'Өн
                       onClick={() => onGradient(null, true)}
                       className="w-full h-7 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-white/70 hover:text-white hover:bg-white/[0.12]"
                     >
-                      Remove gradient
+                      Уусалтыг арилгах
                     </button>
                   </div>
                 )}

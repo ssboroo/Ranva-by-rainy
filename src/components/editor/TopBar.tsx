@@ -131,7 +131,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             <Languages size={15} /> Дизайныг орчуулах…
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={toggleRulers}>
-            <Ruler size={15} /> {showRulers ? 'Hide rulers' : 'Show rulers'}
+            <Ruler size={15} /> {showRulers ? 'Шугам нуух' : 'Шугам харуулах'}
             <span className="ml-auto text-[10px] text-white/40 font-semibold">⇧R</span>
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setVersionsOpen(true)}>
@@ -150,8 +150,8 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             Товчлуурын хослолууд
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" asChild>
-            <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
-              <Github size={15} /> GitHub repository
+            <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer">
+              <Github size={15} /> GitHub дахь эх код
             </a>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -174,7 +174,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         <DropdownMenuTrigger asChild>
           <button className={item} aria-label="Засварлах горим">
             {mode === 'viewing' ? <Eye size={13} className="text-white/80" /> : mode === 'draw' ? <Brush size={13} className="text-white/80" /> : <MousePointer2 size={13} className="text-white/80" />}
-            {mode === 'viewing' ? 'Viewing' : mode === 'draw' ? 'Draw' : 'Editing'} <ChevronDown size={12} className="opacity-70" />
+            {mode === 'viewing' ? 'Харах' : mode === 'draw' ? 'Зурах' : 'Засах'} <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-44 bg-[#16181D] border-white/10 text-white">

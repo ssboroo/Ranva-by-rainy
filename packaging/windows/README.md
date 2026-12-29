@@ -1,20 +1,13 @@
-# Standalone Windows installer
+# Ranva by Rainy — Windows x64
 
-The Windows package runs Canvix without Docker Desktop, GHCR, or a separate PostgreSQL installation. It bundles the Next.js standalone server, Node.js, PostgreSQL 17.12, Prisma migrations, and the built-in template seed.
-
-Use `CanvixSetup.exe` for normal installation. It requests administrator approval, runs the embedded per-machine MSI, and starts Canvix after installation. The launcher stores application settings and the PostgreSQL data directory in `%ProgramData%\Canvix`. Designs remain in that local PostgreSQL database across application updates.
-
-The launcher starts PostgreSQL on `127.0.0.1:54321`, runs migrations and the template seed, then starts Canvix on `127.0.0.1:3000`. It checks the latest GitHub release at `https://github.com/mir-ashiq/canvix/releases/latest` and downloads a newer complete installer when available.
-
-Build locally from the repository root with PowerShell:
+Windows дээр .NET 8 SDK, WiX, Node.js, PowerShell 7 суулгасны дараа төслийн үндсэн хавтсаас ажиллуулна.
 
 ```powershell
-pwsh -NoProfile -File packaging/windows/standalone/build-standalone.ps1 -Version 0.23.2
+pwsh -NoProfile -File packaging/windows/standalone/build-standalone.ps1 -Version 0.36.4
 ```
 
-The build downloads these verified runtime inputs when absent from `packaging/windows/standalone/downloads`:
+Эхний удаа бүтээхэд Node.js болон PostgreSQL татах интернэт холболт хэрэгтэй. `builds` хавтас дотор огноо, цагтай дэд хавтас үүснэ. Ердийн суулгалтад `RanvaByRainySetup.exe`, байгууллагын суулгалтад `RanvaByRainySetup.msi` файлыг ашиглана. Суулгахад администраторын эрх шаардана.
 
-- Node.js `22.14.0` Windows x64 ZIP
-- PostgreSQL `17.12-1` Windows x64 binaries ZIP
+Эхлүүлэх цэснээс **Ranva by Rainy**-г нээгээд **Эхлүүлэх** товчийг дарна. Өгөгдөл `%ProgramData%\Ranva by Rainy` хавтаст хадгалагдана. Canvix-ийн өмнөх суулгац тусдаа үлдэнэ. Нэг порт ашигладаг тул хоёуланг нь зэрэг эхлүүлэхгүй.
 
-Each local build is written to a timestamped folder such as `builds/Canvix-0.23.2-20261116-114530/`, containing `CanvixSetup.exe` and `CanvixSetup.msi`. The `Windows installer` GitHub Actions workflow uploads those timestamped files and publishes them under the canonical `CanvixSetup.exe` and `CanvixSetup.msi` release asset names. The standalone package has no GHCR visibility requirement.
+[Шинэ хувилбарууд](https://github.com/ssboroo/Ranva-by-rainy/releases) · [MIT лиценз](../../LICENSE)

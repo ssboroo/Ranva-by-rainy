@@ -459,7 +459,7 @@ async function __canvix_post(req: NextRequest) {
               {
                 role: 'system',
                 content:
-                  'You are the Canvix assistant in a product/engineering discussion. Answer concisely (max 200 words), plain text, practical. Do not output JSON. Do not modify anything.',
+                  'You are the Ranva by Rainy assistant in a product/engineering discussion. Answer concisely (max 200 words), plain text, practical. Do not output JSON. Do not modify anything.',
               },
               ...history,
               { role: 'user', content: message },
@@ -474,7 +474,7 @@ async function __canvix_post(req: NextRequest) {
               {
                 role: 'system',
                 content:
-                  'You are the Canvix design assistant. Answer the question about the CURRENT design below concisely (max 150 words), plain text. Ground every claim in the state shown — never invent elements. Do not output JSON.\n\nCURRENT DESIGN:\n' +
+                  'You are the Ranva by Rainy design assistant. Answer the question about the CURRENT design below concisely (max 150 words), plain text. Ground every claim in the state shown — never invent elements. Do not output JSON.\n\nCURRENT DESIGN:\n' +
                   serializeDesignContext(design),
               },
               ...history,

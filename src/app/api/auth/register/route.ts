@@ -21,7 +21,7 @@ async function __canvix_post(req: NextRequest) {
   // visitor's 5/hour attempts on a doomed request.
   if (!(await getSettings()).signupsOpen) {
     return NextResponse.json(
-      { error: 'Sign-ups are currently closed on this instance.', code: 'SIGNUPS_CLOSED' },
+      { error: 'Шинэ бүртгэл түр хаалттай байна.', code: 'SIGNUPS_CLOSED' },
       { status: 503 }
     )
   }
@@ -41,7 +41,7 @@ async function __canvix_post(req: NextRequest) {
 
     const username = canonicalUsername(body.username)
     const existing = await db.user.findUnique({ where: { username }, select: { id: true } })
-    if (existing) return NextResponse.json({ error: 'That username is already taken.' }, { status: 409 })
+    if (existing) return NextResponse.json({ error: 'Энэ хэрэглэгчийн нэр бүртгэлтэй байна.' }, { status: 409 })
 
     const passwordHash = await hashPassword(String(body.password))
     const user = await db.user.create({ data: { username, passwordHash }, select: { id: true, username: true, createdAt: true } })
@@ -55,7 +55,7 @@ async function __canvix_post(req: NextRequest) {
     return res
   } catch (error) {
     console.error('POST /api/auth/register failed', error)
-    return NextResponse.json({ error: 'Could not create the account. Please try again.' }, { status: 500 })
+    return NextResponse.json({ error: 'Бүртгэл үүсгэж чадсангүй. Дахин оролдоно уу.' }, { status: 500 })
   }
 }
 

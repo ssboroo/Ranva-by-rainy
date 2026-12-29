@@ -19,7 +19,7 @@ export function AppsPanel() {
   const [open, setOpen] = useState<CanvixApp | null>(null)
 
   return (
-    <PanelShell title="Аппууд" subtitle={open ? open.desc : 'Superpowers for your design'}>
+    <PanelShell title="Аппууд" subtitle={open ? open.desc : 'Дизайны нэмэлт хэрэгслүүд'}>
       {open ? (
         <open.content onClose={() => setOpen(null)} />
       ) : (
@@ -30,14 +30,14 @@ export function AppsPanel() {
             ))}
             <div className="col-span-2 mt-1 rounded-xl border border-dashed border-white/12 p-3 text-center">
               <p className="text-[11px] text-white/40 leading-relaxed">
-                Canvix apps are open —{' '}
+                Ranva by Rainy-ийн аппууд нээлттэй.{' '}
                 <a
-                  href="https://github.com/mir-ashiq/canvix"
+                  href="https://github.com/ssboroo/Ranva-by-rainy"
                   target="_blank"
                   rel="noreferrer"
                   className="text-[#02C0CC] hover:underline"
                 >
-                  build your own
+                  Өөрийн аппыг бүтээх
                 </a>{' '}
                 by registering a component in <code className="text-white/60">apps/registry.tsx</code>.
               </p>
@@ -86,7 +86,7 @@ function AppCard({ app, onOpen }: { app: CanvixApp; onOpen: () => void }) {
           handleClick()
         }}
       >
-        {soon ? 'Soon' : 'Open'} {!soon && <ArrowRight size={11} />}
+        {soon ? 'Удахгүй' : 'Нээх'} {!soon && <ArrowRight size={11} />}
       </button>
     </div>
   )

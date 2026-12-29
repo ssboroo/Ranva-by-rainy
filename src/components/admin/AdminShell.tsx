@@ -8,10 +8,10 @@ import { cn } from '@/lib/utils'
 import { Logo } from '@/components/logo'
 
 const NAV = [
-  { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
-  { href: '/admin/users', label: 'Users', icon: Users, exact: false },
-  { href: '/admin/ai', label: 'AI & models', icon: Sparkles, exact: false },
-  { href: '/admin/logs', label: 'Logs', icon: ScrollText, exact: false },
+  { href: '/admin', label: 'Тойм', icon: LayoutDashboard, exact: true },
+  { href: '/admin/users', label: 'Хэрэглэгчид', icon: Users, exact: false },
+  { href: '/admin/ai', label: 'Хиймэл оюун ба загварууд', icon: Sparkles, exact: false },
+  { href: '/admin/logs', label: 'Бүртгэл', icon: ScrollText, exact: false },
   { href: '/admin/settings', label: 'Тохиргоо', icon: Settings, exact: false },
 ] as const
 
@@ -39,7 +39,7 @@ export function AdminShell({
             <div>
               <h1 className="text-lg font-bold leading-tight">Удирдлагын самбар</h1>
               <p className="text-xs text-muted-foreground">
-                signed in as <span className="font-medium text-foreground">{username}</span>
+                Нэвтэрсэн хэрэглэгч <span className="font-medium text-foreground">{username}</span>
               </p>
             </div>
           </div>
@@ -47,11 +47,11 @@ export function AdminShell({
             href="/"
             className="inline-flex items-center gap-1.5 rounded-lg border bg-card px-3 py-1.5 text-sm font-medium text-card-foreground transition-colors hover:bg-muted"
           >
-            <ArrowLeft size={15} /> Back to Canvix
+            <ArrowLeft size={15} /> Ranva by Rainy руу буцах
           </Link>
         </header>
 
-        <nav className="mb-6 flex gap-1 overflow-x-auto rounded-xl border bg-card p-1" aria-label="Admin sections">
+        <nav className="mb-6 flex gap-1 overflow-x-auto rounded-xl border bg-card p-1" aria-label="Удирдлагын хэсгүүд">
           {NAV.map((item) => {
             const active = item.exact ? pathname === item.href : pathname.startsWith(item.href)
             return (

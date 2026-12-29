@@ -107,8 +107,8 @@ export function CanvasContextMenu({ state, onClose }: { state: ContextMenuState;
     Sep as unknown as Item,
     { label: 'Бүлэглэх', icon: Group, kbd: 'Ctrl+G', disabled: !canGroup, onSelect: () => store.groupSelection() },
     { label: 'Бүлэг задлах', icon: Ungroup, kbd: 'Ctrl+Shift+G', disabled: !canUngroup, onSelect: () => store.ungroupSelection() },
-    { label: hasLocked ? 'Unlock' : 'Lock', icon: hasLocked ? Unlock : Lock, kbd: 'Ctrl+L', onSelect: () => store.setLock(selectedIds, !hasLocked) },
-    { label: anyHidden ? 'Show' : 'Hide', icon: anyHidden ? Eye : EyeOff, onSelect: () => store.setVisible(selectedIds, anyHidden) },
+    { label: hasLocked ? 'Түгжээ тайлах' : 'Түгжих', icon: hasLocked ? Unlock : Lock, kbd: 'Ctrl+L', onSelect: () => store.setLock(selectedIds, !hasLocked) },
+    { label: anyHidden ? 'Харуулах' : 'Нуух', icon: anyHidden ? Eye : EyeOff, onSelect: () => store.setVisible(selectedIds, anyHidden) },
     Sep as unknown as Item,
     { label: 'Устгах', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deleteSelection() },
   ]
@@ -122,7 +122,7 @@ export function CanvasContextMenu({ state, onClose }: { state: ContextMenuState;
     Sep as unknown as Item,
     { label: 'Хуудас нэмэх', icon: FilePlus2, onSelect: () => store.addPage() },
     { label: 'Хуудас хувилах', icon: SquareStack, onSelect: () => store.duplicatePage(store.currentPage) },
-    { label: 'Page background', icon: Palette, onSelect: () => store.setPanel('background') },
+    { label: 'Хуудасны дэвсгэр', icon: Palette, onSelect: () => store.setPanel('background') },
     Sep as unknown as Item,
     { label: 'Хуудас устгах', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deletePage(store.currentPage) },
   ]
@@ -136,7 +136,7 @@ export function CanvasContextMenu({ state, onClose }: { state: ContextMenuState;
   }
 
   return (
-    <div ref={ref} className="cv-menu" style={style} role="menu" aria-label="Context menu" onClick={(e) => e.stopPropagation()}>
+    <div ref={ref} className="cv-menu" style={style} role="menu" aria-label="Нэмэлт цэс" onClick={(e) => e.stopPropagation()}>
       {items.map((item, i) =>
         'icon' in item && item.icon ? (
           <button

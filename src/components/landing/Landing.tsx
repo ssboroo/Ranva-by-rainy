@@ -155,11 +155,11 @@ const BIG_FEATURES = [
 ]
 
 const TEMPLATE_SHOWCASE = [
-  { label: 'Instagram нийтлэл', from: '#FF5C8A', to: '#FFB84C', icon: Instagram, title: 'MEGA SALE' },
-  { label: 'Стори', from: '#B8E986', to: '#7ED957', icon: Instagram, title: 'NEW DROP' },
+  { label: 'Instagram нийтлэл', from: '#FF5C8A', to: '#FFB84C', icon: Instagram, title: 'ИХ ХЯМДРАЛ' },
+  { label: 'Стори', from: '#B8E986', to: '#7ED957', icon: Instagram, title: 'ШИНЭ ЗАГВАР' },
   { label: 'Танилцуулга', from: '#FFFFFF', to: '#E8F6F7', icon: Presentation, title: 'Nimbus', dark: true },
-  { label: 'Зурагт хуудас', from: '#FFD166', to: '#FFC93C', icon: Printer, title: 'LIVE MUSIC', dark: true },
-  { label: 'Нүүр зураг', from: '#0D1117', to: '#161B22', icon: Video, title: 'TOP 10 AI' },
+  { label: 'Зурагт хуудас', from: '#FFD166', to: '#FFC93C', icon: Printer, title: 'АМЬД ХӨГЖИМ', dark: true },
+  { label: 'Нүүр зураг', from: '#0D1117', to: '#161B22', icon: Video, title: 'ШИЛДЭГ 10 AI' },
   { label: 'Лого', from: '#FFFFFF', to: '#F4F5F7', icon: BadgeCheck, title: 'NOVA', dark: true },
 ]
 
@@ -217,7 +217,7 @@ export function Landing() {
       {/* ── Nav ── */}
       <header className="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur-lg">
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between">
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Ranva нүүр">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Ranva by Rainy нүүр">
             <Logo size={30} />
           </button>
           <div className="hidden md:flex items-center gap-1 text-sm font-medium text-muted-foreground">
@@ -228,7 +228,7 @@ export function Landing() {
             <a href="#opensource" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Нээлттэй эх</a>
           </div>
           <div className="flex items-center gap-2">
-            <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
+            <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer">
               <Button variant="ghost" size="sm" className="rounded-full gap-1.5">
                 <Github size={16} /> <span className="hidden sm:inline">GitHub</span>
               </Button>
@@ -262,7 +262,7 @@ export function Landing() {
               <span className="text-brand-gradient">Хүн бүрд үнэгүй.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground animate-fade-up delay-200">
-              Ranva дээр сошиал нийтлэл, танилцуулга, зурагт хуудас, лого бүтээж,
+              Ranva by Rainy дээр сошиал нийтлэл, танилцуулга, зурагт хуудас, лого бүтээж,
               хиймэл оюуны тусламжтайгаар багийнхантайгаа хамт засварлаарай.
               Drag, drop, export — right in your browser, on any device.
             </p>
@@ -270,7 +270,7 @@ export function Landing() {
               <Button size="lg" className="btn-brand-gradient rounded-full px-8 text-base h-12 gap-2" onClick={goDashboard}>
                 Үнэгүй эхлэх <ArrowRight size={18} />
               </Button>
-              <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
+              <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" variant="outline" className="rounded-full px-8 text-base h-12 gap-2 w-full sm:w-auto">
                   <Github size={18} /> GitHub дээр од өгөх
                 </Button>
@@ -317,7 +317,7 @@ export function Landing() {
             </h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
               Засварлагч, хиймэл оюунт туслах, хамтын ажлын талбар
-              бүгд Ranva-д багтсан.
+              бүгд Ranva by Rainy-д багтсан.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -436,7 +436,7 @@ export function Landing() {
                 суулгаж, хэрэгцээндээ тохируулан хөгжүүлээрэй.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
+                <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer">
                   <Button size="lg" className="btn-brand-gradient rounded-full px-8 gap-2 h-12 w-full sm:w-auto">
                     <Github size={18} /> Эх код үзэх
                   </Button>
@@ -457,12 +457,12 @@ export function Landing() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF5C8A]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FFD166]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#34C77B]" />
-                <span className="ml-2 text-xs font-medium text-muted-foreground">terminal — canvix</span>
+                <span className="ml-2 text-xs font-medium text-muted-foreground">Терминал — Ranva by Rainy</span>
               </div>
               <div className="font-mono text-xs sm:text-sm leading-relaxed bg-[#17181D] p-5 overflow-x-auto">
                 <div className="text-white/40"># clone &amp; run your own Canva alternative</div>
-                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">git clone https://github.com/mir-ashiq/canvix</span></div>
-                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">cd canvix &amp;&amp; bun install</span></div>
+                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">git clone https://github.com/ssboroo/Ranva-by-rainy</span></div>
+                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">cd Ranva-by-rainy &amp;&amp; bun install</span></div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">bun run db:push &amp;&amp; bun run db:seed</span></div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">bun run dev</span></div>
                 <div className="mt-3 text-[#34C77B]">✓ ready on http://localhost:3000</div>
@@ -494,14 +494,14 @@ export function Landing() {
           <div className="flex items-center gap-3">
             <Logo size={24} />
             <span className="text-sm text-muted-foreground">
-              Ranva by Rainy · Canvix © 2026 · MIT лиценз
+              © 2026 ssboroo · Ranva by Rainy · MIT лиценз
             </span>
           </div>
           <div className="flex items-center gap-5 text-sm text-muted-foreground">
-            <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+            <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
               <Github size={15} /> GitHub
             </a>
-            <a href="https://github.com/mir-ashiq/canvix#-ai--development-disclosure" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">AI Disclosure</a>
+            <a href="https://github.com/ssboroo/Ranva-by-rainy/blob/main/LICENSE" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">Эх код ба лиценз</a>
             <a href="#features" className="hover:text-foreground transition-colors">Боломжууд</a>
             <a href="#faq" className="hover:text-foreground transition-colors">Түгээмэл асуулт</a>
           </div>

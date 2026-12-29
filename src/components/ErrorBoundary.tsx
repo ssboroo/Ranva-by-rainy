@@ -162,7 +162,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <span aria-hidden className="text-xl">
                 ⚠️
               </span>
-              <h2 className="text-lg font-semibold">Something went wrong</h2>
+              <h2 className="text-lg font-semibold">Алдаа гарлаа</h2>
             </div>
             <p className="mb-4 text-sm text-white/60">
               The {this.props.label} hit an unexpected error and was stopped
@@ -177,24 +177,24 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 onClick={this.reload}
                 className="rounded-lg bg-[#00C4CC] px-4 py-2 text-sm font-semibold text-black hover:bg-[#00b3ba]"
               >
-                Reload editor
+                Засварлагчийг дахин ачаалах
               </button>
               <button
                 onClick={this.backToDashboard}
                 className="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"
               >
-                Back to dashboard
+                Самбар руу буцах
               </button>
               <button
                 onClick={this.copyDiagnostics}
                 className="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"
               >
-                {this.state.copied ? 'Diagnostics copied ✓' : 'Copy diagnostics'}
+                {this.state.copied ? 'Diagnostics copied ✓' : 'Алдааны мэдээллийг хуулах'}
               </button>
             </div>
             {this.state.diagnostics?.designId ? (
               <p className="mt-4 text-xs text-white/40">
-                design {this.state.diagnostics.designId} · last saved seq{' '}
+                дизайн {this.state.diagnostics.designId} · last saved seq{' '}
                 {this.state.diagnostics.lastSavedSeq ?? 'unknown'}
               </p>
             ) : null}
@@ -242,7 +242,7 @@ function InnerDevCrashProbe(): null {
   )
   if (process.env.NODE_ENV !== 'production' && requested) {
     throw new Error(
-      'Canvix dev crash probe — intentional (e2e: proves the error boundary renders)',
+      'Ranva by Rainy dev crash probe — intentional (e2e: proves the error boundary renders)',
     )
   }
   return null

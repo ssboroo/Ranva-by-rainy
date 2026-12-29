@@ -11,7 +11,7 @@ import { TEMPLATE_CATEGORIES } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 /**
- * v0.17 (Wave 2): "Save as template" — persist the open document as a
+ * v0.17 (Wave 2): "Загвар болгон хадгалах" — persist the open document as a
  * reusable template (server-side, attributed like designs: account or
  * anon cookie). Appears in the editor File menu.
  *
@@ -42,7 +42,7 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
   const save = async () => {
     const state = useEditorStore.getState()
     if (!state.pages.some((p) => p.elements.length)) {
-      toast({ title: 'Nothing to save — the design is empty', variant: 'destructive' })
+      toast({ title: 'Дизайн хоосон тул хадгалах зүйл алга', variant: 'destructive' })
       return
     }
     setSaving(true)
@@ -61,12 +61,12 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
       })
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string }
-        throw new Error(body.error ?? 'Save failed')
+        throw new Error(body.error ?? 'Хадгалж чадсангүй')
       }
-      toast({ title: `Saved “${name.trim() || 'My template'}” as a template`, description: 'Find it under Templates → Your templates.' })
+      toast({ title: `Saved “${name.trim() || 'My template'}” as a template`, description: 'Бэлэн загвар → Миний загварууд хэсгээс олно.' })
       onOpenChange(false)
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Save failed', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : 'Хадгалж чадсангүй', variant: 'destructive' })
     } finally {
       setSaving(false)
     }
@@ -79,24 +79,24 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
             <BookMarked size={16} className="text-[#02C0CC]" /> Загвар болгон хадгалах
           </DialogTitle>
           <DialogDescription className="text-white/55">
-            Your design becomes a private starter template — reuse it anytime from the Templates panel.
+            Дизайныг хувийн загвар болгон хадгална. Бэлэн загвар хэсгээс дахин ашиглаж болно.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-3">
           <div>
-            <label className="text-sm font-medium" htmlFor="tpl-name">Template name</label>
+            <label className="text-sm font-medium" htmlFor="tpl-name">Загварын нэр</label>
             <Input
               id="tpl-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={80}
               className="mt-1 bg-white/[0.06] border-white/10 text-white [color-scheme:dark]"
-              placeholder="My template"
+              placeholder="Миний загвар"
             />
           </div>
           <div>
-            <span className="text-sm font-medium">Category</span>
+            <span className="text-sm font-medium">Ангилал</span>
             <div className="flex gap-1.5 flex-wrap mt-1.5">
               {TEMPLATE_CATEGORIES.map((c) => (
                 <button
@@ -113,13 +113,13 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium">Card colour</span>
+            <span className="text-sm font-medium">Картын өнгө</span>
             <input
               type="color"
               value={accent}
               onChange={(e) => setAccent(e.target.value)}
               className="h-8 w-12 rounded-lg border border-white/15 cursor-pointer bg-transparent"
-              aria-label="Template card colour"
+              aria-label="Загварын картын өнгө"
             />
             <span className="text-xs text-white/40">{sizeLabel}</span>
           </div>

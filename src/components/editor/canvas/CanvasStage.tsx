@@ -1157,7 +1157,7 @@ export default function CanvasStage() {
         <div
           className="cv-rich-toolbar"
           role="toolbar"
-          aria-label="Rich text formatting"
+          aria-label="Текстийн хэлбэржүүлэлт"
           data-testid="rich-toolbar"
           style={{
             left: Math.max(8, pan.x + editingText.x * zoom),
@@ -1169,37 +1169,37 @@ export default function CanvasStage() {
             if (!(e.target as HTMLElement).closest('input')) e.preventDefault()
           }}
         >
-          <button className="cv-tbtn" title="Тод" aria-label="Bold selection" data-active={selState?.bold === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: selState?.bold !== 'all' })}>
+          <button className="cv-tbtn" title="Тод" aria-label="Сонгосон хэсгийг тодруулах" data-active={selState?.bold === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: selState?.bold !== 'all' })}>
             <Bold size={14} />
           </button>
-          <button className="cv-tbtn" title="Налуу" aria-label="Italic selection" data-active={selState?.italic === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ italic: selState?.italic !== 'all' })}>
+          <button className="cv-tbtn" title="Налуу" aria-label="Сонгосон хэсгийг налуулах" data-active={selState?.italic === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ italic: selState?.italic !== 'all' })}>
             <Italic size={14} />
           </button>
-          <button className="cv-tbtn" title="Доогуур зурах" aria-label="Underline selection" data-active={selState?.underline === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ underline: selState?.underline !== 'all' })}>
+          <button className="cv-tbtn" title="Доогуур зурах" aria-label="Сонгосон хэсгийн доогуур зурах" data-active={selState?.underline === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ underline: selState?.underline !== 'all' })}>
             <Underline size={14} />
           </button>
-          <button className="cv-tbtn" title="Дундуур зурах" aria-label="Strikethrough selection" data-active={selState?.strike === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ strike: selState?.strike !== 'all' })}>
+          <button className="cv-tbtn" title="Дундуур зурах" aria-label="Сонгосон хэсгийг дарах" data-active={selState?.strike === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ strike: selState?.strike !== 'all' })}>
             <Strikethrough size={14} />
           </button>
-          <label className="cv-tbtn" title="Өнгө" aria-label="Colour selection" style={{ position: 'relative', overflow: 'hidden' }}>
+          <label className="cv-tbtn" title="Өнгө" aria-label="Өнгө сонгох" style={{ position: 'relative', overflow: 'hidden' }}>
             <input
               type="color"
               className="cv-rich-color-input"
-              aria-label="Rich text colour"
+              aria-label="Текстийн өнгө"
               value={typeof selState?.color === 'string' ? selState.color : '#FFFFFF'}
               onChange={(e) => applyRichStyle({ color: e.target.value })}
             />
           </label>
-          <button className="cv-tbtn" title="Link" aria-label="Link selection" data-active={selState?.link ? 'true' : undefined} onClick={() => { setLinkDraft(typeof selState?.link === 'string' ? selState.link : ''); setLinkOpen((o) => !o) }}>
+          <button className="cv-tbtn" title="Холбоос" aria-label="Сонгосон хэсэгт холбоос нэмэх" data-active={selState?.link ? 'true' : undefined} onClick={() => { setLinkDraft(typeof selState?.link === 'string' ? selState.link : ''); setLinkOpen((o) => !o) }}>
             <Link2 size={14} />
           </button>
-          <button className="cv-tbtn" title="Clear styling" aria-label="Clear styling" disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: false, italic: false, underline: false, strike: false, color: null, link: null })}>
+          <button className="cv-tbtn" title="Хэв маяг арилгах" aria-label="Хэв маяг арилгах" disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: false, italic: false, underline: false, strike: false, color: null, link: null })}>
             <X size={14} />
           </button>
           {linkOpen && (
-            <span className="cv-rich-link-pop" role="dialog" aria-label="Link editor">
+            <span className="cv-rich-link-pop" role="dialog" aria-label="Холбоос засварлагч">
               <input
-                aria-label="Link URL"
+                aria-label="Холбоосын хаяг"
                 placeholder="https://…"
                 value={linkDraft}
                 onChange={(e) => setLinkDraft(e.target.value)}
@@ -1212,10 +1212,10 @@ export default function CanvasStage() {
                   e.stopPropagation()
                 }}
               />
-              <button className="cv-tbtn" title="Apply link" aria-label="Apply link" onClick={() => { applyRichStyle({ link: linkDraft }); setLinkOpen(false) }}>
+              <button className="cv-tbtn" title="Холбоос хэрэглэх" aria-label="Холбоос хэрэглэх" onClick={() => { applyRichStyle({ link: linkDraft }); setLinkOpen(false) }}>
                 <Check size={14} />
               </button>
-              <button className="cv-tbtn" title="Remove link" aria-label="Remove link" disabled={selState?.link == null} onClick={() => { applyRichStyle({ link: null }); setLinkOpen(false) }}>
+              <button className="cv-tbtn" title="Холбоос арилгах" aria-label="Холбоос арилгах" disabled={selState?.link == null} onClick={() => { applyRichStyle({ link: null }); setLinkOpen(false) }}>
                 <X size={14} />
               </button>
             </span>
@@ -1296,7 +1296,7 @@ export default function CanvasStage() {
               const len = e.target.value.length
               e.target.setSelectionRange(len, len)
             }}
-            aria-label="Edit text"
+            aria-label="Текст засах"
           />
         </>
       )}
@@ -1329,7 +1329,7 @@ export default function CanvasStage() {
             const len = e.target.value.length
             e.target.setSelectionRange(len, len)
           }}
-          aria-label="Edit table cell"
+          aria-label="Хүснэгтийн нүд засах"
         />
       )}
     </div>

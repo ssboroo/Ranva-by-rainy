@@ -46,43 +46,43 @@ function StarMini({ points, ratio }: { points: number; ratio: number }) {
 }
 
 const BASIC_SHAPES = [
-  { id: 'rect', label: 'Square', icon: Square },
-  { id: 'rounded', label: 'Rounded', icon: null },
-  { id: 'ellipse', label: 'Circle', icon: Circle },
-  { id: 'triangle', label: 'Triangle', icon: Triangle },
-  { id: 'star', label: 'Star', icon: Star },
+  { id: 'rect', label: 'Квадрат', icon: Square },
+  { id: 'rounded', label: 'Дугуй булантай', icon: null },
+  { id: 'ellipse', label: 'Дугуй', icon: Circle },
+  { id: 'triangle', label: 'Гурвалжин', icon: Triangle },
+  { id: 'star', label: 'Од', icon: Star },
 ] as const
 
 const POLY_TILES: { label: string; sides: number }[] = [
-  { label: 'Pentagon', sides: 5 },
-  { label: 'Hexagon', sides: 6 },
-  { label: 'Heptagon', sides: 7 },
-  { label: 'Octagon', sides: 8 },
-  { label: 'Nonagon', sides: 9 },
-  { label: 'Decagon', sides: 10 },
+  { label: 'Таван өнцөгт', sides: 5 },
+  { label: 'Зургаан өнцөгт', sides: 6 },
+  { label: 'Долоон өнцөгт', sides: 7 },
+  { label: 'Найман өнцөгт', sides: 8 },
+  { label: 'Есөн өнцөгт', sides: 9 },
+  { label: 'Арван өнцөгт', sides: 10 },
 ]
 
 /** v0.18 (Wave 3): star variants — parametric, editable post-insert */
 const STAR_TILES: { label: string; points: number; ratio?: number }[] = [
-  { label: '6-point', points: 6 },
-  { label: '8-point', points: 8 },
-  { label: '12-point', points: 12, ratio: 0.72 },
-  { label: '16-point burst', points: 16, ratio: 0.8 },
-  { label: 'Thin spike', points: 5, ratio: 0.3 },
-  { label: 'Soft star', points: 5, ratio: 0.75 },
+  { label: '6 хошуут', points: 6 },
+  { label: '8 хошуут', points: 8 },
+  { label: '12 хошуут', points: 12, ratio: 0.72 },
+  { label: '16 цацрагтай', points: 16, ratio: 0.8 },
+  { label: 'Нарийн үзүүртэй', points: 5, ratio: 0.3 },
+  { label: 'Мохоо од', points: 5, ratio: 0.75 },
 ]
 
 const GRAPHIC_GROUPS: { name: string; ids: string[] }[] = [
-  { name: 'Decorative', ids: ['star', 'heart', 'blob', 'cloud', 'moon', 'sparkle', 'wave'] },
+  { name: 'Чимэглэлийн', ids: ['star', 'heart', 'blob', 'cloud', 'moon', 'sparkle', 'wave'] },
   { name: 'Badges & labels', ids: ['badge', 'banner', 'ribbon', 'frame', 'speech'] },
-  { name: 'Icons', ids: ['bolt', 'check-circle', 'arrow'] },
+  { name: 'Дүрс тэмдэг', ids: ['bolt', 'check-circle', 'arrow'] },
 ]
 
 const TABLE_STYLES: { id: TableStyle; label: string; swatch: React.CSSProperties }[] = [
-  { id: 'classic', label: 'Classic', swatch: { background: '#FFFFFF', border: '1px solid #E0E1E6' } },
-  { id: 'minimal', label: 'Minimal', swatch: { background: '#FFFFFF', borderTop: '2px solid #7630D7' } },
+  { id: 'classic', label: 'Сонгодог', swatch: { background: '#FFFFFF', border: '1px solid #E0E1E6' } },
+  { id: 'minimal', label: 'Энгийн', swatch: { background: '#FFFFFF', borderTop: '2px solid #7630D7' } },
   { id: 'bold', label: 'Тод', swatch: { background: '#F6F2FC', border: '2px solid #7630D7' } },
-  { id: 'soft', label: 'Soft', swatch: { background: '#F2FBFC', border: '1px solid #02C0CC' } },
+  { id: 'soft', label: 'Зөөлөн', swatch: { background: '#F2FBFC', border: '1px solid #02C0CC' } },
 ]
 
 /** v0.11.3: category strip config — one source of truth so every tab shares metrics. */
@@ -94,14 +94,14 @@ const CATEGORY_TABS = [
   { value: 'charts', label: 'Диаграмм' },
   { value: 'tables', label: 'Хүснэгт' },
   { value: 'frames', label: 'Хүрээ' },
-  { value: 'embeds', label: 'Embeds' },
+  { value: 'embeds', label: 'Шигтгээ' },
 ] as const
 
 /** v0.14 (D7): chart tiles — small pure-SVG minis (decorative, not live). */
 const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] = [
   {
     kind: 'bar',
-    label: 'Bar',
+    label: 'Баганан',
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <rect x="4" y="14" width="8" height="22" rx="2" fill="#7630D7" />
@@ -113,7 +113,7 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
   },
   {
     kind: 'line',
-    label: 'Line',
+    label: 'Шугам',
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <polyline points="4,30 18,22 30,26 44,10 52,14" fill="none" stroke="#7630D7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
@@ -127,7 +127,7 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
   },
   {
     kind: 'donut',
-    label: 'Donut',
+    label: 'Цагариг',
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <circle cx="28" cy="20" r="14" fill="none" stroke="#7630D7" strokeWidth="8" strokeDasharray="44 88" transform="rotate(-90 28 20)" />
@@ -138,7 +138,7 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
   },
   {
     kind: 'scatter',
-    label: 'Scatter',
+    label: 'Цэгэн',
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <circle cx="8" cy="32" r="3" fill="#02C0CC" />
@@ -191,7 +191,7 @@ export function ElementsPanel() {
             into a second row that painted outside the fixed h-8 bar, over the
             panel divider and content ("Tables" floating mid-panel on mobile). */}
         <TabsList
-          aria-label="Element categories"
+          aria-label="Элементийн ангилал"
           className="cv-tabscroll mt-3 flex h-9 w-full items-center justify-start gap-1 overflow-x-auto rounded-lg bg-white/[0.05] p-1"
         >
           {CATEGORY_TABS.map((t) => (
@@ -203,7 +203,7 @@ export function ElementsPanel() {
       </div>
 
       <TabsContent value="shapes" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
-        <SectionTitle>Basic shapes</SectionTitle>
+        <SectionTitle>Үндсэн дүрсүүд</SectionTitle>
         <div className="grid grid-cols-3 gap-2 mb-4">
           {BASIC_SHAPES.map((s) => (
             <ShapeTile key={s.id} label={s.label} onClick={() => addShape(s.id as 'rect')}>
@@ -211,7 +211,7 @@ export function ElementsPanel() {
             </ShapeTile>
           ))}
         </div>
-        <SectionTitle>Polygons</SectionTitle>
+        <SectionTitle>Олон өнцөгт</SectionTitle>
         <div className="grid grid-cols-3 gap-2 mb-4">
           {POLY_TILES.map((s) => (
             <ShapeTile key={s.label} label={s.label} onClick={() => addPolygon(s.sides)}>
@@ -219,7 +219,7 @@ export function ElementsPanel() {
             </ShapeTile>
           ))}
         </div>
-        <SectionTitle>Stars</SectionTitle>
+        <SectionTitle>Однууд</SectionTitle>
         <div className="grid grid-cols-3 gap-2">
           {STAR_TILES.map((s) => (
             <ShapeTile key={s.label} label={s.label} onClick={() => addStarVariant(s.points, s.ratio)}>
@@ -232,10 +232,10 @@ export function ElementsPanel() {
       <TabsContent value="lines" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <div className="grid grid-cols-2 gap-2">
           {[
-            { id: 'solid', label: 'Line', icon: Minus },
-            { id: 'dashed', label: 'Dashed', icon: MoveHorizontal },
-            { id: 'arrow', label: 'Arrow', icon: ArrowRight },
-            { id: 'arrowBoth', label: 'Two-way', icon: MoveHorizontal },
+            { id: 'solid', label: 'Шугам', icon: Minus },
+            { id: 'dashed', label: 'Тасархай', icon: MoveHorizontal },
+            { id: 'arrow', label: 'Сум', icon: ArrowRight },
+            { id: 'arrowBoth', label: 'Хоёр талтай', icon: MoveHorizontal },
           ].map((l) => (
             <button
               key={l.id}
@@ -279,7 +279,7 @@ export function ElementsPanel() {
 
       <TabsContent value="stickers" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         {/* v0.22: the vector pack library — featured row + full-library launcher */}
-        <h4 className="text-xs font-semibold text-white/50 mb-2">Sticker packs</h4>
+        <h4 className="text-xs font-semibold text-white/50 mb-2">Наалтын багц</h4>
         <div className="grid grid-cols-4 gap-1.5 mb-3">
           {FEATURED_STICKERS.map((s) => (
             <button
@@ -301,7 +301,7 @@ export function ElementsPanel() {
           onClick={() => useEditorStore.getState().setPanel('apps')}
           className="w-full mb-5 h-9 rounded-lg border border-[#7630D7]/50 text-[12px] font-semibold text-white/85 hover:bg-[#7630D7]/25 transition-colors"
         >
-          Browse all {VECTOR_STICKER_COUNT + EMOJI_STICKERS.length} stickers in apps →
+          Бүгдийг харах {VECTOR_STICKER_COUNT + EMOJI_STICKERS.length} stickers in apps →
         </button>
 
         {STICKER_GROUPS.map((group) => (
@@ -326,9 +326,9 @@ export function ElementsPanel() {
       {/* v0.14 (D7): data-bound charts */}
       <TabsContent value="charts" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Charts are data-bound elements — select one on the canvas and use <span className="text-white/70">Edit data</span> in the toolbar to change labels, values, colours and kind.
+          Диаграммаа сонгоод <span className="text-white/70">Өгөгдөл засах</span> товчоор нэр, утга, өнгө, төрлийг өөрчилнө үү.
         </p>
-        <SectionTitle>Types</SectionTitle>
+        <SectionTitle>Төрөл</SectionTitle>
         <div className="grid grid-cols-2 gap-2">
           {CHART_TILES.map((t) => (
             <button
@@ -347,9 +347,9 @@ export function ElementsPanel() {
       {/* v0.6: native tables */}
       <TabsContent value="tables" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Tables are native elements — click a cell on the canvas to edit it. Add or remove rows &amp; columns from the toolbar.
+          Нүд дээр дарж засна. Хэрэгслийн мөрөөс мөр, багана нэмэх эсвэл устгах боломжтой.
         </p>
-        <SectionTitle>Styles</SectionTitle>
+        <SectionTitle>Хэв маяг</SectionTitle>
         <div className="grid grid-cols-2 gap-2">
           {TABLE_STYLES.map((t) => (
             <button
@@ -372,12 +372,12 @@ export function ElementsPanel() {
       {/* v0.6: frames (image-in-shape) */}
       <TabsContent value="frames" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Drop an upload or photo onto a frame to fill it — the image is clipped to the shape.
+          Хүрээнд зургаа чирж тавихад хэлбэрт нь тааруулж тайрна.
         </p>
         <SectionTitle>Дүрсүүд</SectionTitle>
         <div className="grid grid-cols-3 gap-2">
           {FRAME_SHAPES.map((fs) => (
-            <ShapeTile key={fs} label={fs === 'rect' ? 'Rectangle' : fs === 'ellipse' ? 'Ellipse' : fs === 'triangle' ? 'Triangle' : fs === 'hexagon' ? 'Hexagon' : 'Circle'} onClick={() => addFrame(fs)}>
+            <ShapeTile key={fs} label={fs === 'rect' ? 'Тэгш өнцөгт' : fs === 'ellipse' ? 'Зууван' : fs === 'triangle' ? 'Гурвалжин' : fs === 'hexagon' ? 'Зургаан өнцөгт' : 'Дугуй'} onClick={() => addFrame(fs)}>
               <FrameIconFor shape={fs} />
             </ShapeTile>
           ))}
@@ -387,7 +387,7 @@ export function ElementsPanel() {
       {/* v0.6: embed link cards */}
       <TabsContent value="embeds" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Embed cards open their link when clicked in Preview or shared views. Paste any URL — YouTube and Maps get a styled card.
+          Урьдчилан харах болон хуваалцсан горимд карт дээр дарахад холбоос нээгдэнэ. YouTube, газрын зурагт тусгай карт үүснэ.
         </p>
         <EmbedComposer />
       </TabsContent>
@@ -411,7 +411,7 @@ function EmbedComposer() {
   const [url, setUrl] = useState('')
   return (
     <div>
-      <SectionTitle>Add a link card</SectionTitle>
+      <SectionTitle>Холбоосын карт нэмэх</SectionTitle>
       <div className="flex items-center gap-2 h-10 rounded-lg bg-white/[0.06] border border-white/10 px-3">
         <Link2 size={14} className="text-white/40 shrink-0" />
         <input
@@ -425,7 +425,7 @@ function EmbedComposer() {
           }}
           className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
           placeholder="https://youtube.com/watch?v=…"
-          aria-label="Embed URL"
+          aria-label="Оруулах хаяг"
         />
         <button
           className="btn-cv h-7 px-3 text-[11px] shrink-0"
@@ -442,7 +442,7 @@ function EmbedComposer() {
       <div className="grid grid-cols-2 gap-2 mt-4">
         <QuickEmbed
           icon={Youtube}
-          label="YouTube video"
+          label="YouTube видео"
           placeholder="https://youtube.com/watch?v=dQw4w9WgXcQ"
         />
         <QuickEmbed

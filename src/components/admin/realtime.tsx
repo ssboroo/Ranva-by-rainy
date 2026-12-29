@@ -65,7 +65,7 @@ function Sparkline({ points }: { points: SecondPoint[] }) {
       className="w-full"
       style={{ height: H }}
       role="img"
-      aria-label="requests per second, last 60 seconds"
+      aria-label="Сүүлийн 60 секунд дэх секунд тутмын хүсэлт"
     >
       <path d={area} fill="var(--cv-teal)" opacity={0.15} />
       <path d={line} fill="none" stroke="var(--cv-teal)" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
@@ -142,7 +142,7 @@ export function AdminRealtime() {
     <Card
       title={
         <span className="inline-flex items-center gap-2">
-          Live traffic
+          Шууд хандалт
           <span className="relative flex h-2.5 w-2.5" aria-hidden>
             <span
               className={`absolute inline-flex h-full w-full rounded-full ${paused || stale || error ? 'bg-muted-foreground/40' : 'animate-ping bg-emerald-500/60'}`}
@@ -156,8 +156,8 @@ export function AdminRealtime() {
       right={
         data ? (
           <div className="flex items-center gap-2">
-            {paused && <Chip>paused — tab hidden</Chip>}
-            {stale && <Chip tone="bad">reconnecting</Chip>}
+            {paused && <Chip>Цонх далд тул түр зогссон</Chip>}
+            {stale && <Chip tone="bad">Дахин холбогдож байна</Chip>}
             <Chip>up {fmtUptime(data.uptimeSec)}</Chip>
           </div>
         ) : undefined
@@ -171,31 +171,31 @@ export function AdminRealtime() {
         <>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Requests / min</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Хүсэлт / мин</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">{fmt(reqPerMin)}</p>
-              <p className="text-xs text-muted-foreground">last 60 s</p>
+              <p className="text-xs text-muted-foreground">Сүүлийн 60 секунд</p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Errors / min</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Алдаа / мин</p>
               <p className={`mt-0.5 text-2xl font-semibold tabular-nums ${errPerMin > 0 ? 'text-destructive' : 'text-card-foreground'}`}>
                 {fmt(errPerMin)}
               </p>
               <p className="text-xs text-muted-foreground">4xx + 5xx</p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Active visitors</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Идэвхтэй зочин</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">{fmt(data.window5m.visitors)}</p>
-              <p className="text-xs text-muted-foreground">last 5 min</p>
+              <p className="text-xs text-muted-foreground">Сүүлийн 5 минут</p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Requests (5 min)</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Хүсэлт (5 мин)</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">{fmt(data.window5m.requests)}</p>
               <p className="text-xs text-muted-foreground">
                 {data.window5m.errors > 0 ? `${fmt(data.window5m.errors)} errors` : 'no errors'}
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Latency p50 / p95</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Хариу өгөх хугацаа p50 / p95</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">
                 {data.window5m.p50Ms !== null ? `${data.window5m.p50Ms}ms` : '—'}
               </p>
@@ -204,7 +204,7 @@ export function AdminRealtime() {
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">AI calls (5 min)</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">AI дуудлага (5 мин)</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">{fmt(data.window5m.aiCalls)}</p>
               <p className="text-xs text-muted-foreground">
                 {data.window5m.aiCalls > 0
@@ -223,7 +223,7 @@ export function AdminRealtime() {
 
           {data.topRoutes.length > 0 && (
             <div className="mt-4">
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Top routes — last 5 min</p>
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Хамгийн их хандсан зам — 5 минут</p>
               <ul className="divide-y">
                 {data.topRoutes.map((r) => (
                   <li key={r.route} className="flex items-center justify-between gap-4 py-1.5 text-sm">

@@ -14,9 +14,9 @@ import { useAppStore } from '@/store/app-store'
 
 const GROUP_LABELS: Record<ResizePreset['group'], string> = {
   story: 'Story & vertical video',
-  post: 'Social posts',
+  post: 'Сошиал нийтлэл',
   doc: 'Docs & decks',
-  print: 'Print',
+  print: 'Хэвлэх',
 }
 
 /** Canva Magic Resize dialog — re-layout the current design for any channel,
@@ -43,7 +43,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 
   const applyInPlace = (w: number, h: number) => {
     resizeDesign(w, h)
-    toast({ title: `Magic-resized to ${w}×${h}`, description: 'Elements re-laid-out to fit the new canvas.' })
+    toast({ title: `Magic-resized to ${w}×${h}`, description: 'Элементүүдийг шинэ хэмжээнд тааруулан байрлууллаа.' })
     onOpenChange(false)
   }
 
@@ -51,7 +51,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
     const w = parseInt(custom.w, 10)
     const h = parseInt(custom.h, 10)
     if (!w || !h || w < 50 || h < 50 || w > 8000 || h > 8000) {
-      toast({ title: 'Enter a size between 50 and 8000 px', variant: 'destructive' })
+      toast({ title: '50–8000 пикселийн хооронд хэмжээ оруулна уу', variant: 'destructive' })
       return
     }
     applyInPlace(w, h)
@@ -79,8 +79,8 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         }
       }
       toast({
-        title: made ? `Created ${made} resized cop${made === 1 ? 'y' : 'ies'}` : 'Could not create copies',
-        description: made ? 'Find them in your recent designs.' : 'Please try again.',
+        title: made ? `Created ${made} resized cop${made === 1 ? 'y' : 'ies'}` : 'Хуулбар үүсгэж чадсангүй',
+        description: made ? 'Сүүлийн дизайнууд хэсгээс харна уу.' : 'Дахин оролдоно уу.',
       })
       if (made) goDashboard()
       onOpenChange(false)
@@ -97,8 +97,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             <Wand2 size={17} className="text-[#02C0CC]" /> Ухаалгаар хэмжээг өөрчлөх
           </DialogTitle>
           <DialogDescription className="text-white/60">
-            Resize this design for every channel. Pick sizes, then copy & resize — your elements are
-            re-laid-out automatically.
+            Хүссэн хэмжээгээ сонгоод хуулбар үүсгэнэ үү. Элементүүд шинэ хэмжээнд автоматаар таарна.
           </DialogDescription>
         </DialogHeader>
 
@@ -154,7 +153,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 value={custom.w}
                 onChange={(e) => setCustom((c) => ({ ...c, w: e.target.value }))}
                 className="bg-white/5 border-white/10 text-white h-10 [color-scheme:dark]"
-                aria-label="Custom width"
+                aria-label="Өргөн тохируулах"
               />
               <span className="text-white/40">×</span>
               <Input
@@ -163,7 +162,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 value={custom.h}
                 onChange={(e) => setCustom((c) => ({ ...c, h: e.target.value }))}
                 className="bg-white/5 border-white/10 text-white h-10 [color-scheme:dark]"
-                aria-label="Custom height"
+                aria-label="Өндөр тохируулах"
               />
               <Button className="btn-cv h-10 px-4 shrink-0" onClick={applyCustom}>
                 Хэмжээ өөрчлөх
@@ -181,7 +180,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             onClick={() => applyInPlace(selected[0].w, selected[0].h)}
             title={selected.length === 1 ? `Resize this design to ${selected[0].w}×${selected[0].h}` : 'Check exactly one size to resize in place'}
           >
-            <Square size={15} className="mr-1.5" /> Resize in place
+            <Square size={15} className="mr-1.5" /> Одоогийн дизайны хэмжээг өөрчлөх
           </Button>
           <Button
             className="btn-cv h-11 flex-1 rounded-xl"

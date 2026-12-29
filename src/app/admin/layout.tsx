@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 // v0.23.3 (SEO): the admin console is operator machinery — keep it out of
 // every index. (Defence in depth: the route also sits behind this auth gate.)
 export const metadata: Metadata = {
-  title: 'Admin',
+  title: "Удирдлагын самбар",
   robots: { index: false, follow: false, nocache: true },
 }
 

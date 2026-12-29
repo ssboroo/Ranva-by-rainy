@@ -54,15 +54,15 @@ interface LogsView {
 const POLL_MS = 5000
 
 const SLOT_LABEL: Record<string, string> = {
-  text: 'Text',
-  vision: 'Vision',
-  image: 'Image generation',
-  imageEdit: 'Image editing',
-  video: 'Video generation',
+  text: 'Текст',
+  vision: 'Зураг таних',
+  image: 'Зураг үүсгэх',
+  imageEdit: 'Зураг засах',
+  video: 'Видео үүсгэх',
 }
 const SLOT_FEATURES: Record<string, string> = {
-  text: 'Magic Write · Translate · Assistant',
-  vision: 'Magic Layers',
+  text: 'Ухаалаг бичвэр · Орчуулга · Туслах',
+  vision: 'Ухаалаг давхарга',
   image: 'Photos panel → Generate',
   imageEdit: 'Magic Eraser · Enhance · BG remove',
   video: 'Videos panel → AI video card',
@@ -199,7 +199,7 @@ export function AdminLogs() {
     <>
       {/* ── slot status ── */}
       <Card
-        title="AI slot status"
+        title="AI загварын төлөв"
         right={<Chip tone={data && data.slots.some((s) => s.configured) ? 'good' : 'bad'}>{data ? `${data.slots.filter((s) => s.configured).length}/5 wired` : '…'}</Chip>}
       >
         <p className="mb-4 text-sm text-muted-foreground">
@@ -207,7 +207,7 @@ export function AdminLogs() {
           usual reason a feature &ldquo;silently&rdquo; fails — text can work on a chat-only provider while image
           generation 404s on the very same key. Configure providers and slots on the{' '}
           <a href="/admin/ai" className="underline underline-offset-2">
-            AI &amp; models
+            Хиймэл оюун ба загварууд
           </a>{' '}
           page.
         </p>
@@ -216,7 +216,7 @@ export function AdminLogs() {
             <div key={s.slot} className="rounded-xl border p-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-medium">{SLOT_LABEL[s.slot] ?? s.slot}</p>
-                {s.configured ? <Chip tone="good">wired</Chip> : <Chip tone="bad">not configured</Chip>}
+                {s.configured ? <Chip tone="good">Холбогдсон</Chip> : <Chip tone="bad">Тохируулаагүй</Chip>}
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{SLOT_FEATURES[s.slot] ?? ''}</p>
               {s.configured ? (
@@ -228,7 +228,7 @@ export function AdminLogs() {
                   </span>
                 </p>
               ) : (
-                <p className="mt-2 text-xs text-muted-foreground">feature reports unavailable</p>
+                <p className="mt-2 text-xs text-muted-foreground">Төлөв тодорхойгүй</p>
               )}
             </div>
           ))}
@@ -244,7 +244,7 @@ export function AdminLogs() {
             Video generation is code-complete but provider-dependent: this instance has no live video provider key, so the
             Videos panel hides the AI video card. Wire a provider that serves text-to-video on the{' '}
             <a href="/admin/ai" className="underline underline-offset-2">
-              AI &amp; models
+              Хиймэл оюун ба загварууд
             </a>{' '}
             page to switch it on — nothing is broken.
           </p>
@@ -255,7 +255,7 @@ export function AdminLogs() {
       <Card
         title={
           <span className="inline-flex items-center gap-2">
-            AI request log
+            AI хүсэлтийн бүртгэл
             {live && (
               <span className="relative flex h-2.5 w-2.5" aria-hidden>
                 <span
@@ -281,7 +281,7 @@ export function AdminLogs() {
       >
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <label className="text-xs">
-            <span className="sr-only">Window</span>
+            <span className="sr-only">Хугацаа</span>
             <select
               value={window}
               onChange={(e) => setWindow(e.target.value as (typeof WINDOWS)[number])}
@@ -289,19 +289,19 @@ export function AdminLogs() {
             >
               {WINDOWS.map((w) => (
                 <option key={w} value={w}>
-                  last {w}
+                  сүүлийн {w}
                 </option>
               ))}
             </select>
           </label>
           <label className="text-xs">
-            <span className="sr-only">Feature</span>
+            <span className="sr-only">Үйлдэл</span>
             <select
               value={feature}
               onChange={(e) => setFeature(e.target.value)}
               className="h-9 rounded-lg border bg-background px-2 text-sm outline-none focus:ring-2 focus:ring-ring"
             >
-              <option value="">all features</option>
+              <option value="">Бүх үйлдэл</option>
               {FEATURES.map((f) => (
                 <option key={f} value={f}>
                   {f} {counts && counts.byFeature[f] ? `(${counts.byFeature[f].calls})` : ''}
@@ -310,15 +310,15 @@ export function AdminLogs() {
             </select>
           </label>
           <label className="text-xs">
-            <span className="sr-only">Outcome</span>
+            <span className="sr-only">Үр дүн</span>
             <select
               value={outcome}
               onChange={(e) => setOutcome(e.target.value as 'all' | 'errors' | 'ok')}
               className="h-9 rounded-lg border bg-background px-2 text-sm outline-none focus:ring-2 focus:ring-ring"
             >
-              <option value="all">all outcomes</option>
-              <option value="errors">errors only</option>
-              <option value="ok">successes only</option>
+              <option value="all">Бүх үр дүн</option>
+              <option value="errors">Зөвхөн алдаатай</option>
+              <option value="ok">Зөвхөн амжилттай</option>
             </select>
           </label>
           <button
@@ -326,17 +326,17 @@ export function AdminLogs() {
             className={`h-9 rounded-lg border px-3 text-sm font-medium transition-colors ${live ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`}
             aria-pressed={live}
           >
-            {live ? 'Live · 5s' : 'Live off'}
+            {live ? 'Live · 5s' : 'Шууд хяналт унтарсан'}
           </button>
           <button
             onClick={() => void refreshNow()}
             disabled={busy}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> Refresh
+            <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> Шинэчлэх
           </button>
-          {paused && <Chip>paused — tab hidden</Chip>}
-          {stale && <Chip tone="bad">reconnecting</Chip>}
+          {paused && <Chip>Цонх далд тул түр зогссон</Chip>}
+          {stale && <Chip tone="bad">Дахин холбогдож байна</Chip>}
         </div>
 
         {error && <p className="mb-3 text-sm text-destructive">{error}</p>}
@@ -345,12 +345,12 @@ export function AdminLogs() {
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
               <tr className="border-b text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="py-2 pr-3 font-medium">When</th>
-                <th className="py-2 pr-3 font-medium">Feature</th>
-                <th className="py-2 pr-3 font-medium">Provider · model</th>
-                <th className="py-2 pr-3 font-medium">Status</th>
-                <th className="py-2 pr-3 font-medium">Took</th>
-                <th className="py-2 font-medium">Reason</th>
+                <th className="py-2 pr-3 font-medium">Огноо</th>
+                <th className="py-2 pr-3 font-medium">Үйлдэл</th>
+                <th className="py-2 pr-3 font-medium">Үйлчилгээ · загвар</th>
+                <th className="py-2 pr-3 font-medium">Төлөв</th>
+                <th className="py-2 pr-3 font-medium">Хугацаа</th>
+                <th className="py-2 font-medium">Шалтгаан</th>
               </tr>
             </thead>
             <tbody>
@@ -384,7 +384,7 @@ export function AdminLogs() {
               {rows.length === 0 && (
                 <tr>
                   <td colSpan={6} className="py-6 text-center text-sm text-muted-foreground">
-                    {data ? 'No AI requests in this window yet.' : 'Loading…'}
+                    {data ? 'Энэ хугацаанд AI хүсэлт байхгүй.' : 'Ачаалж байна…'}
                   </td>
                 </tr>
               )}
@@ -392,7 +392,7 @@ export function AdminLogs() {
           </table>
         </div>
         {data && rows.length >= 150 && (
-          <p className="mt-2 text-xs text-muted-foreground">Showing the newest 150 — narrow the window or filters for older rows.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Сүүлийн 150 мөрийг харуулж байна. Өмнөх мөрийг харахын тулд хугацаа эсвэл шүүлтүүрээ өөрчилнө үү.</p>
         )}
       </Card>
     </>

@@ -38,8 +38,8 @@ export function StickersApp({ onClose }: AppPanelProps) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-          placeholder="Search 160+ stickers"
-          aria-label="Search stickers"
+          placeholder="160 гаруй наалтаас хайх"
+          aria-label="Наалт хайх"
         />
       </div>
 
@@ -127,7 +127,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
       )}
 
       {!shown.length && pack !== 'emoji' && (
-        <p className="text-center text-[12px] text-white/40 py-6">No stickers match “{query}”</p>
+        <p className="text-center text-[12px] text-white/40 py-6">Тохирох наалт алга “{query}”</p>
       )}
       <p className="mt-3 text-[10px] text-white/30 text-center">
         {vectorCount} vector stickers · 40 emoji · works offline

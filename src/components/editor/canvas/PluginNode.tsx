@@ -85,7 +85,7 @@ export function PluginNode({ el, common }: { el: PluginElement; common: Record<s
   const reason =
     entry?.status === 'error'
       ? entry.message
-      : placeholderReason(el)?.label ?? 'Preparing content…'
+      : placeholderReason(el)?.label ?? 'Агуулга бэлдэж байна…'
   return <PluginPlaceholder el={el} common={common} reason={reason} />
 }
 

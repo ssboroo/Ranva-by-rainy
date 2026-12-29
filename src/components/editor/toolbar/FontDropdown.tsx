@@ -96,7 +96,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
       })
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string }
-        throw new Error(body.error ?? 'Upload failed')
+        throw new Error(body.error ?? 'Файл оруулж чадсангүй')
       }
       const font = (await res.json()) as CustomFont
       setCustom((c) => [font, ...c.filter((f) => f.id !== font.id)])
@@ -104,7 +104,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
       setOpen(false)
     } catch (err) {
       console.error('font upload failed', err)
-      alert(err instanceof Error ? err.message : 'Font upload failed')
+      alert(err instanceof Error ? err.message : 'Үсгийн хэв оруулж чадсангүй')
     }
   }
 
@@ -125,12 +125,12 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
           if (f) void upload(f)
           e.target.value = ''
         }}
-        aria-label="Upload font file"
+        aria-label="Үсгийн хэвийн файл оруулах"
       />
       <button
         onClick={toggle}
         className="cv-tbtn gap-1.5 !min-w-[112px] !max-w-[132px] !px-2.5"
-        aria-label="Toggle font selector"
+        aria-label="Үсгийн хэв сонгогчийг нээх эсвэл хаах"
         title={`Font: ${value}`}
       >
         <span className="truncate text-[13px]" style={{ fontFamily: value }}>{value}</span>
@@ -150,8 +150,8 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-                  placeholder="Search 369 fonts…"
-                  aria-label="Search fonts"
+                  placeholder="369 үсгийн хэвээс хайх…"
+                  aria-label="Үсгийн хэв хайх"
                 />
                 <SlidersHorizontal size={13} className="text-white/40 shrink-0" />
               </div>
@@ -194,14 +194,14 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                     >
                       <Star size={12} className={cn('shrink-0', value === f.family ? 'text-[#FFD166]' : 'text-white/20')} />
                       <span className="text-[12px] text-white/85 truncate w-[86px] shrink-0" style={{ fontFamily: 'Inter' }}>{f.label}</span>
-                      <span className="text-[17px] text-white truncate flex-1" style={{ fontFamily: f.family }}>AaBbCc 123</span>
+                      <span className="text-[17px] text-white truncate flex-1" style={{ fontFamily: f.family }}>АаБбӨөҮү 123</span>
                     </button>
                     {customFont && (
                       <button
                         onClick={() => void removeCustom(customFont.id)}
                         className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400 shrink-0"
                         aria-label={`Delete font ${f.label}`}
-                        title="Delete uploaded font"
+                        title="Оруулсан үсгийн хэвийг устгах"
                       >
                         <Trash2 size={12} />
                       </button>
@@ -210,7 +210,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                 )
               })}
               {!list.length && (
-                <div className="px-3 py-6 text-center text-[12px] text-white/40">No fonts match “{query}”</div>
+                <div className="px-3 py-6 text-center text-[12px] text-white/40">Тохирох үсгийн хэв алга “{query}”</div>
               )}
             </div>
 
@@ -218,9 +218,9 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
             <button
               onClick={() => fileRef.current?.click()}
               className="w-full flex items-center justify-center gap-1.5 h-10 border-t border-white/[0.07] text-[12px] text-white/60 hover:text-white hover:bg-white/[0.05] transition-colors"
-              aria-label="Upload a custom font"
+              aria-label="Өөрийн үсгийн хэв оруулах"
             >
-              <Upload size={13} /> Upload a font (.ttf .otf .woff .woff2)
+              <Upload size={13} /> Үсгийн хэв оруулах (.ttf .otf .woff .woff2)
             </button>
           </div>
         </>

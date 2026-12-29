@@ -13,18 +13,18 @@ import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 
 const EASINGS: { id: AnimationEasing; label: string }[] = [
-  { id: 'linear', label: 'Linear' },
-  { id: 'easeIn', label: 'Ease in' },
-  { id: 'easeOut', label: 'Ease out' },
-  { id: 'easeInOut', label: 'Ease in-out' },
-  { id: 'spring', label: 'Spring' },
+  { id: 'linear', label: 'Жигд' },
+  { id: 'easeIn', label: 'Аажмаар хурдасгах' },
+  { id: 'easeOut', label: 'Аажмаар удаашруулах' },
+  { id: 'easeInOut', label: 'Хурдасгаад удаашруулах' },
+  { id: 'spring', label: 'Пүрштэй мэт' },
 ]
 
 const DIRECTIONS: { id: AnimationDirection; label: string; icon: typeof ArrowLeft }[] = [
-  { id: 'left', label: 'From left', icon: ArrowLeft },
-  { id: 'right', label: 'From right', icon: ArrowRight },
-  { id: 'up', label: 'From bottom', icon: ArrowUp },
-  { id: 'down', label: 'From top', icon: ArrowDown },
+  { id: 'left', label: 'Зүүнээс', icon: ArrowLeft },
+  { id: 'right', label: 'Баруунаас', icon: ArrowRight },
+  { id: 'up', label: 'Доороос', icon: ArrowUp },
+  { id: 'down', label: 'Дээрээс', icon: ArrowDown },
 ]
 
 /**
@@ -97,7 +97,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
           size="icon"
           className="rounded-full text-white/70 hover:bg-white/10 hover:text-white h-7 w-7"
           onClick={onClose}
-          aria-label="Close animate panel"
+          aria-label="Хөдөлгөөний самбарыг хаах"
         >
           <X size={14} />
         </Button>
@@ -115,7 +115,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 tab === t ? 'bg-white/[0.12] text-white' : 'text-white/50 hover:text-white/80'
               )}
             >
-              {t === 'page' ? 'Page' : 'Element'}
+              {t === 'page' ? 'Хуудас' : 'Элемент'}
             </button>
           ))}
         </div>
@@ -130,7 +130,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
               className="w-full rounded-xl bg-gradient-to-r from-[#00C4CC] to-[#7630D7] p-[1px] cursor-pointer group"
               onClick={() => {
                 magicAnimateCurrentPage(speed)
-                toast({ title: 'Magic Animate applied', description: 'Every element got a fitting animation. Preview to see it play.' })
+                toast({ title: 'Хөдөлгөөн автоматаар нэмлээ', description: 'Элемент бүрд тохирох хөдөлгөөн нэмлээ. Урьдчилан харах горимд шалгаарай.' })
               }}
             >
               <div className="rounded-[11px] bg-[#16181D] px-3 py-3 flex items-center gap-2.5 group-hover:bg-transparent transition-colors">
@@ -138,8 +138,8 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                   <Sparkles size={16} className="text-white" />
                 </div>
                 <div className="text-left">
-                  <div className="text-[13px] font-bold text-white">Magic Animate</div>
-                  <div className="text-[11px] text-white/55">One click — animate everything on this page</div>
+                  <div className="text-[13px] font-bold text-white">Ухаалаг хөдөлгөөн</div>
+                  <div className="text-[11px] text-white/55">Хуудасны бүх элементэд хөдөлгөөн оруулах</div>
                 </div>
               </div>
             </button>
@@ -147,7 +147,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
             {/* speed */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-semibold text-white/60">Animation speed</span>
+                <span className="text-[11px] font-semibold text-white/60">Хөдөлгөөний хурд</span>
                 <button
                   className="text-[10px] text-[#02C0CC] font-semibold cursor-pointer"
                   onClick={() => setShowSpeed((v) => !v)}
@@ -175,8 +175,8 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
 
             {/* page transition */}
             <div>
-              <span className="text-[11px] font-semibold text-white/60 block mb-1.5">Page transition</span>
-              <p className="text-[10px] text-white/35 mb-2">Plays when this page appears after another.</p>
+              <span className="text-[11px] font-semibold text-white/60 block mb-1.5">Хуудас солигдох эффект</span>
+              <p className="text-[10px] text-white/35 mb-2">Өмнөх хуудаснаас энэ хуудсанд шилжихэд тоглоно.</p>
               <div className="grid grid-cols-2 gap-1.5">
                 {TRANSITION_KINDS.map((t) => (
                   <button
@@ -211,7 +211,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                       setPageTransition({ ...pageTransition, duration: Number(e.target.value) })
                     }
                     className="w-full accent-[#02C0CC]"
-                    aria-label="Transition duration"
+                    aria-label="Шилжих хугацаа"
                   />
                   {(pageTransition.kind === 'slide') && (
                     <div className="flex gap-1 mt-2">
@@ -235,7 +235,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                   {/* Sound wave: transition SFX — the 16 offline pack sounds,
                       auditioned inline, stored on the transition config */}
                   <SfxPicker
-                    label="Transition sound"
+                    label="Шилжилтийн дуу"
                     value={pageTransition.sfxId}
                     onChange={(sfxId) => setPageTransition({ ...pageTransition, ...(sfxId ? { sfxId } : { sfxId: undefined }) })}
                   />
@@ -250,14 +250,14 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 className="flex-1 btn-brand-gradient gap-1.5"
                 onClick={() => setPreviewOpen(true)}
               >
-                <Play size={12} /> Preview animations
+                <Play size={12} /> Хөдөлгөөнийг урьдчилан харах
               </Button>
               <Button
                 size="sm"
                 variant="ghost"
                 className="text-white/70 hover:bg-white/10 hover:text-white gap-1.5"
                 onClick={() => clearPageAnimations()}
-                title="Remove all animations from this page"
+                title="Энэ хуудасны бүх хөдөлгөөнийг арилгах"
               >
                 <RotateCcw size={12} /> Цэвэрлэх
               </Button>
@@ -271,15 +271,15 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
             {!selection ? (
               <div className="text-center py-10 px-2">
                 <Zap size={26} className="mx-auto text-white/20 mb-2" />
-                <div className="text-[13px] font-semibold text-white/60">Select an element</div>
+                <div className="text-[13px] font-semibold text-white/60">Элемент сонгох</div>
                 <p className="text-[11px] text-white/40 mt-1">
-                  Pick one or more elements on the canvas, then choose an animation.
+                  Зургийн талбараас нэг буюу хэд хэдэн элемент сонгоод хөдөлгөөнөө тохируулна уу.
                 </p>
               </div>
             ) : (
               <>
                 <p className="text-[11px] text-white/50">
-                  Animating {selectedIds.length} element{selectedIds.length > 1 ? 's' : ''}
+                  Хөдөлгөөн оруулж байна {selectedIds.length} element{selectedIds.length > 1 ? 's' : ''}
                 </p>
 
                 <div className="grid grid-cols-3 gap-1.5">
@@ -317,12 +317,12 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                         value={selectedAnim.duration}
                         onChange={(e) => patchAnim({ duration: Number(e.target.value) })}
                         className="w-full accent-[#02C0CC]"
-                        aria-label="Animation duration"
+                        aria-label="Үргэлжлэх хугацаа"
                       />
                     </div>
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-semibold text-white/50">Delay</span>
+                        <span className="text-[10px] font-semibold text-white/50">Хүлээх хугацаа</span>
                         <span className="text-[10px] text-white/60">{selectedAnim.delay.toFixed(1)}s</span>
                       </div>
                       <input
@@ -333,11 +333,11 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                         value={selectedAnim.delay}
                         onChange={(e) => patchAnim({ delay: Number(e.target.value) })}
                         className="w-full accent-[#02C0CC]"
-                        aria-label="Animation delay"
+                        aria-label="Хөдөлгөөн эхлэх хүртэлх хугацаа"
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] font-semibold text-white/50 block mb-1.5">Easing</span>
+                      <span className="text-[10px] font-semibold text-white/50 block mb-1.5">Хурдны өөрчлөлт</span>
                       <div className="grid grid-cols-3 gap-1">
                         {EASINGS.map((e) => (
                           <button
@@ -380,7 +380,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                     {/* Sound wave: element animation SFX — fires when the
                         animation triggers (at its delay) in preview/present */}
                     <SfxPicker
-                      label="Entrance sound"
+                      label="Эхлэх дуу"
                       value={selectedAnim.sfxId}
                       onChange={(sfxId) => patchAnim({ ...(sfxId ? { sfxId } : { sfxId: undefined }) })}
                     />
@@ -448,7 +448,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
         <button
           onClick={() => value && playSfx(value, 0.8)}
           disabled={!value}
-          title={value ? 'Audition this sound' : 'Pick a sound first'}
+          title={value ? 'Дууг сонсох' : 'Эхлээд дуу сонгоно уу'}
           aria-label={`Audition ${label}`}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 text-white/60 transition-colors hover:text-white hover:border-white/25 disabled:opacity-40"
         >
@@ -456,7 +456,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
         </button>
       </div>
       <p className="mt-1 text-[9px] leading-snug text-white/30">
-        Plays in Preview and Present. For video export, insert the sound from the Audio panel as an autoplay element instead.
+        Урьдчилан харах болон үзүүлэх горимд тоглоно. Видеонд дуу оруулахдаа Аудио самбараас автоматаар тоглуулахаар нэмнэ үү.
       </p>
     </div>
   )

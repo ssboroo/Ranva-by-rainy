@@ -115,9 +115,9 @@ export function AudioPanel() {
     setInsertingSfx(id)
     try {
       await addSfxToCanvas(id)
-      toast({ title: 'Sound added', description: 'Plays in Preview and Present — autoplay it on the page for video export.' })
+      toast({ title: 'Дуу нэмлээ', description: 'Үзүүлэх болон урьдчилан харах үед тоглоно. Видеонд оруулах бол автомат тоглуулалтыг асаана уу.' })
     } catch (err) {
-      toast({ title: 'Could not add the sound', description: err instanceof Error ? err.message : 'Try again.' })
+      toast({ title: 'Дуу нэмж чадсангүй', description: err instanceof Error ? err.message : 'Дахин оролдоно уу.' })
     } finally {
       setInsertingSfx(null)
     }
@@ -129,13 +129,13 @@ export function AudioPanel() {
     try {
       await addStockSound(tile)
       toast({
-        title: 'Sound added',
+        title: 'Дуу нэмлээ',
         description: `${tile.credit.provider} · ${tile.credit.author} — ${tile.credit.license}`,
       })
     } catch (err) {
       toast({
-        title: 'Could not add the sound',
-        description: err instanceof Error ? err.message : 'Try again — or pick another result.',
+        title: 'Дуу нэмж чадсангүй',
+        description: err instanceof Error ? err.message : 'Дахин оролдох эсвэл өөр дуу сонгоно уу.',
       })
     } finally {
       setBusyTile(null)
@@ -174,8 +174,8 @@ export function AudioPanel() {
       }, 200)
     } catch {
       toast({
-        title: 'Microphone unavailable',
-        description: 'The browser denied mic access, or no mic is connected — check the site permissions and try again.',
+        title: 'Микрофон ашиглах боломжгүй',
+        description: 'Микрофон холбогдсон эсэх, хөтчийн зөвшөөрлийг шалгаад дахин оролдоно уу.',
       })
     }
   }
@@ -193,27 +193,27 @@ export function AudioPanel() {
 
   const saveVoiceover = async (blob: Blob) => {
     if (blob.size < 512) {
-      toast({ title: 'Recording too short', description: 'Hold the button a moment longer and try again.' })
+      toast({ title: 'Бичлэг хэт богино', description: 'Товчийг арай удаан дарж дахин оролдоно уу.' })
       return
     }
     try {
       const { addVoiceoverRecording } = await import('../add-element')
       await addVoiceoverRecording(blob)
-      toast({ title: 'Voiceover added', description: 'A waveform card landed on the page — play it in Preview.' })
+      toast({ title: 'Тайлбар яриа нэмлээ', description: 'Дууны долгион хуудсанд нэмэгдлээ. Урьдчилан харах горимд тоглуулна уу.' })
     } catch (err) {
-      toast({ title: 'Could not save the voiceover', description: err instanceof Error ? err.message : 'Try again.' })
+      toast({ title: 'Яриаг хадгалж чадсангүй', description: err instanceof Error ? err.message : 'Дахин оролдоно уу.' })
     }
   }
 
   useEffect(() => () => stopRecording(), [])
 
   return (
-    <PanelShell title="Аудио" subtitle="Sound library, Freesound search and voiceover">
+    <PanelShell title="Аудио" subtitle="Дууны сан, Freesound хайлт ба тайлбар яриа">
       <div className="space-y-5 p-3">
         {/* ── 1. offline pack ── */}
-        <section aria-label="Sound library">
+        <section aria-label="Дууны сан">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Sound library</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Дууны сан</h4>
             <span className="text-[10px] text-white/40">16 CC0 sounds · works offline</span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
@@ -227,7 +227,7 @@ export function AudioPanel() {
                 )}
                 aria-pressed={cat === c}
               >
-                {c === 'all' ? 'All' : SFX_CATEGORIES[c]}
+                {c === 'all' ? 'Бүгд' : SFX_CATEGORIES[c]}
               </button>
             ))}
           </div>
@@ -261,10 +261,10 @@ export function AudioPanel() {
         </section>
 
         {/* ── 2. Freesound search ── */}
-        <section aria-label="Freesound search">
+        <section aria-label="Freesound хайлт">
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Freesound</h4>
-            <span className="text-[10px] text-white/40">CC0 by default</span>
+            <span className="text-[10px] text-white/40">Үндсэн лиценз CC0</span>
           </div>
           <div className="mt-2 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
             <Search size={14} className="shrink-0 text-white/40" />
@@ -273,7 +273,7 @@ export function AudioPanel() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={available ? 'Search sounds — rain, whoosh, click…' : 'Search sounds (needs the Freesound key)'}
               className="min-w-0 flex-1 bg-transparent text-[13px] text-white/85 outline-none placeholder:text-white/35"
-              aria-label="Search Freesound"
+              aria-label="Freesound-оос хайх"
               data-testid="sound-search-input"
             />
             {busy && <Loader2 size={14} className="shrink-0 animate-spin text-white/40" />}
@@ -284,8 +284,8 @@ export function AudioPanel() {
               <span className="flex items-start gap-1.5">
                 <Info size={13} className="mt-0.5 shrink-0" />
                 <span>
-                  Sound search is off on this server — the operator sets a free{' '}
-                  <strong>Freesound</strong> key on the admin AI &amp; models page (or{' '}
+                  Дуу хайхыг идэвхжүүлэхийн тулд администратор үнэгүй{' '}
+                  <strong>Freesound</strong> түлхүүрийг AI тохиргоонд нэмнэ (эсвэл{' '}
                   <code className="rounded bg-black/20 px-1">FREESOUND_API_KEY</code>). Results are
                   Creative Commons 0 by default. The Sound library above works without any key.
                 </span>
@@ -298,7 +298,7 @@ export function AudioPanel() {
           )}
 
           {results !== null && results.length === 0 && !error && (
-            <p className="mt-2 text-[11px] text-white/40">No sounds matched — try a broader term.</p>
+            <p className="mt-2 text-[11px] text-white/40">Дуу олдсонгүй. Илүү ерөнхий үгээр хайна уу.</p>
           )}
 
           {results && results.length > 0 && (
@@ -311,7 +311,7 @@ export function AudioPanel() {
                   <button
                     onClick={() => {
                       const a = new Audio(tile.preview)
-                      void a.play().catch(() => toast({ title: 'Could not play the preview' }))
+                      void a.play().catch(() => toast({ title: 'Урьдчилан тоглуулж чадсангүй' }))
                     }}
                     title={`Play ${tile.name}`}
                     aria-label={`Play ${tile.name}`}
@@ -341,10 +341,10 @@ export function AudioPanel() {
         </section>
 
         {/* ── 3. voiceover ── */}
-        <section aria-label="Voiceover">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Voiceover</h4>
+        <section aria-label="Тайлбар яриа">
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Тайлбар яриа</h4>
           <p className="mt-1 text-[11px] leading-relaxed text-white/40">
-            Record page narration with your mic — it lands as a waveform card, autoplayed in Preview and Present.
+            Микрофоноор яриагаа бичээрэй. Урьдчилан харах болон үзүүлэх үед автоматаар тоглоно.
           </p>
           <button
             onClick={() => (recording ? stopRecording() : void startRecording())}
@@ -360,18 +360,17 @@ export function AudioPanel() {
             {recording ? <Square size={14} /> : <Mic size={14} />}
             {recording
               ? `Stop — ${(recordMs / 1000).toFixed(1)}s (max 5 min)`
-              : 'Record voiceover'}
+              : 'Тайлбар яриа бичих'}
           </button>
         </section>
 
         {/* ── 4. uploads hint ── */}
-        <section aria-label="Upload audio">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Your audio files</h4>
+        <section aria-label="Аудио оруулах">
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Миний аудио файлууд</h4>
           <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-relaxed text-white/40">
             <AudioLines size={13} className="mt-0.5 shrink-0" />
             <span>
-              Music and audio files upload from the Uploads panel (MP3, WAV, OGG…) — waveform, BPM and beat
-              grid bake in automatically.
+              Аудио файлыг Оруулсан файл хэсгээс нэмнэ үү. Дууны долгион, минутын цохилт, хэмнэлийг автоматаар тооцно.
             </span>
           </p>
         </section>

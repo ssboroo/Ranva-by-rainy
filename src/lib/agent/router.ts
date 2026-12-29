@@ -46,7 +46,7 @@ export const MODE_PROMPTS: Record<AgentMode, string> = {
   improve: 'MODE: IMPROVE — apply professional design refinements (typography, hierarchy, spacing, contrast, alignment). Preserve content and intent; improve execution.',
   explain: 'MODE: EXPLAIN — answer the question about the design, its elements or the editor. Read state as needed; do not modify anything.',
   plan: 'MODE: PLAN — read the design and produce a concrete plan (steps, elements, colors, fonts) WITHOUT applying it. End with {"done":true,"summary":…,"plan":[…steps]}.',
-  discuss: 'MODE: DISCUSS — a product/engineering conversation about Canvix (architecture, features, bugs, workflow). The canvas is not in scope; answer directly and end with {"done":true,"summary":…}.',
+  discuss: 'MODE: DISCUSS — a product/engineering conversation about Ranva by Rainy (architecture, features, bugs, workflow). The canvas is not in scope; answer directly and end with {"done":true,"summary":…}.',
 }
 
 /** Free heuristic pre-classifier — runs before any model call.
@@ -261,7 +261,7 @@ export const ROUTER_SYSTEM =
   'improve = apply professional refinements to the existing design (make it professional, polish it, fix the layout).\n' +
   'explain = answer a question about the current design or the editor (what font is this, how many pages).\n' +
   'plan = produce a plan/spec without applying it (propose a redesign, outline a deck).\n' +
-  'discuss = conversation about Canvix the product (architecture, bugs, features) with no canvas work.\n' +
+  'discuss = conversation about Ranva by Rainy the product (architecture, bugs, features) with no canvas work.\n' +
   'When unsure between create and edit, choose create only if the user asks for a new/rebuilt design; otherwise edit.'
 
 /** Parse the classifier reply. Unreadable → null (caller keeps the

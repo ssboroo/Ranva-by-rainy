@@ -69,7 +69,7 @@ export function PaletteApp({ onClose }: AppPanelProps) {
       )
     })
     store.addElement(createTextElement({ x: x + 4, y: y + H + 14, width: W, text: `${mode} palette`, fontSize: 22, bold: true, fill: '#6B7280', align: 'left' }))
-    toast({ title: 'Palette added to canvas' })
+    toast({ title: 'Өнгөний багцыг талбарт нэмлээ' })
   }
 
   const saveToBrand = () => {
@@ -80,12 +80,12 @@ export function PaletteApp({ onClose }: AppPanelProps) {
     try {
       localStorage.setItem('canvix:brandkit', JSON.stringify(brand))
     } catch { /* ignore */ }
-    toast({ title: 'Palette saved to Brand Kit' })
+    toast({ title: 'Өнгөний багцыг брэндийн санд хадгаллаа' })
   }
 
   return (
     <div>
-      <AppHeader icon={Palette} title="Colour palette" onClose={onClose} />
+      <AppHeader icon={Palette} title="Өнгөний багц" onClose={onClose} />
       <div className="flex gap-1.5 mb-3 flex-wrap">
         {MODES.map((m) => (
           <button
@@ -101,8 +101,8 @@ export function PaletteApp({ onClose }: AppPanelProps) {
         <button
           onClick={() => regen()}
           className="ml-auto h-7 w-7 rounded-full border border-white/12 text-white/70 hover:text-white hover:border-white/30 flex items-center justify-center"
-          title="Regenerate"
-          aria-label="Regenerate palette"
+          title="Дахин үүсгэх"
+          aria-label="Өнгөний багц дахин үүсгэх"
         >
           <RefreshCw size={12} />
         </button>
@@ -125,10 +125,10 @@ export function PaletteApp({ onClose }: AppPanelProps) {
       </div>
       <div className="grid grid-cols-2 gap-2">
         <button className="btn-cv h-9 text-[12px]" onClick={addToCanvas}>
-          Add to canvas
+          Талбарт нэмэх
         </button>
         <button className="h-9 rounded-xl border border-white/12 hover:bg-white/[0.06] text-white/80 text-[12px] font-semibold transition-colors" onClick={saveToBrand}>
-          Save to Brand Kit
+          Брэндийн санд хадгалах
         </button>
       </div>
     </div>

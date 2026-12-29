@@ -53,14 +53,14 @@ interface StockPhotoTile {
 type SearchError = { kind: 'no-provider' } | { kind: 'service'; message: string }
 
 const CATEGORIES = [
-  { id: 'all', label: 'All photos' },
-  { id: 'nature', label: 'Nature' },
-  { id: 'business', label: 'Business' },
-  { id: 'people', label: 'People' },
-  { id: 'food', label: 'Food' },
-  { id: 'travel', label: 'Travel' },
-  { id: 'texture', label: 'Textures' },
-  { id: 'abstract', label: 'Abstract' },
+  { id: 'all', label: 'Бүх зураг' },
+  { id: 'nature', label: 'Байгаль' },
+  { id: 'business', label: 'Бизнес' },
+  { id: 'people', label: 'Хүмүүс' },
+  { id: 'food', label: 'Хоол' },
+  { id: 'travel', label: 'Аялал' },
+  { id: 'texture', label: 'Гадаргуу' },
+  { id: 'abstract', label: 'Хийсвэр' },
 ]
 
 const TAGS: Record<string, string[]> = {
@@ -171,7 +171,7 @@ export function PhotosPanel() {
   const add = (p: StockPhoto) => {
     // bundled photos are 900 × ~514 (1344×768 originals downscaled)
     addImageFromSrc(p.file, 900, 514)
-    toast({ title: 'Photo added' })
+    toast({ title: 'Зураг нэмлээ' })
   }
 
   const addStock = async (tile: StockPhotoTile) => {
@@ -180,13 +180,13 @@ export function PhotosPanel() {
     try {
       await addStockPhoto(tile)
       toast({
-        title: 'Photo added',
+        title: 'Зураг нэмлээ',
         description: `${tile.credit.provider} · ${tile.credit.author} — ${tile.credit.license}`,
       })
     } catch (err) {
       toast({
-        title: 'Could not add the photo',
-        description: err instanceof Error ? err.message : 'Try again — or pick another result.',
+        title: 'Зураг нэмж чадсангүй',
+        description: err instanceof Error ? err.message : 'Дахин оролдох эсвэл өөр дуу сонгоно уу.',
       })
     } finally {
       setBusyTile(null)
@@ -235,7 +235,7 @@ export function PhotosPanel() {
   return (
     <PanelShell
       title="Зураг"
-      subtitle="Search millions of stock photos or browse the free library"
+      subtitle="Зургийн сангаас хайх эсвэл үнэгүй зургууд үзэх"
       searchPlaceholder="Search photos (e.g. mountain, coffee, beach)"
       searchValue={query}
       onSearchValueChange={setQuery}
@@ -248,7 +248,7 @@ export function PhotosPanel() {
           <div className="flex items-center gap-1.5 mb-2">
             <Camera size={12} className="text-[#02C0CC]" />
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
-              Stock photos {results ? `(${results.length})` : ''}
+              Зургийн сан {results ? `(${results.length})` : ''}
             </span>
             {busy && <Loader2 size={11} className="animate-spin text-white/40 ml-1" />}
           </div>
@@ -277,8 +277,8 @@ export function PhotosPanel() {
           )}
           {noProvider || error?.kind === 'no-provider' ? (
             <p className="text-[11.5px] text-white/40 py-2 leading-relaxed">
-              Photo search runs on free stock-provider keys — set{' '}
-              <code className="text-white/55">PEXELS_API_KEY</code> or{' '}
+              Зураг хайхад үнэгүй түлхүүр ашиглана. Тохируулах түлхүүр{' '}
+              <code className="text-white/55">PEXELS_API_KEY</code> эсвэл{' '}
               <code className="text-white/55">PIXABAY_API_KEY</code> on the server (the
               same keys as the Videos rail; see{' '}
               <code className="text-white/55">docs/STOCK-PHOTO.md</code>). The free
@@ -287,7 +287,7 @@ export function PhotosPanel() {
           ) : error?.kind === 'service' ? (
             <p className="text-[11.5px] text-white/40 py-2">{error.message}</p>
           ) : results && results.length === 0 && !busy ? (
-            <p className="text-[11.5px] text-white/40 py-2">No stock photos matched — try other keywords.</p>
+            <p className="text-[11.5px] text-white/40 py-2">Зураг олдсонгүй. Өөр үгээр хайна уу.</p>
           ) : (
             <div className="grid grid-cols-2 gap-2.5">
               {(results ?? []).map((t) => {
@@ -317,7 +317,7 @@ export function PhotosPanel() {
                     <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
                       <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                         {isBusy ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
-                        {isBusy ? 'Adding…' : 'Add'}
+                        {isBusy ? 'Нэмж байна…' : 'Нэмэх'}
                       </span>
                     </span>
                   </button>
@@ -365,13 +365,13 @@ export function PhotosPanel() {
       {photos.length === 0 && !showWeb && (
         <div className="py-16 text-center">
           <ImageDown size={28} className="mx-auto text-white/25 mb-3" />
-          <p className="text-[13px] text-white/50 font-medium">No photos match “{query}”</p>
-          <p className="text-[11.5px] text-white/35 mt-1">Try a different keyword or category.</p>
+          <p className="text-[13px] text-white/50 font-medium">Тохирох зураг олдсонгүй “{query}”</p>
+          <p className="text-[11.5px] text-white/35 mt-1">Өөр үг эсвэл ангиллаар хайна уу.</p>
         </div>
       )}
 
       <p className="text-[10.5px] text-white/30 mt-3 leading-relaxed">
-        Stock photos come from {providers.length > 0 ? providers.map(providerLabel).join(' and ') : 'the configured provider'} under
+        Зургийн эх сурвалж {providers.length > 0 ? providers.map(providerLabel).join(' and ') : 'the configured provider'} under
         their free licenses (Pexels License / Pixabay Content License) — inserted photos are downloaded
         into your media library and attribution stays on the element. Bundled photos are AI-generated
         for Canvix.

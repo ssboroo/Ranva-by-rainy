@@ -416,7 +416,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
           return { ok: false, message: lastMsg }
         }
       } catch (e) {
-        return { ok: false, message: e instanceof Error ? e.message : 'Action failed' }
+        return { ok: false, message: e instanceof Error ? e.message : 'Үйлдэл амжилтгүй боллоо' }
       }
     }
     return { ok: true, message: lastMsg }
@@ -729,7 +729,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
         },
       ])
     } catch (err) {
-      const msg = err instanceof Error && err.name === 'AbortError' ? 'Stopped — applied work is kept.' : err instanceof Error ? err.message : 'The agent failed.'
+      const msg = err instanceof Error && err.name === 'AbortError' ? 'Stopped — applied work is kept.' : err instanceof Error ? err.message : 'Туслах үйлдлийг гүйцэтгэж чадсангүй.'
       setTurns((ts) => [...ts, { role: 'assistant', content: msg, steps: collectedSteps, appliedActions: appliedCount, baseline, mode, intent: turnIntent }])
     } finally {
       setBusy(false)
@@ -776,11 +776,11 @@ export function AssistantApp({ onClose }: AppPanelProps) {
 
   return (
     <div className="flex flex-col h-full">
-      <AppHeader icon={Sparkles} title="Canvix agent" onClose={onClose} />
+      <AppHeader icon={Sparkles} title="Ranva by Rainy туслах" onClose={onClose} />
 
       {aiLoaded && !aiConfigured && (
         <div data-testid="agent-no-provider" className="mx-3 mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-[12px] text-amber-200">
-          No AI provider configured yet — add a key in Admin → AI &amp; models (or your profile) to use the agent.
+          AI үйлчилгээ тохируулаагүй байна. Удирдлага → Хиймэл оюун ба загварууд эсвэл өөрийн бүртгэлд түлхүүр нэмнэ үү.
         </div>
       )}
 
@@ -793,9 +793,9 @@ export function AssistantApp({ onClose }: AppPanelProps) {
             <div className="mx-auto mb-3 w-11 h-11 rounded-2xl bg-[#7630D7]/15 flex items-center justify-center">
               <Bot size={20} className="text-[#a78bfa]" />
             </div>
-            <p className="text-[13px] font-bold text-white/90">Your design agent</p>
+            <p className="text-[13px] font-bold text-white/90">Дизайны туслах</p>
             <p className="text-[11px] text-white/40 mt-1 max-w-[240px] mx-auto">
-              Describe what to build or change. The agent plans, edits real elements, validates against your brief, and can critique the result visually.
+              Юу бүтээх, өөрчлөхөө тайлбарлаарай. Туслах төлөвлөгөө гаргаж, элементүүдийг засаад үр дүнг таны хүсэлттэй тулгана.
             </p>
             <div className="flex flex-wrap gap-1.5 justify-center mt-4">
               {SUGGESTIONS.map((s) => (
@@ -847,7 +847,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 )}
                 {turn.plan && turn.plan.length > 0 && (
                   <div className="rounded-xl border border-[#02C0CC]/25 bg-[#02C0CC]/8 px-3 py-2">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#02C0CC] mb-1">Proposed plan</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#02C0CC] mb-1">Санал болгосон төлөвлөгөө</p>
                     <ol className="space-y-0.5">
                       {turn.plan.map((p, j) => (
                         <li key={j} className="text-[11.5px] text-white/75">{j + 1}. {p}</li>
@@ -857,7 +857,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 )}
                 {turn.findings && turn.findings.length > 0 && (
                   <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 space-y-1.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-white/50">Findings</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-white/50">Илэрсэн зүйлс</p>
                     {turn.findings.slice(0, 8).map((f, j) => (
                       <div key={j} className="text-[11.5px] leading-relaxed">
                         <span
@@ -915,7 +915,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 {turn.appliedActions ? (
                   turn.baseline !== undefined && (
                     <button onClick={undoAgentWork} className="flex items-center gap-1 text-[11px] font-semibold text-white/50 hover:text-white transition-colors">
-                      <Undo2 size={11} /> Undo agent work
+                      <Undo2 size={11} /> Туслахын үйлдлийг буцаах
                     </button>
                   )
                 ) : null}
@@ -943,7 +943,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
               )}
               {liveBrief && ((liveBrief.requiredTexts ?? []).length > 0 || (liveBrief.requiredColors ?? []).length > 0) && (
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-white/50 mb-1">Brief contract (exact)</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-white/50 mb-1">Хүсэлтийн нарийн нөхцөл</p>
                   <div className="flex flex-wrap gap-1.5">
                     {(liveBrief.requiredTexts ?? []).map((t, i) => (
                       <span key={i} className="px-1.5 py-0.5 rounded bg-white/8 text-[10.5px] text-white/80 font-medium">&ldquo;{t.text}&rdquo;</span>
@@ -966,7 +966,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
               ))}
               <div className="flex items-center gap-2 text-[11px] text-white/40">
                 <Loader2 size={12} className="animate-spin" />
-                {pendingConfirm ? 'Waiting for your approval…' : 'Working…'}
+                {pendingConfirm ? 'Зөвшөөрөл хүлээж байна…' : 'Ажиллаж байна…'}
                 {liveUsage && (
                   <span className="text-white/30">
                     · {liveUsage.toolCalls} tools · {Math.round(liveUsage.elapsedMs / 1000)}s
@@ -984,7 +984,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
         {pendingConfirm && (
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5" data-testid="agent-confirm">
             <div className="flex items-center gap-1.5 text-[12px] font-bold text-amber-200 mb-1">
-              <ShieldAlert size={13} /> Approve {pendingConfirm.tool.replace(/_/g, ' ')}?
+              <ShieldAlert size={13} /> Зөвшөөрөх {pendingConfirm.tool.replace(/_/g, ' ')}?
             </div>
             <ul className="mb-2 space-y-0.5">
               {pendingConfirm.actions.map((a, i) => (
@@ -993,10 +993,10 @@ export function AssistantApp({ onClose }: AppPanelProps) {
             </ul>
             <div className="flex gap-2">
               <button onClick={() => resolveConfirm(true)} className="px-3 h-7 rounded-lg bg-amber-500 text-black text-[11.5px] font-bold hover:bg-amber-400 transition-colors">
-                Approve once
+                Нэг удаа зөвшөөрөх
               </button>
               <button onClick={() => resolveConfirm(false)} className="px-3 h-7 rounded-lg bg-white/10 text-white/80 text-[11.5px] font-semibold hover:bg-white/15 transition-colors">
-                Decline
+                Татгалзах
               </button>
             </div>
           </div>
@@ -1016,7 +1016,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
               }
             }}
             rows={1}
-            placeholder="Describe what to design or change — the agent figures out the rest…"
+            placeholder="Хүссэн дизайн эсвэл өөрчлөлтөө тайлбарлаарай…"
             className="flex-1 resize-none max-h-28 rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2 text-[12.5px] text-white placeholder:text-white/30 outline-none focus:border-[#7630D7]"
             data-testid="agent-input"
           />
@@ -1024,7 +1024,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
             onClick={() => send(input)}
             disabled={busy || !input.trim()}
             className="w-9 h-9 shrink-0 rounded-xl bg-[#7630D7] flex items-center justify-center text-white disabled:opacity-30 transition-opacity"
-            aria-label="Send"
+            aria-label="Илгээх"
             data-testid="agent-send"
           >
             <Send size={15} />
@@ -1038,7 +1038,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
               role="switch"
               aria-checked={autoDelete}
               onClick={() => setAutoDelete((v) => !v)}
-              title="When on, the agent may delete elements and pages without asking for approval each time. Off by default. Undo agent work and version history remain the safety net."
+              title="Идэвхжүүлбэл туслах элемент, хуудсыг тухай бүрд зөвшөөрөл авахгүйгээр устгана. Анхдагчаар унтраалттай. Үйлдлийг буцаах эсвэл хувилбарын түүхээс сэргээж болно."
               data-testid="agent-autodelete"
               className={`flex items-center gap-1.5 px-2 h-5 rounded-full border transition-colors shrink-0 ${
                 autoDelete
@@ -1049,13 +1049,13 @@ export function AssistantApp({ onClose }: AppPanelProps) {
               <span
                 className={`w-3.5 h-2 rounded-full transition-colors ${autoDelete ? 'bg-red-400/80' : 'bg-white/15'}`}
               />
-              Auto-delete
+              Автоматаар устгах
             </button>
             <span className="truncate hidden sm:inline">
-              It maps the canvas, plans the geometry, builds, checks and verifies by itself
+              Талбарыг шинжилж, байрлалыг төлөвлөж, бүтээлээ шалгана
             </span>
           </div>
-          {canUndo && <span className="shrink-0">Undo available</span>}
+          {canUndo && <span className="shrink-0">Буцаах боломжтой</span>}
         </div>
       </div>
     </div>

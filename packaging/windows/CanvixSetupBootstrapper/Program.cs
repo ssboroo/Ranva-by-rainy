@@ -11,8 +11,8 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
         var id = Guid.NewGuid().ToString("N");
-        var msiPath = Path.Combine(Path.GetTempPath(), $"CanvixSetup-{id}.msi");
-        var logPath = Path.Combine(Path.GetTempPath(), $"CanvixSetup-{id}.log");
+        var msiPath = Path.Combine(Path.GetTempPath(), $"RanvaByRainySetup-{id}.msi");
+        var logPath = Path.Combine(Path.GetTempPath(), $"RanvaByRainySetup-{id}.log");
         try
         {
             ExtractMsi(msiPath);
@@ -20,8 +20,8 @@ internal static class Program
             if (installedProducts.Count > 0)
             {
                 var choice = MessageBox.Show(
-                    "An older Canvix installation was found. Remove its program files and install this version?\n\nYour local data in %ProgramData%\\Canvix will be kept.",
-                    "Canvix setup",
+                    "Өмнөх хувилбар олдлоо. Түүний программын файлуудыг устгаад энэ хувилбарыг суулгах уу?\n\n%ProgramData%\\Ranva by Rainy доторх өгөгдөл хэвээр үлдэнэ.",
+                    "Ranva by Rainy суулгац",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning);
                 if (choice != DialogResult.Yes)
@@ -44,15 +44,15 @@ internal static class Program
             });
             if (installer is null)
             {
-                throw new InvalidOperationException("Windows Installer could not start.");
+                throw new InvalidOperationException("Windows Installer эхэлсэнгүй.");
             }
 
             installer.WaitForExit();
             if (installer.ExitCode != 0)
             {
                 MessageBox.Show(
-                    $"Canvix installation did not complete. Windows Installer returned {installer.ExitCode}.\n\nInstaller log: {logPath}",
-                    "Canvix setup",
+                    $"Суулгаж дууссангүй. Windows Installer код {installer.ExitCode}.\n\nСуулгацын бүртгэл {logPath}",
+                    "Ranva by Rainy суулгац",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return installer.ExitCode;
@@ -60,8 +60,8 @@ internal static class Program
 
             var launcherPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
-                "Canvix",
-                "CanvixLauncher.exe");
+                "Ranva by Rainy",
+                "RanvaByRainyLauncher.exe");
             if (File.Exists(launcherPath))
             {
                 Process.Start(new ProcessStartInfo { FileName = launcherPath, UseShellExecute = true });
@@ -73,7 +73,7 @@ internal static class Program
         {
             MessageBox.Show(
                 ex.Message,
-                "Canvix setup",
+                "Ranva by Rainy суулгац",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
             return 1;
@@ -99,7 +99,7 @@ internal static class Program
                 using var product = uninstall.OpenSubKey(subkeyName);
                 var displayName = product?.GetValue("DisplayName") as string;
                 if (string.IsNullOrWhiteSpace(displayName) ||
-                    !displayName.StartsWith("Canvix", StringComparison.OrdinalIgnoreCase))
+                    !displayName.Equals("Ranva by Rainy", StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
@@ -116,8 +116,8 @@ internal static class Program
     {
         var installRoot = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
-            "Canvix");
-        foreach (var process in Process.GetProcessesByName("CanvixLauncher"))
+            "Ranva by Rainy");
+        foreach (var process in Process.GetProcessesByName("RanvaByRainyLauncher"))
         {
             try
             {
@@ -141,7 +141,7 @@ internal static class Program
 
     private static void UninstallProduct(InstalledProduct product, string id)
     {
-        var logPath = Path.Combine(Path.GetTempPath(), $"CanvixUninstall-{id}-{product.ProductCode.Trim('{', '}')}.log");
+        var logPath = Path.Combine(Path.GetTempPath(), $"RanvaByRainyUninstall-{id}-{product.ProductCode.Trim('{', '}')}.log");
         using var uninstaller = Process.Start(new ProcessStartInfo
         {
             FileName = "msiexec.exe",
@@ -150,21 +150,21 @@ internal static class Program
         });
         if (uninstaller is null)
         {
-            throw new InvalidOperationException($"Windows Installer could not remove {product.DisplayName}.");
+            throw new InvalidOperationException($"Windows Installer {product.DisplayName}-г устгаж чадсангүй.");
         }
 
         uninstaller.WaitForExit();
         if (uninstaller.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"Could not remove {product.DisplayName}. Windows Installer returned {uninstaller.ExitCode}.\n\nUninstall log: {logPath}");
+                $"{product.DisplayName}-г устгаж чадсангүй. Windows Installer код {uninstaller.ExitCode}.\n\nУстгалын бүртгэл {logPath}");
         }
     }
 
     private static void ExtractMsi(string destination)
     {
-        using var input = Assembly.GetExecutingAssembly().GetManifestResourceStream("CanvixSetup.msi")
-            ?? throw new InvalidOperationException("The embedded Canvix MSI is missing.");
+        using var input = Assembly.GetExecutingAssembly().GetManifestResourceStream("RanvaByRainySetup.msi")
+            ?? throw new InvalidOperationException("Суулгацад MSI файл алга.");
         using var output = File.Create(destination);
         input.CopyTo(output);
     }

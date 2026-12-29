@@ -16,8 +16,8 @@ interface Rect { x: number; y: number; w: number; h: number }
 type Handle = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'move'
 
 const ASPECTS: { id: string; label: string; ratio: number | null }[] = [
-  { id: 'free', label: 'Free', ratio: null },
-  { id: 'orig', label: 'Original', ratio: 0 }, // resolved per image
+  { id: 'free', label: 'Чөлөөт', ratio: null },
+  { id: 'orig', label: 'Эх хувь', ratio: 0 }, // resolved per image
   { id: '1:1', label: '1:1', ratio: 1 },
   { id: '4:3', label: '4:3', ratio: 4 / 3 },
   { id: '3:4', label: '3:4', ratio: 3 / 4 },
@@ -228,9 +228,9 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
         flipV: false,
       })
       onClose()
-      toast({ title: 'Image cropped' })
+      toast({ title: 'Зургийг тайрлаа' })
     } catch {
-      toast({ title: 'Could not crop this image', description: 'It may be from a site that blocks pixel access.' })
+      toast({ title: 'Зургийг тайрч чадсангүй', description: 'Эх сайт зурагт хандахыг хориглосон байж болно.' })
     }
   }
 
@@ -252,7 +252,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
           <Crop size={18} className="text-[#02C0CC]" /> Зураг тайрах
         </DialogTitle>
         <DialogDescription className="text-white/55">
-          Drag the handles, or draw a brand-new area anywhere outside the current one — aspect presets lock the shape.
+          Бариулыг чирэх эсвэл сонгосон хэсгийн гадна шинээр хүрээ зурна уу. Харьцаа сонгосон бол хэлбэр тогтмол байна.
         </DialogDescription>
       </DialogHeader>
 
@@ -266,7 +266,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
           {image && (
             <img
               src={element.src}
-              alt="Crop source"
+              alt="Эх зураг"
               draggable={false}
               className="absolute inset-0 pointer-events-none"
               style={{ width: fit.w, height: fit.h }}
@@ -334,7 +334,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
               <RotateCcw size={14} /> Анхны төлөвт оруулах
             </Button>
             <Button size="sm" className="btn-cv-white h-9 px-5 rounded-xl font-semibold" onClick={apply} disabled={!image}>
-              <Check size={15} /> Apply crop
+              <Check size={15} /> Тайрах
             </Button>
           </div>
         </div>

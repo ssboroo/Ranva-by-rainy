@@ -113,13 +113,13 @@ export function VideosPanel() {
     try {
       await addStockVideo(tile)
       toast({
-        title: 'Video added',
+        title: 'Видео нэмлээ',
         description: `${tile.credit.provider} · ${tile.credit.author} — ${tile.credit.license}`,
       })
     } catch (err) {
       toast({
-        title: 'Could not add the video',
-        description: err instanceof Error ? err.message : 'Try again — or pick another result.',
+        title: 'Видео нэмэхэд алдаа гарлаа',
+        description: err instanceof Error ? err.message : 'Дахин оролдох эсвэл өөр дуу сонгоно уу.',
       })
     } finally {
       setBusyTile(null)
@@ -131,7 +131,7 @@ export function VideosPanel() {
   return (
     <PanelShell
       title="Видео"
-      subtitle={providers.length > 0 ? `Search free stock videos from ${providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' & ')}` : 'Search free stock videos'}
+      subtitle={providers.length > 0 ? `Search free stock videos from ${providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' & ')}` : 'Үнэгүй видео хайх'}
       searchPlaceholder="Search stock videos (e.g. ocean, city, coffee)"
       searchValue={query}
       onSearchValueChange={setQuery}
@@ -167,15 +167,15 @@ export function VideosPanel() {
           <div className="flex items-center gap-1.5 mb-2">
             <Clapperboard size={12} className="text-[#02C0CC]" />
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
-              Stock videos {results ? `(${results.length})` : ''}
+              Видео сан {results ? `(${results.length})` : ''}
             </span>
             {busy && <Loader2 size={11} className="animate-spin text-white/40 ml-1" />}
           </div>
 
           {error?.kind === 'no-provider' ? (
             <p className="text-[11.5px] text-white/40 py-2 leading-relaxed">
-              Stock video search needs a provider key on the server — set{' '}
-              <code className="text-white/55">PEXELS_API_KEY</code> or{' '}
+              Видео хайхын тулд серверт үйлчилгээний түлхүүр тохируулна уу{' '}
+              <code className="text-white/55">PEXELS_API_KEY</code> эсвэл{' '}
               <code className="text-white/55">PIXABAY_API_KEY</code> (free keys; see{' '}
               <code className="text-white/55">docs/STOCK-VIDEO.md</code>).
             </p>
@@ -184,8 +184,8 @@ export function VideosPanel() {
           ) : results && results.length === 0 && !busy ? (
             <div className="py-10 text-center">
               <VideoOff size={24} className="mx-auto text-white/25 mb-2" />
-              <p className="text-[12.5px] text-white/50 font-medium">No stock videos matched</p>
-              <p className="text-[11.5px] text-white/35 mt-1">Try other keywords.</p>
+              <p className="text-[12.5px] text-white/50 font-medium">Видео олдсонгүй</p>
+              <p className="text-[11.5px] text-white/35 mt-1">Өөр түлхүүр үгээр хайна уу.</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2.5">
@@ -242,7 +242,7 @@ export function VideosPanel() {
                     <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
                       <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                         {isBusy ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
-                        {isBusy ? 'Adding…' : 'Add'}
+                        {isBusy ? 'Нэмж байна…' : 'Нэмэх'}
                       </span>
                     </span>
                   </button>
@@ -261,17 +261,16 @@ export function VideosPanel() {
           <AIVideoCard />
           <div className="py-10 text-center">
             <Clapperboard size={26} className="mx-auto text-white/25 mb-3" />
-            <p className="text-[13px] text-white/50 font-medium">Search free stock videos</p>
+            <p className="text-[13px] text-white/50 font-medium">Үнэгүй видео хайх</p>
             <p className="text-[11.5px] text-white/35 mt-1 leading-relaxed max-w-[240px] mx-auto">
-              Type at least two letters. Every video carries its creator and license —
-              shown when you add it and saved with the design.
+              Хоёроос доошгүй үсэг бичнэ үү. Видеоны зохиогч, лицензийг нэмэх үед харуулж, дизайнтай хамт хадгална.
             </p>
           </div>
         </div>
       )}
 
       <p className="text-[10.5px] text-white/30 mt-3 leading-relaxed">
-        Stock videos come from {providers.length > 0 ? providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' and ') : 'the configured provider'} under their
+        Видеоны эх сурвалж {providers.length > 0 ? providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' and ') : 'the configured provider'} under their
         free licenses (Pexels License / Pixabay Content License). Inserted videos are
         downloaded into your media library — attribution stays on the element.
       </p>

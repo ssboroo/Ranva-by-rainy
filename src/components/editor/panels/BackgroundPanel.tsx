@@ -23,10 +23,10 @@ export function BackgroundPanel() {
     <div className="flex flex-col h-full">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07]">
         <h3 className="font-bold text-sm">Дэвсгэр</h3>
-        <p className="text-xs text-white/50 mt-0.5">Applies to the current page. White works great for print.</p>
+        <p className="text-xs text-white/50 mt-0.5">Одоогийн хуудсанд үйлчилнэ. Хэвлэхэд цагаан өнгө тохиромжтой.</p>
       </div>
       <div className="flex-1 overflow-y-auto cv-scroll-dark p-4">
-        <h4 className="text-xs font-semibold text-white/50 mb-2">Solid colors</h4>
+        <h4 className="text-xs font-semibold text-white/50 mb-2">Дан өнгө</h4>
         <div className="grid grid-cols-8 gap-1.5">
           {SOLID_SWATCHES.map((c) => (
             <button
@@ -42,15 +42,15 @@ export function BackgroundPanel() {
         </div>
 
         <div className="mt-4 flex items-center gap-3">
-          <span className="text-xs font-semibold text-white/50">Custom</span>
+          <span className="text-xs font-semibold text-white/50">Өөрөө тохируулах</span>
           <ColorPicker
             value={bg?.type === 'solid' ? bg.color : '#FFFFFF'}
             onChange={(color) => applySolid(color)}
-            label="Custom background color"
+            label="Дэвсгэрийн өнгө сонгох"
           />
         </div>
 
-        <h4 className="text-xs font-semibold text-white/50 mt-6 mb-2">Gradients</h4>
+        <h4 className="text-xs font-semibold text-white/50 mt-6 mb-2">Өнгөний уусалт</h4>
         <div className="grid grid-cols-4 gap-2">
           {GRADIENT_PRESETS.map((g, i) => (
             <button

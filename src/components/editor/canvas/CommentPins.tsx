@@ -88,7 +88,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
       setDraft(null)
       setDraftText('')
     } catch {
-      toast({ title: 'Could not post the comment.' })
+      toast({ title: 'Сэтгэгдэл илгээж чадсангүй.' })
     } finally {
       setBusy(false)
     }
@@ -135,8 +135,8 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
           style={{ left: pan.x + draft.x * zoom, top: pan.y + draft.y * zoom }}
         >
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-semibold text-white/80">New comment</span>
-            <button className="text-white/40 hover:text-white cursor-pointer" onClick={() => setDraft(null)} aria-label="Cancel comment">
+            <span className="text-[11px] font-semibold text-white/80">Шинэ сэтгэгдэл</span>
+            <button className="text-white/40 hover:text-white cursor-pointer" onClick={() => setDraft(null)} aria-label="Сэтгэгдэл цуцлах">
               <X size={12} />
             </button>
           </div>
@@ -153,7 +153,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
             autoFocus
             rows={3}
             maxLength={2000}
-            placeholder="Type your comment…"
+            placeholder="Сэтгэгдлээ бичнэ үү…"
             className="w-full rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-2 text-[12px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50 resize-none"
           />
           <div className="flex justify-end gap-1.5 mt-2">
@@ -161,7 +161,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
               Цуцлах
             </Button>
             <Button size="sm" className="h-7 px-3 text-[11px] btn-brand-gradient gap-1" disabled={!draftText.trim() || busy} onClick={() => void postDraft()}>
-              <Send size={10} /> Post
+              <Send size={10} /> Нийтлэх
             </Button>
           </div>
         </div>
@@ -210,7 +210,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
       useCommentsStore.getState().upsertComment(created) // optimistic
       setReplyText('')
     } catch {
-      toast({ title: 'Could not post the reply.' })
+      toast({ title: 'Хариу илгээж чадсангүй.' })
     } finally {
       setBusy(false)
     }
@@ -230,7 +230,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not update the comment.' })
+      toast({ title: 'Сэтгэгдэл шинэчилж чадсангүй.' })
     }
   }
 
@@ -244,7 +244,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not delete the comment.' })
+      toast({ title: 'Сэтгэгдэл устгаж чадсангүй.' })
     }
   }
 
@@ -273,18 +273,18 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
           value={replyText}
           onChange={(e) => setReplyText(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && void addReply()}
-          placeholder="Reply…"
+          placeholder="Хариу бичих…"
           maxLength={2000}
           className="flex-1 h-7 rounded-lg bg-white/[0.06] border border-white/10 px-2 text-[11px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50"
         />
-        <Button size="sm" className="h-7 w-7 p-0 btn-brand-gradient" disabled={!replyText.trim() || busy} onClick={() => void addReply()} aria-label="Send reply">
+        <Button size="sm" className="h-7 w-7 p-0 btn-brand-gradient" disabled={!replyText.trim() || busy} onClick={() => void addReply()} aria-label="Хариу илгээх">
           <Send size={10} />
         </Button>
       </div>
 
       <div className="flex items-center gap-2 mt-2 pt-2 border-t border-white/[0.08]">
         <button className="text-[10px] font-semibold text-white/50 hover:text-white flex items-center gap-1 cursor-pointer" onClick={() => void toggleResolve()}>
-          <Check size={10} /> {root.resolved ? 'Reopen' : 'Resolve'}
+          <Check size={10} /> {root.resolved ? 'Дахин нээх' : 'Шийдсэн гэж тэмдэглэх'}
         </button>
         {root.authorId === serverMeId && (
           <button className="text-[10px] font-semibold text-white/50 hover:text-red-300 flex items-center gap-1 cursor-pointer" onClick={() => void del()}>

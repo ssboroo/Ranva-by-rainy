@@ -97,7 +97,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           : 'flex items-center gap-0.5 min-w-0 overflow-x-auto cv-scroll-dark',
         isSheet ? '' : isTopbar ? 'h-14 items-center px-1' : 'h-14 items-center px-2 bg-[#16181D] border-t border-white/[0.09]'
       )}
-      aria-label="Selected element common controls"
+      aria-label="Сонгосон элементийн нийтлэг тохиргоо"
       data-testid="ctx-toolbar"
       style={isSheet ? undefined : { scrollbarWidth: 'none' }}
     >
@@ -160,11 +160,11 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               className="cv-tbtn"
               style={{ width: 'auto', padding: '0 10px', fontSize: 11, gap: 6 }}
               onClick={() => update(ids, { spans: null })}
-              title="Rich text active — clear per-range styling back to the base style"
-              aria-label="Clear rich text styling"
+              title="Текстийн хэсэгчилсэн хэв маягийг арилгаж үндсэн тохиргоонд буцаах"
+              aria-label="Текстийн хэв маягийг цэвэрлэх"
               data-testid="clear-rich-text"
             >
-              Rich text · Clear
+              Хэв маяг арилгах
             </button>
           ) : (
             <>
@@ -189,7 +189,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           {/* alignment */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Toggle text alignment" title="Текст зэрэгцүүлэх">
+              <button className="cv-tbtn" data-active={open} aria-label="Текстийн зэрэгцүүлэлтийг солих" title="Текст зэрэгцүүлэх">
                 {(() => { const I = ALIGN_ICONS[text.align] ?? AlignLeft; return <I size={14} /> })()}
               </button>
             )}
@@ -213,7 +213,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           {/* spacing */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Нарийвчилсан тохиргоо" title="Letter & line spacing">
+              <button className="cv-tbtn" data-active={open} aria-label="Нарийвчилсан тохиргоо" title="Үсэг, мөр хоорондын зай">
                 <LetterText size={14} />
               </button>
             )}
@@ -226,7 +226,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <ToolbarPopover
             width={228}
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open || !!text.listStyle || !!text.autoFit} aria-label="List and fit options" title="List & auto-fit">
+              <button className="cv-tbtn" data-active={open || !!text.listStyle || !!text.autoFit} aria-label="Жагсаалт ба багтаах тохиргоо" title="Жагсаалт ба автомат хэмжээ">
                 <List size={14} />
               </button>
             )}
@@ -245,21 +245,21 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             </div>
             <div className="text-[12px] font-bold text-white/90 mb-1.5">Чиглэл</div>
             <div className="flex gap-1 mb-2.5">
-              <TBtn onClick={() => update(ids, { direction: 'ltr' })} dataActive={text.direction !== 'rtl'} title="Left to right" ariaLabel="Left to right">
-                <span className="text-[11px] font-semibold px-1">LTR</span>
+              <TBtn onClick={() => update(ids, { direction: 'ltr' })} dataActive={text.direction !== 'rtl'} title="Зүүнээс баруун тийш" ariaLabel="Left to right">
+                <span className="text-[11px] font-semibold px-1">Зүүнээс</span>
               </TBtn>
-              <TBtn onClick={() => update(ids, { direction: 'rtl' })} dataActive={text.direction === 'rtl'} title="Right to left (Arabic, Hebrew…)" ariaLabel="Right to left" data-testid="dir-rtl">
+              <TBtn onClick={() => update(ids, { direction: 'rtl' })} dataActive={text.direction === 'rtl'} title="Баруунаас зүүн тийш (араб, еврей…)" ariaLabel="Right to left" data-testid="dir-rtl">
                 <Languages size={13} />
               </TBtn>
             </div>
             <label className="flex items-center justify-between text-[12px] text-white/80 mb-1 cursor-pointer" data-testid="autofit-toggle">
               <span className="flex items-center gap-1.5">
-                <Shrink size={13} /> Auto-fit
+                <Shrink size={13} /> Автоматаар багтаах
               </span>
               <input type="checkbox" checked={!!text.autoFit} onChange={(e) => update(ids, { autoFit: e.target.checked })} className="accent-[#7630D7]" />
             </label>
             <div className="text-[11px] text-white/40 leading-snug">
-              Shrinks the font so the text fits its box — never grows past the set size.
+              Текстийг хүрээнд багтаахын тулд үсгийг жижигрүүлнэ. Тохируулсан хэмжээнээс томруулахгүй.
             </div>
           </ToolbarPopover>
 
@@ -273,7 +273,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             )}
           >
             <div className="flex items-center justify-between mb-1.5">
-              <div className="text-[12px] font-bold text-white/90">Curved text</div>
+              <div className="text-[12px] font-bold text-white/90">Нумарсан текст</div>
               <button className="text-[11px] text-white/60 hover:text-white" onClick={() => update(ids, { curve: 0 })}>Анхны төлөвт оруулах</button>
             </div>
             <SliderRow label="Нум" value={text.curve ?? 0} min={-180} max={180} step={5} onChange={(v) => updateLive(ids, { curve: v })} onCommit={() => update(ids, { curve: text.curve ?? 0 })} format={(v) => `${v}°`} />
@@ -323,7 +323,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             </div>
             {text.effect === 'background' && (
               <div className="mt-2.5 border-t border-white/[0.08] pt-2.5">
-                <div className="text-[11px] text-white/60 mb-1.5 font-medium">Background block</div>
+                <div className="text-[11px] text-white/60 mb-1.5 font-medium">Дэвсгэрийн хэсэг</div>
                 <div className="flex flex-wrap gap-1.5">
                   {['#EFEFEF', '#7630D7', '#00C4CC', '#FF5C8A', '#1F2226', '#FFE066'].map((c) => (
                     <button key={c} className="cv-swatch h-6 w-6" style={{ background: c }} onClick={() => update(ids, { effectBackground: c })} data-selected={text.effectBackground === c} aria-label={`Background ${c}`} />
@@ -373,10 +373,10 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                   )}
                 >
                   <div className="text-[12px] font-bold text-white/90 mb-1.5">
-                    {shape.type === 'polygon' ? 'Polygon' : 'Star'}
+                    {shape.type === 'polygon' ? 'Олон өнцөгт' : 'Од'}
                   </div>
                   <SliderRow
-                    label={shape.type === 'polygon' ? 'Sides' : 'Points'}
+                    label={shape.type === 'polygon' ? 'Талын тоо' : 'Цэгүүд'}
                     value={shape.type === 'polygon' ? (shape.sides ?? 6) : (shape.numPoints ?? 5)}
                     min={3}
                     max={shape.type === 'polygon' ? 12 : 16}
@@ -387,7 +387,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                   />
                   {shape.type === 'star' && (
                     <SliderRow
-                      label="Spike ratio"
+                      label="Оройн харьцаа"
                       value={shape.innerRatio ?? 0.55}
                       min={0.15}
                       max={0.85}
@@ -411,12 +411,12 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               )}>
                 <SliderRow label="Зузаан" value={line.strokeWidth} min={1} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: line.strokeWidth })} />
                 <label className="flex items-center justify-between text-[12px] text-white/80 mb-2.5 cursor-pointer">
-                  Dashed
+                  Тасархай
                   <input type="checkbox" checked={line.dashed} onChange={(e) => update(ids, { dashed: e.target.checked })} className="accent-[#7630D7]" />
                 </label>
                 <div className="flex gap-1.5">
-                  <TBtn onClick={() => update(ids, { arrowEnd: !line.arrowEnd })} dataActive={line.arrowEnd} title="Arrow end" ariaLabel="Arrow end">→</TBtn>
-                  <TBtn onClick={() => update(ids, { arrowStart: !line.arrowStart })} dataActive={line.arrowStart} title="Arrow start" ariaLabel="Arrow start">←</TBtn>
+                  <TBtn onClick={() => update(ids, { arrowEnd: !line.arrowEnd })} dataActive={line.arrowEnd} title="Сумны төгсгөл" ariaLabel="Arrow end">→</TBtn>
+                  <TBtn onClick={() => update(ids, { arrowStart: !line.arrowStart })} dataActive={line.arrowStart} title="Сумны эхлэл" ariaLabel="Arrow start">←</TBtn>
                 </div>
               </ToolbarPopover>
             </>
@@ -492,7 +492,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : table ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <Table2 size={13} /> Table
+            <Table2 size={13} /> Хүснэгт
           </span>
           <TableToolbar table={table} ids={ids} />
           <Divider />
@@ -501,7 +501,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : frame ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <SquareDashed size={13} /> Frame
+            <SquareDashed size={13} /> Хүрээ
           </span>
           <FrameToolbar frame={frame} ids={ids} />
           <Divider />
@@ -560,7 +560,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             trim={undefined}
           />
           {audio.bpm ? (
-            <span className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title="Detected tempo (Beat Sync grid)">
+            <span className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title="Илрүүлсэн хэмнэл">
               {Math.round(audio.bpm)} BPM
             </span>
           ) : null}
@@ -654,7 +654,7 @@ function MediaToolbar({
     <ToolbarPopover
       width={264}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Media settings" title="Media settings">
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Медиа тохиргоо" title="Медиа тохиргоо">
           <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">Медиа</span>
         </button>
       )}
@@ -667,7 +667,7 @@ function MediaToolbar({
         <TBtn onClick={() => update(ids, { loop: !loop })} dataActive={loop} title="Давтах" ariaLabel="Loop">
           <Repeat size={14} />
         </TBtn>
-        <TBtn onClick={() => update(ids, { autoplay: !autoplay })} dataActive={autoplay} title="Play when the page appears (Preview / Present / video export)" ariaLabel="Play on page open">
+        <TBtn onClick={() => update(ids, { autoplay: !autoplay })} dataActive={autoplay} title="Хуудас нээгдэхэд тоглуулах (урьдчилан харах, үзүүлэх, видео татах)" ariaLabel="Play on page open">
           <Play size={14} />
         </TBtn>
         {onMuted ? (
@@ -678,18 +678,18 @@ function MediaToolbar({
       </div>
       {trim && Number.isFinite(duration) && duration > 0.2 ? (
         <div className="mt-2 border-t border-white/[0.08] pt-2">
-          <SliderRow label="Trim start" value={Number(trim.start.toFixed(1))} min={0} max={Math.max(0.1, duration - 0.1)} step={0.1}
+          <SliderRow label="Эхлэл тайрах" value={Number(trim.start.toFixed(1))} min={0} max={Math.max(0.1, duration - 0.1)} step={0.1}
             onChange={(v) => updateLive(ids, { trimStart: Math.min(v, trim.end - 0.1) })}
             onCommit={() => update(ids, { trimStart: trim.start })}
             format={(v) => `${v.toFixed(1)}s`} />
-          <SliderRow label="Trim end" value={Number(trim.end.toFixed(1))} min={0.1} max={duration} step={0.1}
+          <SliderRow label="Төгсгөл тайрах" value={Number(trim.end.toFixed(1))} min={0.1} max={duration} step={0.1}
             onChange={(v) => updateLive(ids, { trimEnd: Math.max(v, trim.start + 0.1) })}
             onCommit={() => update(ids, { trimEnd: trim.end })}
             format={(v) => `${v.toFixed(1)}s`} />
         </div>
       ) : null}
       <p className="text-[10px] text-white/40 leading-relaxed mt-2">
-        Media plays in Preview / Present mode and in exported video (audio muxing is best-effort per browser).
+        Урьдчилан харах, үзүүлэх горимд болон татсан видеонд тоглоно. Дуу нэгтгэх боломж хөтчөөс хамаарна.
       </p>
     </ToolbarPopover>
   )
@@ -703,20 +703,20 @@ function BeatSyncPopover({ el, ids, bpm }: { el: AnyElement; ids: string[]; bpm:
     <ToolbarPopover
       width={252}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || strength > 0} aria-label="Beat Sync" title="Beat Sync — pulse this element on the music's beats">
-          <Activity size={14} /> <span className="text-[12px] hidden lg:inline">Beat{strength > 0 ? ` ${strength}%` : ''}</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || strength > 0} aria-label="Хэмнэлтэй тааруулах" title="Beat Sync — pulse this element on the music's beats">
+          <Activity size={14} /> <span className="text-[12px] hidden lg:inline">Хэмнэл{strength > 0 ? ` ${strength}%` : ''}</span>
         </button>
       )}
     >
       <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">
-        Beat Sync · {Math.round(bpm)} BPM
+        Хэмнэлтэй тааруулах · {Math.round(bpm)} BPM
       </div>
-      <SliderRow label="Pulse" value={strength} min={0} max={100} step={1}
+      <SliderRow label="Лугшилт" value={strength} min={0} max={100} step={1}
         onChange={(v) => updateLive(ids, { beatPulse: v / 100 })}
         onCommit={() => update(ids, { beatPulse: (el.beatPulse ?? 0) })}
         format={(v) => (v === 0 ? 'off' : `+${(v * 0.12).toFixed(2)}× scale`)} />
       <p className="text-[10px] text-white/40 leading-relaxed mt-2">
-        The element scales on every beat of the page's audio (Preview, Present and video export). Enable “Play on page open” on the audio element so the music runs with it.
+        Дууны хэмнэл бүрд элементийн хэмжээ өөрчлөгдөнө. Аудионы тохиргоонд хуудас нээгдэхэд тоглуулахыг идэвхжүүлнэ үү.
       </p>
     </ToolbarPopover>
   )
@@ -776,7 +776,7 @@ function TableToolbar({ table, ids }: { table: TableElement; ids: string[] }) {
         </div>
         <div className="flex items-center gap-2 mb-2">
           <span className="text-[11px] text-white/60">Толгой хэсэг</span>
-          <ColorMenu value={table.headerFill} onChange={(c, committed) => committed ? update(ids, { headerFill: c }) : updateLive(ids, { headerFill: c })} title="Header fill" />
+          <ColorMenu value={table.headerFill} onChange={(c, committed) => committed ? update(ids, { headerFill: c }) : updateLive(ids, { headerFill: c })} title="Толгойн дэвсгэр" />
         </div>
         <SliderRow label="Хүрээний өргөн" value={table.borderWidth} min={0} max={6} step={0.5} onChange={(v) => updateLive(ids, { borderWidth: v })} onCommit={() => update(ids, { borderWidth: table.borderWidth })} />
         <SliderRow label="Текстийн хэмжээ" value={table.fontSize} min={8} max={40} step={1} onChange={(v) => updateLive(ids, { fontSize: v })} onCommit={() => update(ids, { fontSize: table.fontSize })} />
@@ -804,16 +804,16 @@ function FrameToolbar({ frame, ids }: { frame: FrameElement; ids: string[] }) {
 
   return (
     <>
-      <label className="cv-tbtn gap-1 !px-2.5 cursor-pointer" title="Fill frame with an image" aria-label="Fill frame with an image">
+      <label className="cv-tbtn gap-1 !px-2.5 cursor-pointer" title="Хүрээнд зураг оруулах" aria-label="Хүрээнд зураг оруулах">
         <Upload size={14} /> <span className="text-[12px] hidden lg:inline">Дүүргэлт</span>
         <input type="file" accept="image/*" className="hidden" onChange={onFill} />
       </label>
       <ToolbarPopover trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Frame shape" title="Frame shape">
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Хүрээний хэлбэр" title="Хүрээний хэлбэр">
           <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">Дүрс</span>
         </button>
       )}>
-        <div className="text-[12px] font-bold text-white/90 mb-2">Frame shape</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">Хүрээний хэлбэр</div>
         <div className="grid grid-cols-3 gap-1.5">
           {FRAME_SHAPES.map((fs: FrameShape) => (
             <button
@@ -846,11 +846,11 @@ function EmbedToolbar({ embed, ids }: { embed: EmbedElement; ids: string[] }) {
   return (
     <>
       <ToolbarPopover width={280} trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Edit link" title="Edit link">
-          <ExternalLink size={14} /> <span className="text-[12px] hidden lg:inline">Link</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Холбоос засах" title="Холбоос засах">
+          <ExternalLink size={14} /> <span className="text-[12px] hidden lg:inline">Холбоос</span>
         </button>
       )}>
-        <div className="text-[12px] font-bold text-white/90 mb-2">Embed link</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">Холбоос оруулах</div>
         <input
           value={editingUrl}
           onChange={(e) => setEditingUrl(e.target.value)}
@@ -858,13 +858,13 @@ function EmbedToolbar({ embed, ids }: { embed: EmbedElement; ids: string[] }) {
             if (e.key === 'Enter' && editingUrl.trim()) update(ids, { url: editingUrl.trim(), title: undefined })
           }}
           className="w-full h-8 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 text-[12px] text-white outline-none focus:border-[#7630D7]"
-          aria-label="Embed URL"
+          aria-label="Оруулах хаяг"
         />
         <div className="flex gap-1.5 mt-2">
           <button className="btn-cv h-8 px-3 text-[11px]" onClick={() => editingUrl.trim() && update(ids, { url: editingUrl.trim(), title: undefined })}>Хэрэглэх</button>
           <button className="h-8 px-3 text-[11px] rounded-lg border border-white/10 text-white/70 hover:bg-white/[0.07]" onClick={() => setEditingUrl(embed.url)}>Анхны төлөвт оруулах</button>
         </div>
-        <p className="text-[10px] text-white/40 mt-2 leading-relaxed">Cards open their link in Preview &amp; shared views.</p>
+        <p className="text-[10px] text-white/40 mt-2 leading-relaxed">Картын холбоосыг урьдчилан харах болон хуваалцах үед нээж болно.</p>
       </ToolbarPopover>
     </>
   )
@@ -887,54 +887,54 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
     <ToolbarPopover
       width={252}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Байрлал" title="Position, layer ordering & size">
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Байрлал" title="Байрлал, давхаргын дараалал, хэмжээ">
           <Move size={14} /> <span className="text-[12px] hidden lg:inline">Байрлал</span>
         </button>
       )}
     >
       {/* arrange 2×2 */}
       <div className="grid grid-cols-2 gap-1 mb-2.5">
-        <IconTile icon={<ArrowUpToLine size={15} />} label="Forward" onClick={() => ids.forEach((id) => store.moveLayer(id, 'up'))} />
-        <IconTile icon={<ArrowDownToLine size={15} />} label="Backward" onClick={() => ids.forEach((id) => store.moveLayer(id, 'down'))} />
-        <IconTile icon={<BringToFront size={15} />} label="To front" onClick={() => ids.forEach((id) => store.moveLayer(id, 'front'))} />
-        <IconTile icon={<SendToBack size={15} />} label="To back" onClick={() => ids.forEach((id) => store.moveLayer(id, 'back'))} />
+        <IconTile icon={<ArrowUpToLine size={15} />} label="Урагш" onClick={() => ids.forEach((id) => store.moveLayer(id, 'up'))} />
+        <IconTile icon={<ArrowDownToLine size={15} />} label="Хойш" onClick={() => ids.forEach((id) => store.moveLayer(id, 'down'))} />
+        <IconTile icon={<BringToFront size={15} />} label="Хамгийн урд" onClick={() => ids.forEach((id) => store.moveLayer(id, 'front'))} />
+        <IconTile icon={<SendToBack size={15} />} label="Хамгийн ард" onClick={() => ids.forEach((id) => store.moveLayer(id, 'back'))} />
       </div>
 
       <div className="border-t border-white/[0.08] pt-2 mb-2.5">
-        <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Align to page</div>
+        <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Хуудсанд зэрэгцүүлэх</div>
         <div className="grid grid-cols-3 gap-1">
           <IconTile icon={<AlignVerticalJustifyStart size={15} />} label="Дээд" onClick={() => store.alignElements(ids, 'top')} />
           <IconTile icon={<AlignVerticalJustifyCenter size={15} />} label="Дунд" onClick={() => store.alignElements(ids, 'cy')} />
           <IconTile icon={<AlignVerticalJustifyEnd size={15} />} label="Доод" onClick={() => store.alignElements(ids, 'bottom')} />
           <IconTile icon={<AlignHorizontalJustifyStart size={15} />} label="Зүүн" onClick={() => store.alignElements(ids, 'left')} />
-          <IconTile icon={<AlignHorizontalJustifyCenter size={15} />} label="Centre" onClick={() => store.alignElements(ids, 'cx')} />
+          <IconTile icon={<AlignHorizontalJustifyCenter size={15} />} label="Төв" onClick={() => store.alignElements(ids, 'cx')} />
           <IconTile icon={<AlignHorizontalJustifyEnd size={15} />} label="Баруун" onClick={() => store.alignElements(ids, 'right')} />
         </div>
       </div>
 
       {count >= 3 && (
         <div className="border-t border-white/[0.08] pt-2 mb-2.5">
-          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Distribute</div>
+          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Жигд хуваарилах</div>
           <div className="grid grid-cols-3 gap-1">
-            <IconTile icon={<AlignHorizontalDistributeCenter size={15} />} label="Spacing H" onClick={() => store.distributeElements(ids, 'x')} />
-            <IconTile icon={<AlignVerticalDistributeCenter size={15} />} label="Spacing V" onClick={() => store.distributeElements(ids, 'y')} />
+            <IconTile icon={<AlignHorizontalDistributeCenter size={15} />} label="Хэвтээ зай" onClick={() => store.distributeElements(ids, 'x')} />
+            <IconTile icon={<AlignVerticalDistributeCenter size={15} />} label="Босоо зай" onClick={() => store.distributeElements(ids, 'y')} />
           </div>
         </div>
       )}
 
       {count === 1 && el && (
         <div className="border-t border-white/[0.08] pt-2">
-          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Advanced</div>
+          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Нэмэлт</div>
           <div className="grid grid-cols-3 gap-1.5 mb-1.5">
             <NumField label="W" value={W} onCommit={(v) => setSize(ratio ? v * (H / W) : v, ratio ? v * (H / W) : H)} />
             <NumField label="H" value={H} onCommit={(v) => setSize(ratio ? v * (W / H) : W, ratio ? v * (W / H) : v)} />
             <button
               className="flex flex-col items-center justify-center gap-0.5 rounded-lg border border-white/10 text-white/75 hover:bg-white/[0.09] text-[10px] font-medium py-1"
               onClick={() => setRatio(!ratio)}
-              title="Lock aspect ratio"
+              title="Харьцааг түгжих"
             >
               <Lock size={12} className={ratio ? 'text-[#7630D7]' : 'opacity-50'} />
-              Ratio
+              Харьцаа
             </button>
           </div>
           <div className="grid grid-cols-3 gap-1.5">
@@ -980,12 +980,12 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
     <ToolbarPopover
       width={244}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || (current !== 'none' && !!current)} aria-label="Image mask" title="Mask shape">
-          <Shapes size={14} /> <span className="text-[12px] hidden lg:inline">Mask</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || (current !== 'none' && !!current)} aria-label="Зургийн маск" title="Маскны хэлбэр">
+          <Shapes size={14} /> <span className="text-[12px] hidden lg:inline">Маск</span>
         </button>
       )}
     >
-      <div className="text-[12px] font-bold text-white/90 mb-1.5">Mask shape</div>
+      <div className="text-[12px] font-bold text-white/90 mb-1.5">Маскны хэлбэр</div>
       <div className="grid grid-cols-4 gap-1.5" data-testid="mask-grid">
         {MASK_SHAPES.map((m) => (
           <button
@@ -1006,7 +1006,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
       {(current === 'poly' || current === 'polyStar') && (
         <div className="mt-2">
           <SliderRow
-            label={current === 'poly' ? 'Sides' : 'Points'}
+            label={current === 'poly' ? 'Талын тоо' : 'Цэгүүд'}
             value={el.maskSides ?? 6}
             min={3}
             max={current === 'poly' ? 12 : 16}
@@ -1017,7 +1017,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
           />
           {current === 'polyStar' && (
             <SliderRow
-              label="Spike ratio"
+              label="Оройн харьцаа"
               value={el.maskInnerRatio ?? 0.55}
               min={0.15}
               max={0.85}
@@ -1030,7 +1030,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
         </div>
       )}
       <div className="text-[11px] text-white/40 leading-snug mt-2">
-        Clips the image to the shape — corner radius is ignored while a mask is set.
+        Зургийг дүрсний хэлбэрээр тайрна. Масктай үед булангийн радиус үйлчлэхгүй.
       </div>
     </ToolbarPopover>
   )
@@ -1043,7 +1043,7 @@ function ImageAdjustPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
     <ToolbarPopover
       width={252}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Adjust image" title="Adjust image">
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Зураг тохируулах" title="Зураг тохируулах">
           <Sun size={14} /> <span className="text-[12px] hidden lg:inline">Тохируулах</span>
         </button>
       )}
@@ -1054,8 +1054,8 @@ function ImageAdjustPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
       <div className="flex gap-1.5 mt-1 border-t border-white/[0.08] pt-2.5">
         <TBtn onClick={() => update(ids, { flipH: !el.flipH })} dataActive={el.flipH} title="Хэвтээ тэнхлэгээр эргүүлэх" ariaLabel="Flip horizontal"><FlipHorizontal size={14} /></TBtn>
         <TBtn onClick={() => update(ids, { flipV: !el.flipV })} dataActive={el.flipV} title="Босоо тэнхлэгээр эргүүлэх" ariaLabel="Flip vertical"><FlipVertical size={14} /></TBtn>
-        <TBtn onClick={() => update(ids, { brightness: 0, contrast: 0, saturation: 0 })} title="Reset adjustments" ariaLabel="Reset adjustments"><RotateCcw size={14} /></TBtn>
-        <TBtn onClick={() => useEditorStore.getState().setPanel('uploads')} title="Replace image" ariaLabel="Replace image"><Replace size={14} /></TBtn>
+        <TBtn onClick={() => update(ids, { brightness: 0, contrast: 0, saturation: 0 })} title="Тохиргоог сэргээх" ariaLabel="Reset adjustments"><RotateCcw size={14} /></TBtn>
+        <TBtn onClick={() => useEditorStore.getState().setPanel('uploads')} title="Зураг солих" ariaLabel="Replace image"><Replace size={14} /></TBtn>
       </div>
     </ToolbarPopover>
   )
@@ -1098,7 +1098,7 @@ function ImageFilterPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
         ))}
       </div>
       {active !== 'none' && (
-        <SliderRow label="Intensity" value={intensity} min={0} max={100} step={1}
+        <SliderRow label="Эрчим" value={intensity} min={0} max={100} step={1}
           onChange={(v) => updateLive(ids, { filterIntensity: v })}
           onCommit={() => update(ids, { filterIntensity: el.filterIntensity ?? 100 })} />
       )}
@@ -1297,7 +1297,7 @@ function PluginToolbar({ plugin, ids }: { plugin: PluginElement; ids: string[] }
           {install ? `"${plugin.kind}" settings` : 'App not installed — settings unavailable'}
         </span>
       )}
-      <TBtn onClick={() => setPanel('apps')} title="Open in app (Apps panel)" ariaLabel="Open in app">
+      <TBtn onClick={() => setPanel('apps')} title="Апп хэсэгт нээх" ariaLabel="Open in app">
         <LayoutGrid size={14} />
       </TBtn>
     </>
@@ -1346,8 +1346,8 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
       <ToolbarPopover
         width={540}
         trigger={(open) => (
-          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Edit chart data" title="Edit chart data">
-            <Table2 size={14} /> <span className="text-[12px] hidden lg:inline">Edit data</span>
+          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Диаграммын өгөгдөл засах" title="Диаграммын өгөгдөл засах">
+            <Table2 size={14} /> <span className="text-[12px] hidden lg:inline">Өгөгдөл засах</span>
           </button>
         )}
       >
@@ -1355,22 +1355,22 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
       </ToolbarPopover>
       <ToolbarPopover
         trigger={(open) => (
-          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Chart options" title="Chart options">
-            <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">Options</span>
+          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Диаграммын тохиргоо" title="Диаграммын тохиргоо">
+            <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">Сонголт</span>
           </button>
         )}
       >
-        <div className="text-[12px] font-bold text-white/90 mb-2">Chart options</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">Диаграммын тохиргоо</div>
         {chart.kind === 'bar' && (
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] text-white/60 w-16">Bars</span>
+            <span className="text-[11px] text-white/60 w-16">Багана</span>
             <ChartToggle label="Бүлэглэх" active={chart.barMode !== 'stack'} onClick={() => update(ids, { barMode: 'group' })} />
-            <ChartToggle label="Stack" active={chart.barMode === 'stack'} onClick={() => update(ids, { barMode: 'stack' })} />
+            <ChartToggle label="Давхарлах" active={chart.barMode === 'stack'} onClick={() => update(ids, { barMode: 'stack' })} />
           </div>
         )}
         {chart.kind === 'donut' && (
           <SliderRow
-            label="Hole size"
+            label="Дотор тойргийн хэмжээ"
             value={Math.round(chart.hole * 100)}
             min={0}
             max={85}
@@ -1382,18 +1382,18 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         )}
         {chart.kind === 'line' && (
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] text-white/60 w-16">Line</span>
+            <span className="text-[11px] text-white/60 w-16">Шугам</span>
             <ChartToggle label="Жигд" active={chart.smooth} onClick={() => update(ids, { smooth: !chart.smooth })} />
           </div>
         )}
         <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <ChartToggle label="Grid" active={chart.showGrid} onClick={() => update(ids, { showGrid: !chart.showGrid })} />
-          <ChartToggle label="Values" active={chart.showValues} onClick={() => update(ids, { showValues: !chart.showValues })} />
-          <ChartToggle label="Legend" active={chart.showLegend} onClick={() => update(ids, { showLegend: !chart.showLegend })} />
+          <ChartToggle label="Тор" active={chart.showGrid} onClick={() => update(ids, { showGrid: !chart.showGrid })} />
+          <ChartToggle label="Утгууд" active={chart.showValues} onClick={() => update(ids, { showValues: !chart.showValues })} />
+          <ChartToggle label="Тайлбар" active={chart.showLegend} onClick={() => update(ids, { showLegend: !chart.showLegend })} />
         </div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[11px] text-white/60">Panel</span>
-          <ColorMenu value={chart.fill} onChange={(c, committed) => committed ? update(ids, { fill: c }) : updateLive(ids, { fill: c })} title="Chart background" />
+          <span className="text-[11px] text-white/60">Самбар</span>
+          <ColorMenu value={chart.fill} onChange={(c, committed) => committed ? update(ids, { fill: c }) : updateLive(ids, { fill: c })} title="Диаграммын дэвсгэр" />
           <span className="text-[11px] text-white/60 ml-2">Текст</span>
           <ColorMenu value={chart.textColor} onChange={(c, committed) => committed ? update(ids, { textColor: c }) : updateLive(ids, { textColor: c })} title="Текстийн өнгө" />
         </div>
@@ -1527,7 +1527,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
 
   return (
     <div>
-      <div className="text-[12px] font-bold text-white/90 mb-2">Chart data</div>
+      <div className="text-[12px] font-bold text-white/90 mb-2">Диаграммын өгөгдөл</div>
       {scatter ? (
         <div className="max-h-[320px] overflow-y-auto cv-scroll-dark pr-1">
           {chart.series.map((sr, si) => (
@@ -1536,7 +1536,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                 <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
                 <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-28')} />
                 {chart.series.length > 1 && (
-                  <TBtn onClick={() => removeSeries(si)} title="Remove series" ariaLabel={`Remove series ${si + 1}`} danger className="!h-7 !w-7">
+                  <TBtn onClick={() => removeSeries(si)} title="Цуваа хасах" ariaLabel={`Remove series ${si + 1}`} danger className="!h-7 !w-7">
                     <Trash2 size={12} />
                   </TBtn>
                 )}
@@ -1547,7 +1547,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                   <ChartNumInput value={sr.values[pi * 2] ?? 0} onCommit={(n) => setValue(si, pi * 2, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} x`} />
                   <span className="w-4 text-[10px] text-white/35 text-right">y</span>
                   <ChartNumInput value={sr.values[pi * 2 + 1] ?? 0} onCommit={(n) => setValue(si, pi * 2 + 1, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} y`} />
-                  <TBtn onClick={() => removePoint(si, pi)} title="Remove point" ariaLabel={`Remove point ${pi + 1}`} disabled={sr.values.length <= 4} className="!h-6 !w-6">
+                  <TBtn onClick={() => removePoint(si, pi)} title="Цэг хасах" ariaLabel={`Remove point ${pi + 1}`} disabled={sr.values.length <= 4} className="!h-6 !w-6">
                     <Minus size={11} />
                   </TBtn>
                 </div>
@@ -1557,7 +1557,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
               </button>
             </div>
           ))}
-          <p className="text-[10px] text-white/35">Each point is an x, y pair on numeric axes.</p>
+          <p className="text-[10px] text-white/35">Цэг бүр тоон тэнхлэгийн x, y хос утга байна.</p>
         </div>
       ) : (
         <div>
@@ -1565,19 +1565,19 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
             <table className="border-collapse text-[12px]">
               <thead>
                 <tr>
-                  <th className="sticky left-0 bg-[#1B1D24] z-10 pr-2 pb-2 text-left text-white/40 font-medium text-[10px] w-[128px]">Series \ Labels</th>
+                  <th className="sticky left-0 bg-[#1B1D24] z-10 pr-2 pb-2 text-left text-white/40 font-medium text-[10px] w-[128px]">Цуваа / Шошго</th>
                   {chart.labels.map((l, i) => (
                     <th key={i} className="px-1 pb-2">
                       <input value={l} onChange={(e) => setLabel(i, e.target.value)} aria-label={`Label ${i + 1}`} className={cn(CV_INPUT_CLS, 'w-16')} />
                     </th>
                   ))}
                   <th className="pl-1 pb-2 w-[52px]">
-                    <TBtn onClick={addLabel} title="Add label" ariaLabel="Add label" disabled={chart.labels.length >= MAX_CHART_LABELS} className="!h-6 !w-6">
+                    <TBtn onClick={addLabel} title="Шошго нэмэх" ariaLabel="Add label" disabled={chart.labels.length >= MAX_CHART_LABELS} className="!h-6 !w-6">
                       <Plus size={11} />
                     </TBtn>
                   </th>
                   <th className="pb-2 w-[36px]">
-                    <TBtn onClick={removeLabel} title="Remove last label" ariaLabel="Remove last label" disabled={chart.labels.length <= 1} className="!h-6 !w-6">
+                    <TBtn onClick={removeLabel} title="Сүүлийн шошгыг хасах" ariaLabel="Remove last label" disabled={chart.labels.length <= 1} className="!h-6 !w-6">
                       <Minus size={11} />
                     </TBtn>
                   </th>
@@ -1591,7 +1591,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                         <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
                         <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-16')} />
                         {chart.series.length > 1 && (
-                          <TBtn onClick={() => removeSeries(si)} title="Remove series" ariaLabel={`Remove series ${si + 1}`} danger className="!h-6 !w-6">
+                          <TBtn onClick={() => removeSeries(si)} title="Цуваа хасах" ariaLabel={`Remove series ${si + 1}`} danger className="!h-6 !w-6">
                             <Trash2 size={11} />
                           </TBtn>
                         )}
@@ -1616,7 +1616,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
           + Series
         </button>
         <span className="text-[10px] text-white/35">
-          {scatter ? 'One x,y point per row.' : chart.kind === 'donut' ? 'Donut renders the first series.' : 'Values update the chart live.'}
+          {scatter ? 'One x,y point per row.' : chart.kind === 'donut' ? 'Цагариг диаграмм эхний цувааг харуулна.' : 'Утга өөрчлөхөд диаграмм шууд шинэчлэгдэнэ.'}
         </span>
       </div>
     </div>

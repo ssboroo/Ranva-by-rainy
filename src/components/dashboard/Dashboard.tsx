@@ -284,7 +284,7 @@ export function Dashboard() {
     try {
       return csvToFieldRows(parseCsv(csvText), csvTarget.fields.map((f) => f.key))
     } catch (err) {
-      return { rows: [], missing: [], error: err instanceof Error ? err.message : 'CSV parse failed' }
+      return { rows: [], missing: [], error: err instanceof Error ? err.message : 'CSV уншиж чадсангүй' }
     }
   }, [csvTarget, csvText])
 
@@ -304,7 +304,7 @@ export function Dashboard() {
       setCsvText('')
       await refresh()
     } catch {
-      toast({ title: 'Bulk fill failed — try fewer rows', variant: 'destructive' })
+      toast({ title: 'Бөөнөөр бөглөж чадсангүй. Цөөн мөрөөр дахин оролдоно уу.', variant: 'destructive' })
     } finally {
       setCsvBusy(false)
     }
@@ -531,7 +531,7 @@ export function Dashboard() {
       await Promise.all([refreshFolders(), refresh()])
       toast({ title: `Folder “${name}” deleted — its designs are in All designs` })
     } catch {
-      toast({ title: 'Could not delete the folder', variant: 'destructive' })
+      toast({ title: 'Хавтсыг устгаж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -552,7 +552,7 @@ export function Dashboard() {
   return (
     <div className="min-h-screen flex bg-[#1F142E] text-[#EDEEF2]">
       {/* ── Canva-style left rail (desktop) ── */}
-      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#1C1229] border-r border-white/[0.06] py-3 gap-1 sticky top-0 h-screen" aria-label="Primary">
+      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#1C1229] border-r border-white/[0.06] py-3 gap-1 sticky top-0 h-screen" aria-label="Үндсэн">
         <button
           onClick={() => setCustomOpen(true)}
           className="h-9 w-9 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-lg shadow-[#7630D7]/40 transition-colors"
@@ -594,20 +594,20 @@ export function Dashboard() {
             </a>
           )}
           <a
-            href="https://github.com/mir-ashiq/canvix"
+            href="https://github.com/ssboroo/Ranva-by-rainy"
             target="_blank"
             rel="noreferrer"
             className="w-9 h-9 rounded-full text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
-            aria-label="GitHub repository"
-            title="GitHub repository"
+            aria-label="GitHub дахь эх код"
+            title="GitHub дахь эх код"
           >
             <Github size={18} />
           </a>
           <button
             onClick={goLanding}
             className="h-9 w-9 rounded-full cv-topbar-gradient text-white text-[13px] font-bold flex items-center justify-center"
-            aria-label="Ranva-ийн тухай"
-            title="Ranva-ийн тухай"
+            aria-label="Ranva by Rainy-ийн тухай"
+            title="Ranva by Rainy-ийн тухай"
           >
             C
           </button>
@@ -618,7 +618,7 @@ export function Dashboard() {
       {/* ── Header ── */}
       <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#1F142E]/90 backdrop-blur-lg">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center gap-3">
-          <button onClick={goLanding} aria-label="Ranva нүүр" className="shrink-0 md:hidden">
+          <button onClick={goLanding} aria-label="Ranva by Rainy нүүр" className="shrink-0 md:hidden">
             <Logo size={26} />
           </button>
           <div className="relative flex-1 max-w-md">
@@ -670,7 +670,7 @@ export function Dashboard() {
                   ) : (
                     <>
                       <div className="text-[13px] font-semibold">Та зочноор үзэж байна</div>
-                      <div className="text-[11px] text-white/45">Free account — keep your designs yours</div>
+                      <div className="text-[11px] text-white/45">Үнэгүй бүртгүүлж, дизайнаа хувийн болгоорой</div>
                     </>
                   )}
                 </div>
@@ -687,13 +687,13 @@ export function Dashboard() {
                             await refresh()
                             toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
                           } catch {
-                            toast({ title: 'Could not adopt designs', variant: 'destructive' })
+                            toast({ title: 'Дизайнуудыг бүртгэлд шилжүүлж чадсангүй', variant: 'destructive' })
                           } finally {
                             setAdopting(false)
                           }
                         }}
                       >
-                        <FolderInput size={14} /> {adopting ? 'Adopting…' : `Save my designs to this account (${mineCount})`}
+                        <FolderInput size={14} /> {adopting ? 'Шилжүүлж байна…' : `Save my designs to this account (${mineCount})`}
                       </DropdownMenuItem>
                     )}
                     {legacyCount > 0 && (
@@ -703,7 +703,7 @@ export function Dashboard() {
                         onClick={async () => {
                           const ok = window.confirm(
                             `Adopt ${legacyCount} legacy design${legacyCount === 1 ? '' : 's'} created before accounts existed?\n\n` +
-                              'Only do this if this Canvix instance (or its shared designs) is yours — ' +
+                              'Only do this if this Ranva by Rainy instance (or its shared designs) is yours — ' +
                               'on a shared deployment, legacy designs may include other people\u2019s work.',
                           )
                           if (!ok) return
@@ -713,13 +713,13 @@ export function Dashboard() {
                             await Promise.all([refreshAuth(), refresh()])
                             toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
                           } catch {
-                            toast({ title: 'Could not adopt designs', variant: 'destructive' })
+                            toast({ title: 'Дизайнуудыг бүртгэлд шилжүүлж чадсангүй', variant: 'destructive' })
                           } finally {
                             setAdopting(false)
                           }
                         }}
                       >
-                        <FolderInput size={14} /> Adopt legacy (pre-accounts) designs ({legacyCount})
+                        <FolderInput size={14} /> Өмнөх дизайныг бүртгэлд шилжүүлэх ({legacyCount})
                       </DropdownMenuItem>
                     )}
                     <DropdownMenuItem className="gap-2" onClick={() => setProfileOpen(true)}>
@@ -747,15 +747,15 @@ export function Dashboard() {
                   <CircleHelp size={14} /> Тусламж ба товчлуурын хослол
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" onClick={goLanding}>
-                  <Info size={14} /> Ranva-ийн тухай
+                  <Info size={14} /> Ranva by Rainy-ийн тухай
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" asChild>
-                  <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
-                    <Github size={14} /> GitHub repository
+                  <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer">
+                    <Github size={14} /> GitHub дахь эх код
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" asChild>
-                  <a href="https://github.com/mir-ashiq/canvix/stargazers" target="_blank" rel="noreferrer">
+                  <a href="https://github.com/ssboroo/Ranva-by-rainy/stargazers" target="_blank" rel="noreferrer">
                     <Heart size={14} /> Төсөлд од өгөх
                   </a>
                 </DropdownMenuItem>
@@ -882,7 +882,7 @@ export function Dashboard() {
                             onClick={(e) => { e.stopPropagation(); setCsvTarget(t); setCsvText('') }}
                             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); setCsvTarget(t); setCsvText('') } }}
                             className="absolute top-2 left-2 h-7 px-2 rounded-full bg-[#02C0CC] text-[#083344] text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                            title="Bulk-fill with CSV"
+                            title="CSV файлаар бөөнөөр бөглөх"
                           >
                             <FileSpreadsheet size={12} /> CSV
                           </span>
@@ -906,8 +906,8 @@ export function Dashboard() {
                   ))}
                 </div>
                 <div className="flex-1 text-center sm:text-left">
-                  <div className="text-sm font-semibold">Set your brand colors &amp; fonts in the editor</div>
-                  <div className="text-xs text-white/40 mt-0.5">Open any design → Brand tab. Saved locally, applied anywhere.</div>
+                  <div className="text-sm font-semibold">Брэндийн өнгө, үсгийн хэвийг тохируулах</div>
+                  <div className="text-xs text-white/40 mt-0.5">Дизайнаа нээгээд Брэнд хэсэгт орно уу. Энэ төхөөрөмжид хадгалж, бусад дизайндаа хэрэглэнэ.</div>
                 </div>
                 <Button
                   variant="outline"
@@ -915,7 +915,7 @@ export function Dashboard() {
                   onClick={() => {
                     const first = filteredDesigns[0] ?? null
                     if (first) void openDesign(first.id)
-                    else toast({ title: 'Open a design first, then click the Brand tab' })
+                    else toast({ title: 'Эхлээд дизайн нээж, Брэнд хэсгийг сонгоно уу' })
                   }}
                 >
                   Засварлагч нээх
@@ -933,7 +933,7 @@ export function Dashboard() {
               <section className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 flex items-start gap-3">
                 <AlertTriangle className="size-5 text-amber-300 shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  <p className="font-semibold text-amber-200">Database needs attention</p>
+                  <p className="font-semibold text-amber-200">Өгөгдлийн санг шалгана уу</p>
                   <p className="text-white/70 mt-1">
                     Өгөгдлийн санг тохируулсны дараа дизайн, загвар хадгалах боломжтой.
                     Run <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">npm run db:setup</code> in the project
@@ -1098,7 +1098,7 @@ export function Dashboard() {
                                     await refresh()
                                     toast({ title: `“${d.name}” moved into your account` })
                                   } else {
-                                    toast({ title: r.error ?? 'Could not save this design', variant: 'destructive' })
+                                    toast({ title: r.error ?? 'Дизайныг хадгалж чадсангүй', variant: 'destructive' })
                                   }
                                 }}
                               >
@@ -1264,12 +1264,12 @@ export function Dashboard() {
             <span>© 2026 · MIT License</span>
           </div>
           <a
-            href="https://github.com/mir-ashiq/canvix"
+            href="https://github.com/ssboroo/Ranva-by-rainy"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 hover:text-white/80 transition-colors"
           >
-            <Github size={14} /> {isMobile ? 'GitHub' : 'github.com/mir-ashiq/canvix'}
+            <Github size={14} /> {isMobile ? 'GitHub' : 'github.com/ssboroo/Ranva-by-rainy'}
           </a>
         </div>
       </footer>
@@ -1292,7 +1292,7 @@ export function Dashboard() {
             <DialogTitle className="flex items-center gap-2">
               <CircleHelp size={18} className="text-[#02C0CC]" /> Тусламж ба товчлуурын хослол
             </DialogTitle>
-            <DialogDescription className="text-white/55">Everything you need to design faster.</DialogDescription>
+            <DialogDescription className="text-white/55">Илүү хурдан ажиллахад хэрэгтэй бүх зүйл</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 max-h-[60vh] overflow-y-auto cv-scroll-dark">
             <div>
@@ -1322,9 +1322,9 @@ export function Dashboard() {
               </div>
             </div>
             <div>
-              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">Where things live</div>
+              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">Хэрэгслүүдийн байршил</div>
               <ul className="text-[12px] text-white/70 space-y-1.5 leading-relaxed">
-                <li>· <b className="text-white/90">Templates / Elements / Text</b> — left rail in the editor</li>
+                <li>· <b className="text-white/90">Бэлэн загвар / Элементүүд / Текст</b> — left rail in the editor</li>
                 <li>· <b className="text-white/90">Брэнд</b> — colors, palettes, fonts &amp; logos (saved locally)</li>
                 <li>· <b className="text-white/90">Аппууд</b> — charts, QR codes, icons, palettes &amp; placeholder text</li>
                 <li>· <b className="text-white/90">Оруулсан файл</b> — drop images onto the canvas anytime</li>
@@ -1334,7 +1334,7 @@ export function Dashboard() {
               </ul>
             </div>
             <a
-              href="https://github.com/mir-ashiq/canvix/discussions"
+              href="https://github.com/ssboroo/Ranva-by-rainy/discussions"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 text-[12px] text-[#02C0CC] hover:underline"
@@ -1370,7 +1370,7 @@ export function Dashboard() {
                 const w = parseInt(customW, 10)
                 const h = parseInt(customH, 10)
                 if (!Number.isFinite(w) || !Number.isFinite(h) || w < 40 || h < 40 || w > 8000 || h > 8000) {
-                  toast({ title: 'Size must be between 40 and 8000 px', variant: 'destructive' })
+                  toast({ title: 'Хэмжээ 40–8000 пикселийн хооронд байна', variant: 'destructive' })
                   return
                 }
                 setCustomOpen(false)
@@ -1387,11 +1387,11 @@ export function Dashboard() {
       <Dialog open={sizesOpen} onOpenChange={setSizesOpen}>
         <DialogContent className="rounded-[28px] sm:max-w-2xl bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>All design sizes</DialogTitle>
+            <DialogTitle>Бүх хэмжээ</DialogTitle>
             <DialogDescription className="text-white/55">
               {PRESET_GROUPS.reduce((n, g) => n + g.presets.length, 0)} presets across five categories — or{' '}
               <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
-                create a custom size
+                Хэмжээгээ өөрөө оруулах
               </button>
               .
             </DialogDescription>
@@ -1402,8 +1402,8 @@ export function Dashboard() {
               value={sizeQuery}
               onChange={(e) => setSizeQuery(e.target.value)}
               className="bg-transparent outline-none text-sm text-white w-full placeholder:text-white/35"
-              placeholder="Search sizes — try “story”, “A4”, “logo”…"
-              aria-label="Search design sizes"
+              placeholder="Хэмжээ хайх — стори, A4, лого…"
+              aria-label="Дизайны хэмжээ хайх"
             />
           </div>
           <div className="max-h-[52vh] overflow-y-auto cv-scroll pr-1 -mr-1">
@@ -1441,9 +1441,9 @@ export function Dashboard() {
             })}
             {sizeQuery.trim() && !PRESET_GROUPS.some((g) => g.presets.some((p) => p.name.toLowerCase().includes(sizeQuery.trim().toLowerCase()))) && (
               <p className="text-center text-sm text-white/40 py-6">
-                No size matches “{sizeQuery}” —{' '}
+                Тохирох хэмжээ олдсонгүй “{sizeQuery}” —{' '}
                 <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
-                  create a custom size
+                  Хэмжээгээ өөрөө оруулах
                 </button>
               </p>
             )}
@@ -1456,7 +1456,7 @@ export function Dashboard() {
         <DialogContent className="rounded-[28px] sm:max-w-md bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <FileSpreadsheet size={16} className="text-[#02C0CC]" /> Bulk-fill “{csvTarget?.name}”
+              <FileSpreadsheet size={16} className="text-[#02C0CC]" /> Бөөнөөр бөглөх “{csvTarget?.name}”
             </DialogTitle>
             <DialogDescription className="text-white/55">
               Эхний мөрөнд талбарын нэрсийг агуулсан CSV оруулна уу. Мөр бүрээр нэг дизайн үүсгэнэ (100 хүртэл).
@@ -1466,7 +1466,7 @@ export function Dashboard() {
           {csvTarget?.fields?.length ? (
             <>
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                <div className="text-[11px] font-bold text-white/45 uppercase tracking-wide mb-1.5">Expected columns</div>
+                <div className="text-[11px] font-bold text-white/45 uppercase tracking-wide mb-1.5">Шаардлагатай багана</div>
                 <div className="flex gap-1.5 flex-wrap">
                   {csvTarget.fields.map((f) => (
                     <code key={f.key} className="text-[11px] px-2 py-0.5 rounded-md bg-[#02C0CC]/10 border border-[#02C0CC]/25 text-[#7DE9E1]">{f.key}</code>
@@ -1493,7 +1493,7 @@ export function Dashboard() {
                   if (file) setCsvText(await file.text())
                   e.target.value = ''
                 }}
-                aria-label="Upload CSV file"
+                aria-label="CSV файл оруулах"
               />
               <textarea
                 value={csvText}
@@ -1501,7 +1501,7 @@ export function Dashboard() {
                 rows={5}
                 className="w-full rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2 text-[12px] font-mono text-white outline-none focus:border-[#7630D7] placeholder:text-white/30"
                 placeholder={'…or paste CSV here\nname,date\nAda,2026-03-14'}
-                aria-label="CSV content"
+                aria-label="CSV агуулга"
               />
 
               {csvParsed && 'error' in csvParsed && csvParsed.error ? (
@@ -1533,7 +1533,7 @@ export function Dashboard() {
       <Dialog open={!!renameTarget} onOpenChange={(open) => !open && setRenameTarget(null)}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>Rename design</DialogTitle>
+            <DialogTitle>Дизайны нэр солих</DialogTitle>
           </DialogHeader>
           <Input value={renameValue} onChange={(e) => setRenameValue(e.target.value)} autoFocus onKeyDown={(e) => e.key === 'Enter' && doRename()} className="bg-white/[0.06] border-white/10 text-white" />
           <DialogFooter>
@@ -1547,14 +1547,14 @@ export function Dashboard() {
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>Delete this design?</DialogTitle>
+            <DialogTitle>Энэ дизайныг устгах уу?</DialogTitle>
             <DialogDescription className="text-white/55">
               Хогийн сав руу зөөнө. Тэндээс хүссэн үедээ сэргээх эсвэл бүрмөсөн устгах боломжтой.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setDeleteTarget(null)}>Цуцлах</Button>
-            <Button variant="destructive" onClick={() => deleteTarget && doDelete(deleteTarget)}>Move to Trash</Button>
+            <Button variant="destructive" onClick={() => deleteTarget && doDelete(deleteTarget)}>Хогийн сав руу зөөх</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

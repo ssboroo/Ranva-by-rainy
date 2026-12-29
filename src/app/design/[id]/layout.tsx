@@ -7,7 +7,7 @@ import type { Metadata } from "next";
  * is where the robots directive lives.
  */
 export const metadata: Metadata = {
-  title: "Design",
+  title: "Дизайн",
   robots: { index: false, follow: false },
 };
 

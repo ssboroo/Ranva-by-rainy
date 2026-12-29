@@ -1,8 +1,12 @@
 {
-  "name": "canvix",
+  "name": "ranva-by-rainy",
   "version": "0.36.4",
   "private": false,
-  "description": "Canvix \u2014 free & open-source graphic design tool. A community-built Canva alternative.",
+  "description": "Ranva by Rainy — Монгол хэлтэй график дизайн засварлагч",
+  "license": "MIT",
+  "author": "ssboroo",
+  "contributors": ["Ashiq Hussain Mir"],
+  "repository": "github:ssboroo/Ranva-by-rainy",
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "build": "node scripts/build.mjs",

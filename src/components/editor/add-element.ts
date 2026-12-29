@@ -36,9 +36,9 @@ function addCentered(el: AnyElement) {
 
 export function addText(preset: 'heading' | 'subheading' | 'body') {
   const configs = {
-    heading: { text: 'Add a heading', fontSize: 96, bold: true, fontFamily: 'Montserrat' },
-    subheading: { text: 'Add a subheading', fontSize: 56, bold: true, fontFamily: 'Poppins' },
-    body: { text: 'Add a little bit of body text', fontSize: 32, fontFamily: 'Poppins' },
+    heading: { text: 'Гарчиг нэмэх', fontSize: 96, bold: true, fontFamily: 'Montserrat' },
+    subheading: { text: 'Дэд гарчиг нэмэх', fontSize: 56, bold: true, fontFamily: 'Poppins' },
+    body: { text: 'Энд үндсэн текстээ бичнэ үү', fontSize: 32, fontFamily: 'Poppins' },
   } as const
   const c = configs[preset]
   addCentered(
@@ -522,10 +522,10 @@ export async function addSfxToCanvas(id: string): Promise<void> {
 export async function addVoiceoverRecording(blob: Blob): Promise<void> {
   const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('webm') ? 'webm' : 'audio'
   await addAudioBlob(blob, `voiceover-${new Date().toISOString().slice(11, 19).replace(/:/g, '')}.${ext}`, {
-    provider: 'Canvix',
+    provider: 'Ranva by Rainy',
     author: 'Recorded in the editor',
-    license: 'Yours — recorded locally, stored in your media library',
-    url: 'https://canvix.app',
+    license: 'Таны бичлэг — медиа санд хадгалсан',
+    url: window.location.origin,
   })
 }
 

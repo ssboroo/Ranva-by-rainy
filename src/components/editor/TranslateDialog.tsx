@@ -10,6 +10,7 @@ import { toast } from '@/hooks/use-toast'
 import type { AnyElement, TableElement, TextElement } from '@/lib/types'
 
 const LANGUAGES: { name: string; native: string; code: string }[] = [
+  { name: 'Mongolian', native: 'Монгол', code: 'mn' },
   { name: 'Spanish', native: 'Español', code: 'es' },
   { name: 'French', native: 'Français', code: 'fr' },
   { name: 'German', native: 'Deutsch', code: 'de' },
@@ -92,7 +93,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
       })
       const data = (await res.json()) as { translations?: string[]; error?: string }
       if (!res.ok || !Array.isArray(data.translations) || data.translations.length !== allTexts.length) {
-        toast({ title: 'Translate failed', description: data.error ?? 'Please try again.', variant: 'destructive' })
+        toast({ title: 'Орчуулж чадсангүй', description: data.error ?? 'Дахин оролдоно уу.', variant: 'destructive' })
         return
       }
       const translations = data.translations
@@ -123,7 +124,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
       toast({ title: `Translated to ${picked.native}`, description: `${total} text${total === 1 ? '' : 's'} updated. Ctrl+Z to undo.` })
       onOpenChange(false)
     } catch {
-      toast({ title: 'Translate is unavailable right now.', variant: 'destructive' })
+      toast({ title: 'Одоогоор орчуулах боломжгүй байна.', variant: 'destructive' })
     } finally {
       setBusy(false)
     }
@@ -134,7 +135,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
       <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold flex items-center gap-2">
-            <Languages size={17} className="text-[#02C0CC]" /> Translate design
+            <Languages size={17} className="text-[#02C0CC]" /> Дизайн орчуулах
           </DialogTitle>
           <DialogDescription className="text-white/60">
             {texts.length + cellEntries.length
@@ -173,7 +174,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
         <div className="flex items-center gap-2 pt-1">
           <span className="text-[11px] text-white/45 flex items-center gap-1.5 min-w-0">
             <Globe size={12} className="shrink-0" />
-            {picked ? `Target: ${picked.native}` : 'Pick a language'}
+            {picked ? `Target: ${picked.native}` : 'Хэл сонгох'}
           </span>
           <Button
             className="btn-cv h-11 rounded-xl ml-auto px-5"
@@ -181,7 +182,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
             onClick={() => void run()}
           >
             {busy ? <Loader2 size={15} className="mr-1.5 animate-spin" /> : <Languages size={15} className="mr-1.5" />}
-            {busy ? 'Translating…' : 'Translate'}
+            {busy ? 'Орчуулж байна…' : 'Орчуулах'}
           </Button>
         </div>
       </DialogContent>

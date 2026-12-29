@@ -113,7 +113,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
       setImageUrl(dataUrl)
       await runAnalysis(dataUrl)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not read that image.')
+      setError(e instanceof Error ? e.message : 'Зургийг уншиж чадсангүй.')
       setStage('upload')
     }
   }
@@ -142,13 +142,13 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
       })
       const data = (await res.json()) as MagicLayerAnalysis & { error?: string; code?: string }
       if (!res.ok || !Array.isArray(data.regions)) {
-        throw new Error(data.error ?? 'Analysis failed.')
+        throw new Error(data.error ?? 'Шинжилгээ амжилтгүй боллоо.')
       }
       setAnalysis(data)
       setDiscarded(new Set(data.regions.filter((r) => r.confidence < 0.35).map((r) => r.id)))
       setStage('review')
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Analysis failed.')
+      setError(e instanceof Error ? e.message : 'Шинжилгээ амжилтгүй боллоо.')
       setStage('upload')
     }
   }
@@ -161,12 +161,12 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
       const rec = await reconstructDesign(analysis, imageUrl, width, height, [...discarded])
       applyReconstruction(rec)
       toast({
-        title: 'Magic Layers created',
+        title: 'Ухаалаг давхаргууд үүслээ',
         description: `${rec.elements.length} editable layers extracted — each element can be selected, moved and restyled.`,
       })
       close(false)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Reconstruction failed.')
+      setError(e instanceof Error ? e.message : 'Давхаргад задалж чадсангүй.')
       setStage('review')
     }
   }
@@ -204,7 +204,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
         name: 'Original image (flat)',
       }),
     ])
-    toast({ title: 'Image placed flat', description: 'The original image was placed as a single layer.' })
+    toast({ title: 'Зургийг нэг давхаргаар орууллаа', description: 'Эх зураг нэг давхарга болж орлоо.' })
     close(false)
   }
 
@@ -232,7 +232,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
             <Wand2 size={18} className="text-[#02C0CC]" /> Ухаалаг давхарга
           </DialogTitle>
           <DialogDescription className="text-white/60">
-            Turn a flat design image into an editable layout — text, images and shapes become real layers you can move, restyle and edit.
+            Зургийн текст, дүрс, зургуудыг тус тусад нь зөөж, засаж болох давхарга болгон задлана.
           </DialogDescription>
         </DialogHeader>
 
@@ -240,11 +240,10 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
         {aiLoaded && !aiConfigured && stage === 'upload' && (
           <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200/90">
             <div className="flex items-center gap-2 font-semibold">
-              <AlertTriangle size={15} /> AI provider not configured
+              <AlertTriangle size={15} /> AI үйлчилгээ тохируулаагүй байна
             </div>
             <p className="mt-1 text-amber-200/70">
-              Automatic layer extraction needs a vision AI provider configured on the server. You can still place the
-              image as a single flat layer.
+              Давхарга автоматаар ялгахын тулд серверт зураг таних загвар тохируулна уу. Зургийг нэг давхаргаар оруулах боломжтой.
             </p>
           </div>
         )}
@@ -270,8 +269,8 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#7630D7] flex items-center justify-center">
                 <Upload size={22} className="text-white" />
               </div>
-              <div className="text-sm font-semibold">Upload a flat design</div>
-              <div className="text-xs text-white/50">PNG, JPG or WebP — drop it here or click to browse</div>
+              <div className="text-sm font-semibold">Нэг давхаргатай зураг оруулах</div>
+              <div className="text-xs text-white/50">PNG, JPG эсвэл WebP файлаа чирж тавих эсвэл дарж сонгоно уу</div>
             </button>
             <input
               ref={fileInputRef}
@@ -295,9 +294,9 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                   <MousePointer2 size={16} className="text-[#c39bff]" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold">Analyze the selected image</div>
+                  <div className="text-sm font-semibold">Сонгосон зургийг шинжлэх</div>
                   <div className="text-xs text-white/50 truncate">
-                    Uses the image currently selected on your canvas
+                    Талбар дээр сонгосон зургийг ашиглана
                   </div>
                 </div>
               </button>
@@ -305,12 +304,12 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
             <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-xs text-white/55 space-y-1.5">
               <div className="font-semibold text-white/75 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-[#02C0CC]" /> How it works
+                <Sparkles size={12} className="text-[#02C0CC]" /> Хэрхэн ажилладаг вэ?
               </div>
               <p>
-                A vision model detects text, photos, shapes and the background, then Canvix rebuilds each region as a
-                <strong className="text-white/80"> native editable element</strong>. Exact fonts can&apos;t be recovered —
-                the closest family from the Canvix library is used. Uncertain regions are flagged so you can review them.
+                Зураг таних загвар нь текст, зураг, дүрс, дэвсгэрийг ялгаж,
+                <strong className="text-white/80"> тус тусад нь засах элемент болгоно</strong>. Үсгийн хэвийг яг адилхан сэргээх боломжгүй тул
+                хамгийн төстэйг сонгоно. Эргэлзээтэй хэсгийг шалгахаар тэмдэглэнэ.
               </p>
             </div>
           </div>
@@ -321,11 +320,11 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           <div className="py-10 flex flex-col items-center gap-4">
             {imageUrl && (
                
-              <img src={imageUrl} alt="Design being analyzed" className="max-h-44 rounded-xl border border-white/10 object-contain" />
+              <img src={imageUrl} alt="Шинжилж буй дизайн" className="max-h-44 rounded-xl border border-white/10 object-contain" />
             )}
             <Loader2 size={28} className="animate-spin text-[#02C0CC]" />
-            <div className="text-sm font-semibold">Detecting layers…</div>
-            <div className="text-xs text-white/50">Reading text, photos, shapes and the background.</div>
+            <div className="text-sm font-semibold">Давхарга таньж байна…</div>
+            <div className="text-xs text-white/50">Текст, зураг, дүрс, дэвсгэрийг таньж байна.</div>
           </div>
         )}
 
@@ -343,7 +342,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               {/* preview with region outlines */}
               <div className="relative rounded-xl overflow-hidden border border-white/10 bg-[#0F1015]">
                 { }
-                <img src={imageUrl} alt="Analyzed design" className="w-full block" />
+                <img src={imageUrl} alt="Шинжилсэн дизайн" className="w-full block" />
                 {analysis.regions.map((r) => {
                   const isDiscarded = discarded.has(r.id)
                   const low = r.confidence < REVIEW_CONFIDENCE_THRESHOLD
@@ -395,7 +394,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                     className="h-7 text-xs text-white/70 hover:bg-white/10 hover:text-white"
                     onClick={() => setDiscarded(new Set())}
                   >
-                    <RefreshCw size={11} className="mr-1" /> Keep all
+                    <RefreshCw size={11} className="mr-1" /> Бүгдийг хадгалах
                   </Button>
                 </div>
                 <div className="max-h-64 overflow-y-auto pr-1 space-y-1.5">
@@ -410,9 +409,9 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { id: 'replace', label: 'Replace page', hint: 'Rebuilds the current page' },
-                  { id: 'append', label: 'New page', hint: 'Adds a page after this one' },
-                  { id: 'overlay', label: 'Add to page', hint: 'Layers on top of existing elements' },
+                  { id: 'replace', label: 'Хуудас солих', hint: 'Одоогийн хуудсыг дахин үүсгэнэ' },
+                  { id: 'append', label: 'Шинэ хуудас', hint: 'Энэ хуудасны дараа хуудас нэмнэ' },
+                  { id: 'overlay', label: 'Хуудсанд нэмэх', hint: 'Одоогийн элементүүдийн дээр байрлуулна' },
                 ] as const
               ).map((m) => (
                 <button
@@ -435,7 +434,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
         {stage === 'rebuilding' && (
           <div className="py-10 flex flex-col items-center gap-4">
             <Loader2 size={28} className="animate-spin text-[#7630D7]" />
-            <div className="text-sm font-semibold">Building editable layers…</div>
+            <div className="text-sm font-semibold">Засварлах давхарга үүсгэж байна…</div>
           </div>
         )}
 
@@ -443,7 +442,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           {stage === 'review' && (
             <>
               <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => reset()}>
-                <RefreshCw size={14} className="mr-1.5" /> Start over
+                <RefreshCw size={14} className="mr-1.5" /> Эхнээс нь эхлэх
               </Button>
               <Button className="btn-brand-gradient gap-2 px-5" onClick={() => void createLayers()} disabled={keptCount === 0}>
                 <Layers size={15} />
@@ -458,7 +457,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           )}
           {(stage === 'upload' || stage === 'review') && imageUrl && (
             <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={insertAsImage}>
-              <ImageIcon size={14} className="mr-1.5" /> Place flat instead
+              <ImageIcon size={14} className="mr-1.5" /> Нэг зураг болгон оруулах
             </Button>
           )}
         </div>
@@ -478,7 +477,7 @@ function RegionRow({ region, discarded, onToggle }: { region: MagicRegion; disca
         ? region.subject || 'Photo region'
         : region.type === 'shape'
           ? `${region.shape ?? 'rect'} shape`
-          : 'Decoration'
+          : 'Чимэглэл'
 
   return (
     <button

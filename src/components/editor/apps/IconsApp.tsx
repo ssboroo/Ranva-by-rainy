@@ -94,7 +94,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
             onChange={(e) => onQueryChange(e.target.value)}
             className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
             placeholder={source === 'offline' ? 'Search 562 icons…' : 'Search all of Iconify…'}
-            aria-label="Search icons"
+            aria-label="Дүрс тэмдэг хайх"
           />
           {onlineLoading && <Loader2 size={12} className="text-white/40 animate-spin shrink-0" />}
         </div>
@@ -103,8 +103,8 @@ export function IconsApp({ onClose }: AppPanelProps) {
           value={fill}
           onChange={(e) => setFill(e.target.value)}
           className="h-9 w-9 rounded-lg border border-white/15 cursor-pointer bg-transparent"
-          title="Icon colour"
-          aria-label="Icon colour"
+          title="Дүрсний өнгө"
+          aria-label="Дүрсний өнгө"
         />
       </div>
 
@@ -120,7 +120,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           )}
           aria-pressed={source === 'offline'}
         >
-          <HardDriveDownload size={12} /> Offline · 562
+          <HardDriveDownload size={12} /> Офлайн · 562
         </button>
         <button
           onClick={() => switchSource('online')}
@@ -132,7 +132,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           )}
           aria-pressed={source === 'online'}
         >
-          <Globe size={12} /> Online · Iconify
+          <Globe size={12} /> Онлайн · Iconify
         </button>
       </div>
 
@@ -162,12 +162,12 @@ export function IconsApp({ onClose }: AppPanelProps) {
               onClick={() => setShown((s) => s + PAGE_SIZE * 2)}
               className="w-full h-9 mt-3 rounded-xl border border-white/12 hover:bg-white/[0.06] text-white/70 text-[12px] font-semibold transition-colors"
             >
-              Show more ({offlineIcons.length - shown} left)
+              Бусдыг харах ({offlineIcons.length - shown} left)
             </button>
           )}
           {!offlineIcons.length && (
             <p className="text-center text-[12px] text-white/40 py-6">
-              No icons match “{query}” — try the <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>online search</button>
+              Тохирох дүрс олдсонгүй “{query}” — try the <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>Онлайн хайлт</button>
             </p>
           )}
         </>
@@ -176,7 +176,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           {onlineError && <p className="text-[11px] text-amber-300/80 mb-2">{onlineError}</p>}
           {!query.trim() ? (
             <p className="text-center text-[12px] text-white/40 py-6">
-              Type to search the full Iconify universe — 200,000+ icons from 150+ sets (Tabler, Material, Phosphor…).
+              Iconify сангийн 150 гаруй багцын 200 мянга гаруй дүрсээс хайна уу.
             </p>
           ) : (
             <div className="grid grid-cols-4 gap-2">
@@ -198,7 +198,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
             </div>
           )}
           {!onlineLoading && query.trim() && !online.length && !onlineError && (
-            <p className="text-center text-[12px] text-white/40 py-6">No icons match “{query}”</p>
+            <p className="text-center text-[12px] text-white/40 py-6">Тохирох дүрс олдсонгүй “{query}”</p>
           )}
         </>
       )}

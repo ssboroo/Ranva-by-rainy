@@ -28,7 +28,7 @@ export interface Theme {
 export const THEME_ROLES: ThemeRole[] = ['background', 'surface', 'ink', 'inkSoft', 'accent', 'accentSoft']
 
 const FALLBACK: Theme = {
-  name: 'Canvix default',
+  name: 'Ranva by Rainy default',
   palette: [
     { hex: '#FFFFFF', role: 'background' },
     { hex: '#F4F5F7', role: 'surface' },

@@ -88,10 +88,10 @@ export function UploadsPanel() {
           })
           if (hasImageSelected) {
             replaceSelectedImage(src, w, h)
-            toast({ title: 'Image replaced' })
+            toast({ title: 'Зургийг солилоо' })
           } else {
             addImageFromSrc(src, w, h)
-            toast({ title: 'Image uploaded to your library' })
+            toast({ title: 'Зургийг санд орууллаа' })
           }
         } else {
           const add = kind === 'audio' ? addAudioFromFile : addVideoFromFile
@@ -120,17 +120,17 @@ export function UploadsPanel() {
         const { w, h } = await probeImageSize(`/api/media/${item.id}`)
         if (hasImageSelected) {
           replaceSelectedImage(`/api/media/${item.id}`, w, h)
-          toast({ title: 'Image replaced' })
+          toast({ title: 'Зургийг солилоо' })
         } else {
           addImageFromSrc(`/api/media/${item.id}`, w, h)
         }
       } else if (item.mime.startsWith('audio/')) {
-        await addAudioFromLibrary(item.id, item.name ?? 'Audio')
+        await addAudioFromLibrary(item.id, item.name ?? 'Аудио')
       } else if (item.mime.startsWith('video/')) {
-        await addVideoFromLibrary(item.id, item.name ?? 'Video')
+        await addVideoFromLibrary(item.id, item.name ?? 'Видео')
       }
     } catch {
-      toast({ title: 'Could not insert this file', variant: 'destructive' })
+      toast({ title: 'Файл оруулж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -153,7 +153,7 @@ export function UploadsPanel() {
       state.moveLayer(el.id, 'back')
       state.setLock([el.id], true)
     }
-    toast({ title: 'Set as background' })
+    toast({ title: 'Дэвсгэр болгох' })
   }
 
   const commitRename = async () => {
@@ -180,13 +180,13 @@ export function UploadsPanel() {
       await removeLibraryItem(item.id)
       if (prevQuota) setQuota({ ...prevQuota, used: Math.max(0, prevQuota.used - item.size) })
       toast({
-        title: 'Removed from your library',
-        description: 'Designs already using this file keep working.',
+        title: 'Сангаас хаслаа',
+        description: 'Энэ файлыг ашиглаж буй дизайн хэвээр үлдэнэ.',
       })
     } catch {
       setItems(prev)
       setQuota(prevQuota)
-      toast({ title: 'Could not remove', variant: 'destructive' })
+      toast({ title: 'Хасаж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -195,11 +195,11 @@ export function UploadsPanel() {
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <h3 className="font-bold text-sm">Оруулсан файл</h3>
         <p className="text-xs text-white/50 mt-0.5">
-          {hasImageSelected ? 'Click a file to replace the selected image.' : 'Your files follow your account.'}
+          {hasImageSelected ? 'Click a file to replace the selected image.' : 'Таны файл бүртгэлтэй тань холбогдоно.'}
         </p>
         {hasImageSelected && (
           <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2.5 py-1">
-            <Replace size={11} /> Replace mode
+            <Replace size={11} /> Солих горим
           </div>
         )}
       </div>
@@ -214,11 +214,11 @@ export function UploadsPanel() {
         <button
           onClick={() => fileRef.current?.click()}
           className="w-full rounded-xl border-2 border-dashed border-white/15 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all py-8 flex flex-col items-center gap-2 text-white/50"
-          aria-label="Upload images and media"
+          aria-label="Зураг, медиа оруулах"
         >
           <Upload size={22} />
-          <span className="text-sm font-medium text-white/80">Click or drag files here</span>
-          <span className="text-xs">PNG, JPG, SVG, GIF — plus MP3/WAV audio &amp; MP4/WebM video</span>
+          <span className="text-sm font-medium text-white/80">Энд дарах эсвэл файлаа чирж тавина уу</span>
+          <span className="text-xs">PNG, JPG, SVG, GIF зураг, MP3/WAV аудио, MP4/WebM видео</span>
         </button>
         <input
           ref={fileRef}
@@ -230,12 +230,12 @@ export function UploadsPanel() {
             void handleFiles(e.target.files)
             e.target.value = ''
           }}
-          aria-label="File upload"
+          aria-label="Файл оруулах"
         />
 
         {mediaUploads.length > 0 && (
           <div className="mt-4 flex flex-col gap-2">
-            <h4 className="text-xs font-semibold text-white/50">Uploading</h4>
+            <h4 className="text-xs font-semibold text-white/50">Оруулж байна</h4>
             {mediaUploads.map((u) => (
               <div
                 key={u.key}
@@ -253,7 +253,7 @@ export function UploadsPanel() {
                   <div className="flex items-center gap-1.5">
                     {u.kind === 'audio' ? <Music size={11} className="text-white/50 shrink-0" /> : null}
                     <span className="text-xs truncate text-white/80">{u.name}</span>
-                    {u.failed ? <span className="text-[10px] font-semibold text-red-400 shrink-0">failed</span> : null}
+                    {u.failed ? <span className="text-[10px] font-semibold text-red-400 shrink-0">Амжилтгүй</span> : null}
                   </div>
                   {!u.failed && (
                     <div className="mt-1.5 h-1 rounded-full bg-white/10 overflow-hidden">
@@ -273,12 +273,12 @@ export function UploadsPanel() {
         {items === null ? (
           <div className="mt-6 flex flex-col items-center py-6 text-white/35">
             <Loader2 size={22} className="animate-spin" />
-            <p className="text-xs mt-2.5">Loading your library…</p>
+            <p className="text-xs mt-2.5">Санг ачаалж байна…</p>
           </div>
         ) : items.length > 0 ? (
           <>
             <div className="flex items-center justify-between mt-6 mb-2">
-              <h4 className="text-xs font-semibold text-white/50">Your library</h4>
+              <h4 className="text-xs font-semibold text-white/50">Миний сан</h4>
               {quota && (
                 <span className="text-[10px] text-white/40 tabular-nums">
                   {formatBytes(quota.used)} of {formatBytes(quota.total)}
@@ -302,7 +302,7 @@ export function UploadsPanel() {
                           if (e.key === 'Escape') setRenaming(null)
                         }}
                         className="w-full rounded-lg border border-[#02C0CC]/60 bg-[#0F1015] px-2 py-1.5 text-xs text-white outline-none"
-                        aria-label="Rename file"
+                        aria-label="Файлын нэр солих"
                       />
                     ) : (
                       <button
@@ -317,7 +317,7 @@ export function UploadsPanel() {
                         aria-label={hasImageSelected ? `Replace selected image with ${item.name ?? 'file'}` : `Add ${item.name ?? 'file'} to canvas`}
                       >
                         {isImage ? (
-                          <img src={`/api/media/${item.id}`} alt={item.name ?? 'Uploaded'} className="w-full h-full object-cover" loading="lazy" />
+                          <img src={`/api/media/${item.id}`} alt={item.name ?? 'Оруулсан'} className="w-full h-full object-cover" loading="lazy" />
                         ) : (
                           <span className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-white/45">
                             {isAudio ? <Music size={20} strokeWidth={1.5} /> : <Film size={20} strokeWidth={1.5} />}
@@ -340,7 +340,7 @@ export function UploadsPanel() {
                       <button
                         onClick={() => void removeItem(item)}
                         className="h-6 w-6 rounded-lg bg-black/60 backdrop-blur text-white/90 items-center justify-center hover:bg-red-600/80 flex"
-                        title="Remove from library"
+                        title="Сангаас хасах"
                         aria-label={`Remove ${item.name ?? 'file'} from library`}
                       >
                         <Trash2 size={11} />
@@ -350,8 +350,8 @@ export function UploadsPanel() {
                       <button
                         onClick={() => void setAsBackground(item)}
                         className="absolute bottom-1 left-1 h-7 w-7 rounded-lg bg-black/60 backdrop-blur text-white/90 hidden group-hover:flex items-center justify-center hover:bg-black/80"
-                        title="Set image as background"
-                        aria-label="Set image as background"
+                        title="Зургийг дэвсгэр болгох"
+                        aria-label="Зургийг дэвсгэр болгох"
                       >
                         <Wallpaper size={13} />
                       </button>
@@ -361,13 +361,13 @@ export function UploadsPanel() {
               })}
             </div>
             <p className="mt-3 text-[11px] text-white/35 leading-relaxed">
-              Files live in your account — insert them in any design. Removing a file never breaks designs using it.
+              Файлууд таны бүртгэлд хадгалагдана. Сангаас хассан ч өмнө ашигласан дизайн өөрчлөгдөхгүй.
             </p>
           </>
         ) : (
           <div className="mt-6 flex flex-col items-center py-6 text-white/35">
             <ImageIcon size={28} strokeWidth={1.4} />
-            <p className="text-xs mt-2.5 text-center leading-relaxed">No uploads yet.<br />Your files will appear here.</p>
+            <p className="text-xs mt-2.5 text-center leading-relaxed">Оруулсан файл алга.<br />Таны файлууд энд харагдана.</p>
           </div>
         )}
       </div>

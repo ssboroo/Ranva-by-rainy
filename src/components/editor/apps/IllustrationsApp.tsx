@@ -34,8 +34,8 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-          placeholder="Search illustrations"
-          aria-label="Search illustrations"
+          placeholder="Зураг чимэглэл хайх"
+          aria-label="Зураг чимэглэл хайх"
         />
       </div>
 
@@ -76,7 +76,7 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
           </button>
         ))}
       </div>
-      {!list.length && <p className="text-center text-[12px] text-white/40 py-6">No illustrations match “{query}”</p>}
+      {!list.length && <p className="text-center text-[12px] text-white/40 py-6">Тохирох зураг олдсонгүй “{query}”</p>}
       <p className="mt-3 text-[10px] text-white/30 text-center">48 original pieces · works offline</p>
     </div>
   )

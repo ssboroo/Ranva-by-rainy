@@ -26,7 +26,7 @@ export function NotesAIGenerator() {
     const s = useEditorStore.getState()
     const outline = extractOutlines(s.pages)
     if (!outline.length) {
-      toast({ title: 'No pages to write notes about.' })
+      toast({ title: 'Тэмдэглэл бичих хуудас алга.' })
       return
     }
     setBusy(true)
@@ -37,13 +37,13 @@ export function NotesAIGenerator() {
         body: JSON.stringify({ outline, tone: 'confident' }),
       })
       const data = (await res.json()) as { notes?: { page: number; text: string }[]; error?: string }
-      if (!res.ok || !data.notes?.length) throw new Error(data.error ?? 'Generation failed')
+      if (!res.ok || !data.notes?.length) throw new Error(data.error ?? 'Үүсгэж чадсангүй')
       setDraft(data.notes)
       setOpen(true)
     } catch (e) {
       toast({
-        title: 'Notes generation',
-        description: e instanceof Error ? e.message : 'Failed. Try again.',
+        title: 'Тэмдэглэл үүсгэх',
+        description: e instanceof Error ? e.message : 'Амжилтгүй боллоо. Дахин оролдоно уу.',
         variant: 'destructive',
       })
     } finally {
@@ -61,7 +61,7 @@ export function NotesAIGenerator() {
         written++
       }
     }
-    toast({ title: `Notes written for ${written} page${written === 1 ? '' : 's'}`, description: 'Edit them any time — they never appear on the canvas or in exports.' })
+    toast({ title: `Notes written for ${written} page${written === 1 ? '' : 's'}`, description: 'Хэзээ ч засаж болно. Зургийн талбар болон татаж авсан файлд харагдахгүй.' })
     setOpen(false)
   }
 
@@ -73,8 +73,8 @@ export function NotesAIGenerator() {
         className="flex items-center gap-1 text-[11px] text-[#02C0CC] hover:text-[#4de0e8] px-1.5 h-7 rounded-md hover:bg-[#02C0CC]/10 font-semibold"
         onClick={() => void generate()}
         disabled={busy}
-        title="Generate speaker notes for every page with AI"
-        aria-label="Generate speaker notes with AI"
+        title="Хуудас бүрд илтгэгчийн тэмдэглэл үүсгэх"
+        aria-label="AI-аар илтгэгчийн тэмдэглэл үүсгэх"
         data-testid="notes-ai-generate"
       >
         {busy ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
@@ -85,11 +85,11 @@ export function NotesAIGenerator() {
         <DialogContent className="max-w-[560px] max-h-[80vh] overflow-y-auto rounded-2xl bg-[#14161B] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-1.5 text-[15px]">
-              <NotebookPen size={15} className="text-[#02C0CC]" /> Speaker notes — review & edit
+              <NotebookPen size={15} className="text-[#02C0CC]" /> Илтгэгчийн тэмдэглэлийг хянаж засах
             </DialogTitle>
           </DialogHeader>
           <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">
-            AI drafts for {draft.length} page{draft.length === 1 ? '' : 's'}. Edit anything — Apply writes each
+            AI ноорог {draft.length} page{draft.length === 1 ? '' : 's'}. Edit anything — Apply writes each
             page&apos;s notes (existing notes are replaced).
           </p>
           <div className="space-y-2.5">
@@ -122,7 +122,7 @@ export function NotesAIGenerator() {
               Цуцлах
             </Button>
             <Button className="btn-cv h-9 px-4 text-[12px]" onClick={apply}>
-              Apply to pages
+              Хуудсанд хэрэглэх
             </Button>
           </div>
         </DialogContent>

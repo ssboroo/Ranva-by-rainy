@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package
-    Name="Canvix"
-    Manufacturer="Canvix contributors"
+    Name="Ranva by Rainy"
+    Manufacturer="ssboroo"
     Version="$(var.ProductVersion)"
-    UpgradeCode="D4B9E7B4-4AE5-4C8E-9E51-0E5E2D24C0A6"
+    UpgradeCode="8D60FA39-8D92-4A7F-ABAB-594979C48878"
     Scope="perMachine">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Canvix is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="Илүү шинэ хувилбар суулгасан байна." />
     <MediaTemplate EmbedCab="yes" />
-    <Feature Id="MainFeature" Title="Canvix" Level="1">
+    <Feature Id="MainFeature" Title="Ranva by Rainy" Level="1">
       <ComponentGroupRef Id="MainComponents" />
       <ComponentGroupRef Id="StandaloneComponents" />
       <ComponentGroupRef Id="StartMenuComponents" />
@@ -17,17 +17,17 @@
 
   <Fragment>
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="Canvix" />
+      <Directory Id="INSTALLFOLDER" Name="Ranva by Rainy" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="ApplicationProgramsFolder" Name="Canvix" />
+      <Directory Id="ApplicationProgramsFolder" Name="Ranva by Rainy" />
     </StandardDirectory>
   </Fragment>
 
   <Fragment>
     <ComponentGroup Id="MainComponents" Directory="INSTALLFOLDER">
       <Component Id="LauncherComponent" Bitness="always64">
-        <File Id="CanvixLauncherExe" Source="$(var.PublishDir)\CanvixLauncher.exe" KeyPath="yes" />
+        <File Id="CanvixLauncherExe" Source="$(var.PublishDir)\RanvaByRainyLauncher.exe" KeyPath="yes" />
       </Component>
     </ComponentGroup>
   </Fragment>
@@ -42,12 +42,12 @@
     <ComponentGroup Id="StartMenuComponents" Directory="ApplicationProgramsFolder">
       <Component Id="StartMenuComponent">
         <Shortcut
-          Id="CanvixStartMenuShortcut"
-          Name="Canvix"
-          Target="[INSTALLFOLDER]CanvixLauncher.exe"
+          Id="RanvaStartMenuShortcut"
+          Name="Ranva by Rainy"
+          Target="[INSTALLFOLDER]RanvaByRainyLauncher.exe"
           WorkingDirectory="INSTALLFOLDER" />
         <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
-        <RegistryValue Root="HKCU" Key="Software\Canvix" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\Ranva by Rainy" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </ComponentGroup>
   </Fragment>

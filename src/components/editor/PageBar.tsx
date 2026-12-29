@@ -80,7 +80,7 @@ export function PageBar() {
               {i === currentPage && p.notes ? (
                 <span
                   className="absolute -bottom-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#02C0CC] text-white flex items-center justify-center shadow"
-                  title="This page has speaker notes"
+                  title="Энэ хуудас илтгэгчийн тэмдэглэлтэй"
                 >
                   <NotebookPen size={9} />
                 </span>
@@ -127,8 +127,8 @@ export function PageBar() {
             notesOpen ? 'border-[#02C0CC] text-[#02C0CC]' : 'border-white/15',
             page?.notes ? 'text-[#02C0CC]' : ''
           )}
-          title="Speaker notes"
-          aria-label="Speaker notes"
+          title="Илтгэгчийн тэмдэглэл"
+          aria-label="Илтгэгчийн тэмдэглэл"
           aria-expanded={notesOpen}
         >
           <NotebookPen size={15} />
@@ -136,12 +136,12 @@ export function PageBar() {
         {notesOpen && page && (
           <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="notes-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
-              Notes — page {currentPage + 1}
+              Тэмдэглэл — хуудас {currentPage + 1}
             </div>
             <textarea
               value={page.notes ?? ''}
               onChange={(e) => setPageNotes(page.id, e.target.value)}
-              placeholder="Type speaker notes…"
+              placeholder="Илтгэгчийн тэмдэглэл бичих…"
               data-testid="notes-textarea"
               className="w-full h-28 resize-none rounded-lg bg-black/30 border border-white/10 px-2.5 py-2 text-[13px] text-white/85 placeholder:text-white/30 focus:outline-none focus:border-[#02C0CC]"
             />
@@ -150,7 +150,7 @@ export function PageBar() {
               <NotesAIGenerator />
             </div>
             <div className="text-[11px] text-white/40 mt-1.5">
-              Shown in presenter view — never on the canvas or in exports.
+              Зөвхөн илтгэгчийн горимд харагдана. Зургийн талбар болон татаж авсан файлд орохгүй.
             </div>
           </div>
         )}
@@ -164,8 +164,8 @@ export function PageBar() {
             'h-9 px-2.5 rounded-lg border text-white/60 hover:border-[#02C0CC] hover:text-[#02C0CC] flex items-center gap-1.5 bg-white/[0.06] transition-colors',
             resizeOpen ? 'border-[#02C0CC] text-[#02C0CC]' : 'border-white/15'
           )}
-          title="Resize this page"
-          aria-label="Resize this page"
+          title="Хуудасны хэмжээ өөрчлөх"
+          aria-label="Хуудасны хэмжээ өөрчлөх"
           aria-expanded={resizeOpen}
           data-testid="page-size-button"
         >
@@ -173,7 +173,7 @@ export function PageBar() {
           <span className="text-[11px] tabular-nums">
             {current.width}×{current.height}
           </span>
-          {page?.width && page?.height ? <span className="w-1.5 h-1.5 rounded-full bg-[#FFB84C]" title="Custom page size" /> : null}
+          {page?.width && page?.height ? <span className="w-1.5 h-1.5 rounded-full bg-[#FFB84C]" title="Хуудасны хэмжээ тохируулах" /> : null}
         </button>
         {resizeOpen && sizeDraft && page && (
           <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
@@ -231,14 +231,14 @@ export function PageBar() {
                 <button
                   onClick={resetPageSize}
                   className="h-8 px-2.5 rounded-lg border border-white/15 text-white/60 text-xs flex items-center gap-1 hover:border-white/35"
-                  title="Back to the design size"
+                  title="Анхны хэмжээнд буцаах"
                 >
                   <RotateCcw size={12} /> Анхны төлөвт оруулах
                 </button>
               ) : null}
             </div>
             <div className="text-[11px] text-white/40 mt-1.5">
-              Applies to this page only — other pages keep their size.
+              Зөвхөн энэ хуудсанд үйлчилнэ. Бусад хуудасны хэмжээ өөрчлөгдөхгүй.
             </div>
           </div>
         )}

@@ -50,19 +50,19 @@ export function ProjectsPanel() {
         openEditor(d)
         toast({ title: `Opened “${d.name}”` })
       })
-      .catch(() => toast({ title: 'Could not open that design', variant: 'destructive' }))
+      .catch(() => toast({ title: 'Дизайныг нээж чадсангүй', variant: 'destructive' }))
   }
 
   const filtered = (designs ?? []).filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))
 
   return (
-    <PanelShell title="Төслүүд" subtitle="Your saved designs" searchPlaceholder="Search your designs" onSearch={setQuery}>
+    <PanelShell title="Төслүүд" subtitle="Миний хадгалсан дизайн" searchPlaceholder="Search your designs" onSearch={setQuery}>
       {designs === null ? (
-        <div className="py-10 text-center text-white/40 text-sm">Loading your projects…</div>
+        <div className="py-10 text-center text-white/40 text-sm">Төслүүдийг ачаалж байна…</div>
       ) : filtered.length === 0 ? (
         <div className="py-10 text-center">
           <FolderOpen size={28} className="mx-auto text-white/25" />
-          <p className="mt-2 text-sm text-white/50">{designs.length === 0 ? 'No saved designs yet' : 'No matches'}</p>
+          <p className="mt-2 text-sm text-white/50">{designs.length === 0 ? 'Хадгалсан дизайн алга' : 'Тохирох зүйл алга'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2.5 pt-2">

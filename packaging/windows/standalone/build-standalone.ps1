@@ -11,7 +11,7 @@ $staging = Join-Path $PSScriptRoot 'staging'
 $payload = Join-Path $staging 'payload'
 $artifactRoot = Join-Path $root 'builds'
 $buildStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$artifactDirectory = Join-Path $artifactRoot "Canvix-$Version-$buildStamp"
+$artifactDirectory = Join-Path $artifactRoot "RanvaByRainy-$Version-$buildStamp"
 $nodeZip = Join-Path $downloads "node-v$NodeVersion-win-x64.zip"
 $postgresZip = Join-Path $downloads "postgresql-$PostgresVersion-windows-x64-binaries.zip"
 $nodeUrl = "https://nodejs.org/dist/v$NodeVersion/node-v$NodeVersion-win-x64.zip"
@@ -59,8 +59,9 @@ $launcherPublish = Join-Path $root 'packaging\windows\CanvixLauncher\bin\Release
 & dotnet publish $launcherProject -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$Version
 if ($LASTEXITCODE -ne 0) { throw "Launcher publish failed with exit code $LASTEXITCODE." }
 
-$msi = Join-Path $root 'CanvixSetup.msi'
+$msi = Join-Path $root 'RanvaByRainySetup.msi'
 $wxs = Join-Path $root 'packaging\windows\Canvix.wxs'
+Copy-Item (Join-Path $root 'LICENSE') (Join-Path $payload 'LICENSE-Ranva.txt') -Force
 & wix build $wxs -arch x64 -d ProductVersion=$Version -d PublishDir=$launcherPublish -d StandaloneDir=$payload -o $msi
 if ($LASTEXITCODE -ne 0) { throw "MSI build failed with exit code $LASTEXITCODE." }
 
@@ -68,13 +69,13 @@ $bootstrapperProject = Join-Path $root 'packaging\windows\CanvixSetupBootstrappe
 & dotnet publish $bootstrapperProject -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$Version -p:MsiPath=$msi
 if ($LASTEXITCODE -ne 0) { throw "Setup publish failed with exit code $LASTEXITCODE." }
 
-$setupSource = Join-Path $root 'packaging\windows\CanvixSetupBootstrapper\bin\Release\net8.0-windows\win-x64\publish\CanvixSetup.exe'
+$setupSource = Join-Path $root 'packaging\windows\CanvixSetupBootstrapper\bin\Release\net8.0-windows\win-x64\publish\RanvaByRainySetup.exe'
 & wix msi validate $msi
 if ($LASTEXITCODE -ne 0) { throw "MSI validation failed with exit code $LASTEXITCODE." }
 
 New-Item -ItemType Directory -Force -Path $artifactDirectory | Out-Null
-Move-Item $msi (Join-Path $artifactDirectory 'CanvixSetup.msi') -Force
-Copy-Item $setupSource (Join-Path $artifactDirectory 'CanvixSetup.exe') -Force
+Move-Item $msi (Join-Path $artifactDirectory 'RanvaByRainySetup.msi') -Force
+Copy-Item $setupSource (Join-Path $artifactDirectory 'RanvaByRainySetup.exe') -Force
 
-Write-Host "Standalone installer ready: $artifactDirectory\CanvixSetup.exe"
-Write-Host "Standalone MSI ready: $artifactDirectory\CanvixSetup.msi"
+Write-Host "Standalone installer ready: $artifactDirectory\RanvaByRainySetup.exe"
+Write-Host "Standalone MSI ready: $artifactDirectory\RanvaByRainySetup.msi"

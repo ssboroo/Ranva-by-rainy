@@ -121,7 +121,7 @@ export function BrandPanel() {
     }, 800)
   }, [])
 
-  const activeKitName = kits.find((k) => k.id === activeKitId)?.name ?? 'My brand'
+  const activeKitName = kits.find((k) => k.id === activeKitId)?.name ?? 'Миний брэнд'
   const persist = (b: BrandKit) => {
     setLocal(b)
     setBrand(b)
@@ -137,7 +137,7 @@ export function BrandPanel() {
 
   const applyColor = (c: string) => {
     if (!selected.length) {
-      toast({ title: 'Select an element first' })
+      toast({ title: 'Эхлээд элемент сонгоно уу' })
       return
     }
     for (const el of selected) {
@@ -146,16 +146,16 @@ export function BrandPanel() {
       } else if (el.type === 'line' || el.type === 'stroke') {
         updateElements([el.id], { stroke: c })
       } else if (el.type === 'sticker') {
-        toast({ title: 'Stickers keep their own colours' })
+        toast({ title: 'Наалтын өнгө хэвээр үлдэнэ' })
       }
     }
-    toast({ title: 'Brand colour applied' })
+    toast({ title: 'Брэндийн өнгийг хэрэглэв' })
   }
 
   const applyFont = (family: string, heading: boolean) => {
     const texts = selected.filter((e) => e.type === 'text')
     if (!texts.length) {
-      toast({ title: 'Select a text element first' })
+      toast({ title: 'Эхлээд текст сонгоно уу' })
       return
     }
     updateElements(texts.map((t) => t.id), { fontFamily: family, bold: heading })
@@ -196,7 +196,7 @@ export function BrandPanel() {
   const savePalette = () => {
     const palettes = [local.colors, ...(local.palettes ?? [])].slice(0, 8)
     persist({ ...local, palettes })
-    toast({ title: 'Palette saved to Brand Kit' })
+    toast({ title: 'Өнгөний багцыг брэндийн санд хадгаллаа' })
   }
 
   const addLogo = async (file: File) => {
@@ -224,9 +224,9 @@ export function BrandPanel() {
           height: Math.round(dims.h * scale),
         })
       )
-      toast({ title: 'Logo saved & added to canvas' })
+      toast({ title: 'Логог хадгалж, талбарт нэмлээ' })
     } catch {
-      toast({ title: 'Could not read logo file', variant: 'destructive' })
+      toast({ title: 'Лого файлыг уншиж чадсангүй', variant: 'destructive' })
     }
   }
 
@@ -247,7 +247,7 @@ export function BrandPanel() {
   }
 
   return (
-    <PanelShell title="Брэнд" subtitle="Your colours, fonts, palettes & logos.">
+    <PanelShell title="Брэнд" subtitle="Таны өнгө, үсгийн хэв, өнгөний багц, лого.">
       {/* v0.17 (Wave 2): server-side kit selector + sync state */}
       <div className="mt-2 flex items-center gap-2">
         <select
@@ -262,9 +262,9 @@ export function BrandPanel() {
             try { localStorage.setItem(BRAND_KEY, JSON.stringify(merged)) } catch { /* ignore */ }
           }}
           className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-white text-[12px] px-2 outline-none focus:border-[#7630D7] [color-scheme:dark]"
-          aria-label="Active brand kit"
+          aria-label="Идэвхтэй брэндийн багц"
         >
-          <option value="">{activeKitId ? 'Choose a kit…' : 'My brand (unsaved)'}</option>
+          <option value="">{activeKitId ? 'Багц сонгох…' : 'My brand (unsaved)'}</option>
           {kits.map((k) => (
             <option key={k.id} value={k.id}>{k.name}</option>
           ))}
@@ -285,13 +285,13 @@ export function BrandPanel() {
                 setActiveKitId(created.id)
                 toast({ title: `Brand kit “${created.name}” created` })
               } else {
-                toast({ title: 'Could not create the kit', variant: 'destructive' })
+                toast({ title: 'Багц үүсгэж чадсангүй', variant: 'destructive' })
               }
             })()
           }}
           className="h-9 px-2.5 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-[#7630D7] hover:border-transparent text-white/80 text-[11px] font-semibold shrink-0"
-          aria-label="Create a new brand kit"
-          title="New brand kit"
+          aria-label="Брэндийн шинэ багц үүсгэх"
+          title="Шинэ брэндийн багц"
         >
           <Plus size={13} />
         </button>
@@ -311,26 +311,26 @@ export function BrandPanel() {
                     setLocal(DEFAULT_BRAND)
                     useEditorStore.getState().setBrand(DEFAULT_BRAND)
                   }
-                  toast({ title: 'Brand kit deleted' })
+                  toast({ title: 'Брэндийн багцыг устгалаа' })
                 }
               })()
             }}
             className="h-9 px-2.5 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-red-500/20 hover:border-red-400/40 text-white/80 shrink-0"
-            aria-label="Delete this brand kit"
-            title="Delete kit"
+            aria-label="Энэ брэндийн багцыг устгах"
+            title="Багц устгах"
           >
             <Trash2 size={13} />
           </button>
         )}
         <span
           className={cn('shrink-0 flex items-center gap-1 text-[10px] font-semibold', synced ? 'text-white/35' : 'text-[#FFD166]')}
-          title={synced ? 'Synced to your account' : 'Saving…'}
+          title={synced ? 'Таны бүртгэлд хадгаллаа' : 'Хадгалж байна…'}
         >
           {synced ? <Cloud size={12} /> : <CloudOff size={12} className="animate-pulse" />}
         </span>
       </div>
       <h4 className="mt-4 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-        <BookMarked size={13} /> Brand colours
+        <BookMarked size={13} /> Брэндийн өнгө
       </h4>
       <div className="grid grid-cols-5 gap-2">
         {local.colors.map((c, i) => (
@@ -352,7 +352,7 @@ export function BrandPanel() {
               onClick={() => applyColor(c)}
               className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#7630D7] text-white items-center justify-center hidden group-hover:flex hover:bg-[#8B5CF6] shadow-lg"
               aria-label={`Apply ${c} to selection`}
-              title="Apply to selection"
+              title="Сонгосон хэсэгт хэрэглэх"
             >
               <Check size={13} />
             </button>
@@ -360,13 +360,13 @@ export function BrandPanel() {
         ))}
       </div>
       <button onClick={savePalette} className="mt-2 text-[11px] text-white/50 hover:text-white inline-flex items-center gap-1">
-        <Palette size={11} /> Save current colours as palette
+        <Palette size={11} /> Одоогийн өнгийг багц болгон хадгалах
       </button>
 
       {(local.palettes?.length ?? 0) > 0 && (
         <>
           <h4 className="mt-5 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-            <Layers size={13} /> Palettes
+            <Layers size={13} /> Өнгөний багцууд
           </h4>
           <div className="space-y-1.5">
             {local.palettes!.map((pal, pi) => (
@@ -386,7 +386,7 @@ export function BrandPanel() {
                 <button
                   className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400"
                   onClick={() => persist({ ...local, palettes: local.palettes!.filter((_, i) => i !== pi) })}
-                  aria-label="Delete palette"
+                  aria-label="Өнгөний багц устгах"
                 >
                   <Trash2 size={12} />
                 </button>
@@ -397,17 +397,17 @@ export function BrandPanel() {
       )}
 
       <h4 className="mt-6 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-        <Type size={13} /> Brand fonts
+        <Type size={13} /> Брэндийн үсгийн хэв
       </h4>
       <div className="space-y-2">
         <FontRow
-          label="Heading"
+          label="Гарчиг"
           font={local.headingFont}
           onChange={(f) => persist({ ...local, headingFont: f })}
           onApply={() => applyFont(local.headingFont, true)}
         />
         <FontRow
-          label="Body"
+          label="Үндсэн текст"
           font={local.bodyFont}
           onChange={(f) => persist({ ...local, bodyFont: f })}
           onApply={() => applyFont(local.bodyFont, false)}
@@ -415,18 +415,18 @@ export function BrandPanel() {
       </div>
 
       <h4 className="mt-6 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-        <ImagePlus size={13} /> Logos
+        <ImagePlus size={13} /> Логонууд
       </h4>
       <div className="grid grid-cols-4 gap-2">
         {(local.logos ?? []).map((src, i) => (
           <div key={i} className="group relative rounded-lg border border-white/10 bg-[#0F1015] aspect-square overflow-hidden">
-            <button onClick={() => addLogoToCanvas(src)} className="w-full h-full flex items-center justify-center" aria-label="Add logo to canvas" title="Add to canvas">
-              <img src={src} alt="Brand logo" className="max-w-full max-h-full object-contain p-1" />
+            <button onClick={() => addLogoToCanvas(src)} className="w-full h-full flex items-center justify-center" aria-label="Талбарт лого нэмэх" title="Талбарт нэмэх">
+              <img src={src} alt="Брэндийн лого" className="max-w-full max-h-full object-contain p-1" />
             </button>
             <button
               className="absolute top-0.5 right-0.5 opacity-0 group-hover:opacity-100 text-white/60 hover:text-red-400 bg-black/50 rounded p-0.5"
               onClick={() => persist({ ...local, logos: local.logos!.filter((_, j) => j !== i) })}
-              aria-label="Remove logo"
+              aria-label="Лого хасах"
             >
               <Trash2 size={11} />
             </button>
@@ -435,7 +435,7 @@ export function BrandPanel() {
         <button
           onClick={() => logoInputRef.current?.click()}
           className="rounded-lg border-2 border-dashed border-white/15 hover:border-[#7630D7] aspect-square flex flex-col items-center justify-center text-white/40 hover:text-white transition-colors"
-          aria-label="Upload logo"
+          aria-label="Лого оруулах"
         >
           <Plus size={16} />
           <span className="text-[9px] mt-1">Лого</span>
@@ -450,15 +450,15 @@ export function BrandPanel() {
             if (f) void addLogo(f)
             e.target.value = ''
           }}
-          aria-label="Logo file"
+          aria-label="Лого файл"
         />
       </div>
 
       <div className="mt-6 rounded-xl border border-dashed border-white/15 p-4 text-center">
-        <div className="text-white/70 text-sm font-semibold">Brand kit preview</div>
+        <div className="text-white/70 text-sm font-semibold">Брэндийн багцыг урьдчилан харах</div>
         <div className="mt-2 rounded-lg p-3" style={{ background: local.colors[0], color: '#fff' }}>
-          <div style={{ fontFamily: local.headingFont, fontWeight: 800, fontSize: 20, lineHeight: 1.1 }}>Aa Your brand heading</div>
-          <div style={{ fontFamily: local.bodyFont, fontSize: 12, marginTop: 6, opacity: 0.85 }}>Body text in your brand voice — consistent everywhere.</div>
+          <div style={{ fontFamily: local.headingFont, fontWeight: 800, fontSize: 20, lineHeight: 1.1 }}>Аа Брэндийн гарчиг</div>
+          <div style={{ fontFamily: local.bodyFont, fontSize: 12, marginTop: 6, opacity: 0.85 }}>Брэндийнхээ бичлэгийн хэв маягийг хаана ч жигд хадгалаарай.</div>
         </div>
       </div>
 
@@ -466,14 +466,14 @@ export function BrandPanel() {
         className="w-full h-10 rounded-xl bg-gradient-to-r from-[#02C0CC] to-[#7630D7] hover:brightness-110 text-white text-[13px] font-semibold mt-3 flex items-center justify-center gap-1.5 transition-all"
         onClick={applyBrandToPage}
       >
-        <Wand2 size={14} /> Apply brand style to page
+        <Wand2 size={14} /> Брэндийн хэв маягийг хуудсанд хэрэглэх
       </button>
 
       <button
         className="w-full h-9 rounded-xl border border-white/12 hover:bg-white/[0.06] text-white/70 text-[12px] font-semibold mt-2 transition-colors"
         onClick={() => persist(DEFAULT_BRAND)}
       >
-        Reset to defaults
+        Үндсэн тохиргоонд буцаах
       </button>
     </PanelShell>
   )

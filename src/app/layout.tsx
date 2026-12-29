@@ -10,54 +10,44 @@ import { Toaster } from "@/components/ui/toaster";
  * in production; SITE_URL is the deployed origin (canvix.app).
  */
 const SITE_URL =
-  process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://canvix.app";
+  process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ranva — График дизайн үнэгүй бүтээх",
-    template: "%s — Ranva",
+    default: "Ranva by Rainy — График дизайн үнэгүй бүтээх",
+    template: "%s — Ranva by Rainy",
   },
   description:
-    "Ranva дээр нийтлэл, танилцуулга, лого, зурагт хуудас үнэгүй бүтээгээрэй.",
-  applicationName: "Ranva",
-  keywords: [
-    "canvix",
-    "design tool",
-    "open source",
-    "canva alternative",
-    "free canva alternative",
-    "graphic design",
-    "templates",
-    "drag and drop editor",
-    "free design tool",
-    "self hosted design tool",
-  ],
-  authors: [{ name: "Ashiq Hussain Mir" }],
+    "Ranva by Rainy дээр нийтлэл, танилцуулга, лого, зурагт хуудас үнэгүй бүтээгээрэй.",
+  applicationName: "Ranva by Rainy",
+  keywords: ["Ranva by Rainy", "график дизайн", "зураг засварлах", "бэлэн загвар", "танилцуулга"],
+  authors: [{ name: "ssboroo" }],
   alternates: { canonical: "/" },
-  icons: { icon: "/canvix.svg" },
+  icons: { icon: "/ranva.svg" },
   openGraph: {
-    title: "Ranva — График дизайн үнэгүй бүтээх",
+    title: "Ranva by Rainy — График дизайн үнэгүй бүтээх",
     description:
-      "Free & open-source graphic design tool. A community-built Canva alternative.",
-    siteName: "Ranva",
+      "Сошиал нийтлэл, танилцуулга, лого, зурагт хуудсыг монгол хэлээр бүтээж, багтайгаа хамт засварлаарай.",
+    siteName: "Ranva by Rainy",
     type: "website",
+    locale: "mn_MN",
     url: "/",
     images: [
       {
-        url: "/og.png",
+        url: "/ranva-cover",
         width: 1200,
         height: 630,
-        alt: "Canvix — design anything, free for everyone",
+        alt: "Ranva by Rainy — Хүн бүрд зориулсан график засварлагч",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ranva — График дизайн үнэгүй бүтээх",
+    title: "Ranva by Rainy — График дизайн үнэгүй бүтээх",
     description:
-      "Free & open-source graphic design tool. A community-built Canva alternative.",
-    images: ["/og.png"],
+      "Сошиал нийтлэл, танилцуулга, лого, зурагт хуудсыг монгол хэлээр бүтээж, багтайгаа хамт засварлаарай.",
+    images: ["/ranva-cover"],
   },
   robots: {
     index: true,
@@ -106,21 +96,21 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: "Ranva",
+              name: "Ranva by Rainy",
               url: SITE_URL,
               applicationCategory: "DesignApplication",
               operatingSystem: "Web",
               description:
-                "Free & open-source graphic design tool. Create social posts, presentations, posters, logos and more with a drag-and-drop editor that works on desktop, tablet and mobile.",
-              image: `${SITE_URL}/og.png`,
-              logo: `${SITE_URL}/canvix.svg`,
+                "Сошиал нийтлэл, танилцуулга, лого, зурагт хуудсыг монгол хэлээр бүтээж, багтайгаа хамт засварлаарай.",
+              image: `${SITE_URL}/ranva-cover`,
+              logo: `${SITE_URL}/ranva.svg`,
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
               isAccessibleForFree: true,
               featureList:
-                "Drag-and-drop editor; 366 free templates; PNG, JPG, WebP, SVG, PDF, PPTX, video and GIF export; AI magic edit, magic write, background removal and translate with your own API keys; real-time collaboration; MCP server for AI agents; self-hosting with Docker",
-              author: { "@type": "Person", name: "Ashiq Hussain Mir" },
+                "Бэлэн загвар, зураг засварлах, багийн хамтын ажиллагаа, PDF, SVG, PNG, видео экспорт",
+              author: { "@type": "Person", name: "ssboroo" },
               license: "https://opensource.org/licenses/MIT",
-              sameAs: ["https://github.com/mir-ashiq/canvix"],
+              sameAs: ["https://github.com/ssboroo/Ranva-by-rainy"],
             }),
           }}
         />

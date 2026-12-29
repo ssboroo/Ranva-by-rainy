@@ -5,16 +5,18 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>CanvixSetup</AssemblyName>
+    <Product>Ranva by Rainy</Product>
+    <Company>ssboroo</Company>
+    <AssemblyName>RanvaByRainySetup</AssemblyName>
     <RootNamespace>CanvixSetupBootstrapper</RootNamespace>
     <Version>0.23.2</Version>
     <AssemblyVersion>0.23.2.0</AssemblyVersion>
     <FileVersion>0.23.2.0</FileVersion>
     <InformationalVersion>0.23.2</InformationalVersion>
-    <MsiPath Condition="'$(MsiPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\CanvixSetup.msi</MsiPath>
+    <MsiPath Condition="'$(MsiPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\RanvaByRainySetup.msi</MsiPath>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="$(MsiPath)" LogicalName="CanvixSetup.msi" />
+    <EmbeddedResource Include="$(MsiPath)" LogicalName="RanvaByRainySetup.msi" />
   </ItemGroup>
 </Project>

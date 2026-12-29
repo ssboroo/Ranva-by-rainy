@@ -80,29 +80,29 @@ function newProviderId(): string {
 }
 
 const SLOT_INFO: { key: string; label: string; hint: string; placeholder: string }[] = [
-  { key: 'text', label: 'Текст', hint: 'Magic Write · Translate · Assistant', placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
-  { key: 'vision', label: 'Vision', hint: 'Magic Layers — image understanding', placeholder: 'e.g. meta/llama-3.2-90b-vision-instruct' },
-  { key: 'image', label: 'Image generation', hint: 'Text-to-image in the Photos panel', placeholder: 'provider default' },
-  { key: 'imageEdit', label: 'Image editing', hint: 'Magic Eraser / Enhance', placeholder: 'provider default' },
+  { key: 'text', label: 'Текст', hint: 'Ухаалаг бичвэр · Орчуулга · Туслах', placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
+  { key: 'vision', label: 'Зураг таних', hint: 'Ухаалаг давхарга — зураг таних', placeholder: 'e.g. meta/llama-3.2-90b-vision-instruct' },
+  { key: 'image', label: 'Зураг үүсгэх', hint: 'Зургийн самбар дээр тайлбараас зураг үүсгэх', placeholder: 'Үйлчилгээний үндсэн тохиргоо' },
+  { key: 'imageEdit', label: 'Зураг засах', hint: 'Ухаалаг баллуур, чанар сайжруулах', placeholder: 'Үйлчилгээний үндсэн тохиргоо' },
   // v0.19 (Wave 4): the video slot — Sora-style async generation
-  { key: 'video', label: 'Video generation', hint: 'AI video card in the Videos panel', placeholder: 'provider default' },
+  { key: 'video', label: 'Видео үүсгэх', hint: 'Видео самбарын хиймэл оюунт хэрэгсэл', placeholder: 'Үйлчилгээний үндсэн тохиргоо' },
 ]
 
 const FEATURE_INFO: { key: string; label: string; hint: string }[] = [
-  { key: 'magicWrite', label: 'Ухаалаг бичвэр', hint: 'AI copy suggestions in the text toolbar' },
-  { key: 'imageGeneration', label: 'Image generation', hint: 'Text-to-image in the Photos panel' },
-  { key: 'imageEditing', label: 'Image editing', hint: 'Magic Eraser / Enhance on selected images' },
-  { key: 'vision', label: 'Ухаалаг давхарга', hint: 'Image understanding that rebuilds layered designs' },
-  { key: 'translation', label: 'Орчуулах', hint: 'Text translation in the text toolbar' },
-  { key: 'assistant', label: 'Assistant', hint: 'The chat assistant that edits designs' },
-  { key: 'photoSearch', label: 'Photo search', hint: 'Stock photo search in the Photos panel — Pexels/Pixabay keys, not an AI provider' },
-  { key: 'soundSearch', label: 'Sound search', hint: 'Stock sound search in the Audio panel — Freesound key (CC0 by default), not an AI provider' },
+  { key: 'magicWrite', label: 'Ухаалаг бичвэр', hint: 'Бичвэр засах үед санал болгох текст' },
+  { key: 'imageGeneration', label: 'Зураг үүсгэх', hint: 'Зургийн самбар дээр тайлбараас зураг үүсгэх' },
+  { key: 'imageEditing', label: 'Зураг засах', hint: 'Сонгосон зурагт ухаалаг баллуур хэрэглэх, чанарыг сайжруулах' },
+  { key: 'vision', label: 'Ухаалаг давхарга', hint: 'Зургийг таньж давхарга болгон задлах' },
+  { key: 'translation', label: 'Орчуулах', hint: 'Текстийн хэрэгслээр орчуулах' },
+  { key: 'assistant', label: 'Туслах', hint: 'Дизайн засах чатын туслах' },
+  { key: 'photoSearch', label: 'Зураг хайх', hint: 'Зургийн сангаас Pexels эсвэл Pixabay түлхүүрээр хайна' },
+  { key: 'soundSearch', label: 'Дуу хайх', hint: 'Аудио сангаас Freesound түлхүүрээр хайна. Үндсэн лиценз нь CC0.' },
   // v0.19 (Wave 4 — AI Power-Up):
-  { key: 'agenticPlanning', label: 'AI design plan', hint: 'Describe → review the plan → apply editable pages' },
-  { key: 'notesGeneration', label: 'Speaker notes', hint: 'AI drafts presenter notes (reviewed before saving)' },
-  { key: 'themeGeneration', label: 'AI theme', hint: 'Palette + font pairing applied design-wide' },
-  { key: 'altText', label: 'Alt text', hint: 'AI alt-text suggestions for images (vision slot)' },
-  { key: 'videoGeneration', label: 'Video generation', hint: 'Text-to-video in the Videos panel (video slot)' },
+  { key: 'agenticPlanning', label: 'Дизайн төлөвлөх', hint: 'Тайлбарлах → төлөвлөгөөг хянах → засварлах хуудас үүсгэх' },
+  { key: 'notesGeneration', label: 'Илтгэгчийн тэмдэглэл', hint: 'Тэмдэглэлийн нооргийг хадгалахаас өмнө хянана' },
+  { key: 'themeGeneration', label: 'Өнгө ба хэв', hint: 'Бүх хуудсанд өнгө, үсгийн хэвийн хослол хэрэглэх' },
+  { key: 'altText', label: 'Зургийн тайлбар', hint: 'Зураг таних загвараар тайлбар санал болгох' },
+  { key: 'videoGeneration', label: 'Видео үүсгэх', hint: 'Видео самбарт бичвэрээс видео үүсгэх' },
 ]
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -151,23 +151,23 @@ const STOCK_PROVIDERS = [
   {
     key: 'pexels',
     label: 'Pexels',
-    hint: 'Photos + Videos search · free key at pexels.com/api',
+    hint: 'Зураг, видео хайх · pexels.com/api хаягаас үнэгүй түлхүүр авна',
     env: 'PEXELS_API_KEY',
-    placeholder: 'free Pexels key',
+    placeholder: 'Pexels-ийн үнэгүй түлхүүр',
   },
   {
     key: 'pixabay',
     label: 'Pixabay',
-    hint: 'Photos + Videos search · free key at pixabay.com/api/docs',
+    hint: 'Зураг, видео хайх · pixabay.com/api/docs хаягаас үнэгүй түлхүүр авна',
     env: 'PIXABAY_API_KEY',
-    placeholder: 'free Pixabay key',
+    placeholder: 'Pixabay-ийн үнэгүй түлхүүр',
   },
   {
     key: 'freesound',
     label: 'Freesound',
-    hint: 'Audio search (CC0 by default) · free key at freesound.org/apiv2/apply',
+    hint: 'Аудио хайх · freesound.org/apiv2/apply хаягаас үнэгүй түлхүүр авна',
     env: 'FREESOUND_API_KEY',
-    placeholder: 'free Freesound key',
+    placeholder: 'Freesound-ийн үнэгүй түлхүүр',
   },
 ] as const
 
@@ -261,7 +261,7 @@ export function AdminAiConfig() {
       setTest({
         providerId: providerId ?? 'default',
         ok: true,
-        message: `${res.data.providerLabel ?? 'Provider'} answered (model ${res.data.model}): “${res.data.reply}”`,
+        message: `${res.data.providerLabel ?? 'Үйлчилгээ'} answered (model ${res.data.model}): “${res.data.reply}”`,
       })
     } else {
       setTest({ providerId: providerId ?? 'default', ok: false, message: (res.data.error as string) ?? `Test failed (${res.status})` })
@@ -277,7 +277,7 @@ export function AdminAiConfig() {
   /** Probe the ENDPOINT the slot actually uses (A3) — a chat-only
    * provider passes the text test but cannot generate images. */
   async function testSlot(slot: string) {
-    setSlotTest({ slot, ok: true, busy: true, message: 'probing…' })
+    setSlotTest({ slot, ok: true, busy: true, message: 'Шалгаж байна…' })
     const res = await sendJson<{ ok: boolean; endpoint?: string; providerLabel?: string; message?: string; reply?: string; error?: string }>(
       '/api/admin/config/ai-test',
       'POST',
@@ -287,7 +287,7 @@ export function AdminAiConfig() {
       setSlotTest({
         slot,
         ok: true,
-        message: `${res.data.providerLabel ?? 'Provider'} · ${res.data.message}${res.data.reply ? ` “${res.data.reply.slice(0, 60)}”` : ''}`,
+        message: `${res.data.providerLabel ?? 'Үйлчилгээ'} · ${res.data.message}${res.data.reply ? ` “${res.data.reply.slice(0, 60)}”` : ''}`,
       })
     } else {
       setSlotTest({ slot, ok: false, message: res.data.message ?? res.data.error ?? `Test failed (${res.status})` })
@@ -312,14 +312,14 @@ export function AdminAiConfig() {
 
   /** Probe the provider's real search endpoint with the effective key. */
   async function testStockKey(name: 'pexels' | 'pixabay' | 'freesound') {
-    setStockTest({ provider: name, ok: true, busy: true, message: 'probing…' })
+    setStockTest({ provider: name, ok: true, busy: true, message: 'Шалгаж байна…' })
     const res = await sendJson<{ ok: boolean; message?: string; error?: string }>(
       '/api/admin/config/stock-test',
       'POST',
       { provider: name }
     )
     if (res.ok && res.data.ok) {
-      setStockTest({ provider: name, ok: true, message: res.data.message ?? 'Key valid.' })
+      setStockTest({ provider: name, ok: true, message: res.data.message ?? 'Түлхүүр хүчинтэй.' })
     } else {
       setStockTest({
         provider: name,
@@ -342,7 +342,7 @@ export function AdminAiConfig() {
 
   if (error && !view) {
     return (
-      <Card title="AI configuration">
+      <Card title="Хиймэл оюуны тохиргоо">
         <p className="text-sm text-destructive">{error}</p>
       </Card>
     )
@@ -362,25 +362,23 @@ export function AdminAiConfig() {
       {notice && <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700">{notice}</div>}
 
       <Card
-        title="AI providers"
+        title="AI үйлчилгээ үзүүлэгчид"
         right={
           view.providers.set && rows.length > 0 ? (
             <Chip tone="good">{rows.length} stored</Chip>
           ) : (
-            <Chip tone={tableEmpty && !legacyStored && !view.provider.configured ? 'bad' : 'neutral'}>empty</Chip>
+            <Chip tone={tableEmpty && !legacyStored && !view.provider.configured ? 'bad' : 'neutral'}>Хоосон</Chip>
           )
         }
       >
         <p className="mb-4 text-sm text-muted-foreground">
-          Add any OpenAI-compatible endpoint — NVIDIA NIM, OpenRouter, Z.ai, Groq, OpenAI… Each provider keeps its own
-          write-only key, and every capability below can run on a different vendor. The key is stored, never displayed
-          again; leave the field empty when editing to keep the stored one.
+          OpenAI-тай нийцтэй үйлчилгээний хаяг нэмнэ үү. NVIDIA NIM, OpenRouter, Z.ai, Groq, OpenAI зэрэг үйлчилгээ тус бүр өөр түлхүүртэй. Хадгалсан түлхүүр дахин харагдахгүй. Засахдаа хоосон үлдээвэл хуучин түлхүүр хэвээр үлдэнэ.
         </p>
 
         {legacyStored && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm">
             <span>
-              A legacy single-provider override is stored ({view.provider.stored?.baseUrl}). It only answers slots that
+              Өмнөх нэг үйлчилгээний тохиргоо хадгалагдсан ({view.provider.stored?.baseUrl}). It only answers slots that
               have no provider above — import it to manage it here.
             </span>
             <button
@@ -388,14 +386,14 @@ export function AdminAiConfig() {
               disabled={busy}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-600/40 bg-amber-500/20 px-3 py-1.5 text-sm font-medium text-amber-900 transition-colors hover:bg-amber-500/30 disabled:opacity-50"
             >
-              <Import size={14} /> Import into providers
+              <Import size={14} /> Үйлчилгээний жагсаалтад оруулах
             </button>
           </div>
         )}
 
         {rows.length === 0 && (
           <p className="mb-4 rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-            No providers yet. Add one below — you need its base URL (ending in <code className="rounded bg-muted px-1">/v1</code>{' '}
+            Үйлчилгээ нэмээгүй байна. Доор үндсэн хаягийг оруулна уу. Төгсгөл нь <code className="rounded bg-muted px-1">/v1</code>{' '}
             for most vendors) and an API key.
           </p>
         )}
@@ -408,7 +406,7 @@ export function AdminAiConfig() {
               <div key={row.id ?? `new-${i}`} className="rounded-xl border p-3">
                 <div className="grid gap-2 sm:grid-cols-[1fr_2fr_1fr_auto]">
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">Label</span>
+                    <span className="mb-1 block font-medium">Нэр</span>
                     <input
                       value={row.label}
                       onChange={(e) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, label: e.target.value } : r)))}
@@ -417,7 +415,7 @@ export function AdminAiConfig() {
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">Base URL</span>
+                    <span className="mb-1 block font-medium">Үндсэн хаяг</span>
                     <input
                       value={row.baseUrl}
                       onChange={(e) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, baseUrl: e.target.value } : r)))}
@@ -426,7 +424,7 @@ export function AdminAiConfig() {
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">API key</span>
+                    <span className="mb-1 block font-medium">API түлхүүр</span>
                     <input
                       type="password"
                       value={row.apiKey}
@@ -443,12 +441,12 @@ export function AdminAiConfig() {
                       title={saved ? 'Send a minimal chat completion through this provider' : 'Save first, then test'}
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                     >
-                      <Zap size={14} /> Test
+                      <Zap size={14} /> Шалгах
                     </button>
                     <button
                       onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
                       disabled={busy}
-                      title="Remove this provider (saved on Save)"
+                      title="Энэ үйлчилгээг хасах (хадгалахад хэрэгжинэ)"
                       className="inline-flex h-9 items-center rounded-lg border px-2.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                     >
                       <Trash2 size={14} />
@@ -474,14 +472,14 @@ export function AdminAiConfig() {
             disabled={busy || rows.length >= 8}
             className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            <Plus size={14} /> Add provider
+            <Plus size={14} /> Үйлчилгээ нэмэх
           </button>
           <button
             onClick={() => void saveProviders()}
             disabled={busy || rows.length === 0}
             className="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
-            Save providers & slots
+            Үйлчилгээ, загварын тохиргоог хадгалах
           </button>
         </div>
         {test && test.providerId === 'default' && (
@@ -490,7 +488,7 @@ export function AdminAiConfig() {
       </Card>
 
       <Card
-        title="Model slots"
+        title="Загварын хуваарилалт"
         right={
           <Chip tone={Object.values(view.providers.resolved).some((r) => r !== null) ? 'good' : 'neutral'}>
             {/* SLOT_INFO, not a literal — the v0.19 video slot made this
@@ -500,8 +498,7 @@ export function AdminAiConfig() {
         }
       >
         <p className="mb-4 text-sm text-muted-foreground">
-          Pin each capability to a provider and model. A slot with no provider falls back to the legacy chain below —
-          every feature can run on a different vendor.
+          Үйлдэл бүрд ашиглах үйлчилгээ, загварыг сонгоно уу. Сонгоогүй бол доорх нөөц тохиргоог ашиглана.
         </p>
         {/* v0.16.4 (A4): photo search LEFT the AI table — it runs on the
             free stock-media keys (same keys as the Videos rail), not on a
@@ -510,8 +507,8 @@ export function AdminAiConfig() {
             never sent hunting for a slot that no longer exists. */}
         <div className="mb-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-sm">
           <p>
-            Photo search is not a model slot — it runs on the free stock-media keys (Pexels / Pixabay) managed in the{' '}
-            <strong>Stock media</strong> card below, shared with the Videos rail (docs/STOCK-PHOTO.md).
+            Зураг хайхад Pexels эсвэл Pixabay түлхүүр ашиглана. Доорх хэсгээс тохируулна уу.{' '}
+            <strong>Медиа сан</strong> Эдгээр түлхүүр видео хайхад мөн үйлчилнэ.
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {view.stock.available
@@ -531,10 +528,10 @@ export function AdminAiConfig() {
                 <div>
                   <p className="text-sm font-medium">{s.label}</p>
                   <p className="text-xs text-muted-foreground">{s.hint}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">uses {SLOT_ENDPOINT[s.key]}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">ашиглана {SLOT_ENDPOINT[s.key]}</p>
                 </div>
                 <label className="text-xs">
-                  <span className="mb-1 block font-medium">Provider</span>
+                  <span className="mb-1 block font-medium">Үйлчилгээ</span>
                   <select
                     value={current.providerId}
                     onChange={(e) => setSlots((sl) => ({ ...sl, [s.key]: { ...current, providerId: e.target.value } }))}
@@ -549,7 +546,7 @@ export function AdminAiConfig() {
                   </select>
                 </label>
                 <label className="text-xs">
-                  <span className="mb-1 block font-medium">Model id</span>
+                  <span className="mb-1 block font-medium">Загварын дугаар</span>
                   <input
                     value={current.model}
                     onChange={(e) => setSlots((sl) => ({ ...sl, [s.key]: { ...current, model: e.target.value } }))}
@@ -569,7 +566,7 @@ export function AdminAiConfig() {
                     title={`Probe the real ${SLOT_ENDPOINT[s.key]} endpoint this slot uses`}
                     className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                   >
-                    <Zap size={14} /> Test {s.label.toLowerCase()}
+                    <Zap size={14} /> Шалгах {s.label.toLowerCase()}
                   </button>
                 </div>
                 {slotTest && slotTest.slot === s.key && !slotTest.busy && (
@@ -586,7 +583,7 @@ export function AdminAiConfig() {
           disabled={busy || rows.length === 0}
           className="mt-4 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
         >
-          Save providers & slots
+          Үйлчилгээ, загварын тохиргоог хадгалах
         </button>
       </Card>
 
@@ -597,7 +594,7 @@ export function AdminAiConfig() {
           one-result search through the effective key) and Clear (env
           fallback restored). NOT model slots — the A4 decision. */}
       <Card
-        title="Stock media — Pexels, Pixabay & Freesound"
+        title="Медиа сан — Pexels, Pixabay, Freesound"
         right={<Chip tone={stockKeyedCount > 0 ? 'good' : 'neutral'}>{stockKeyedCount > 0 ? `${stockKeyedCount} keyed` : 'no keys'}</Chip>}
       >
         <p className="mb-4 text-sm text-muted-foreground">
@@ -636,7 +633,7 @@ export function AdminAiConfig() {
                     </p>
                   </div>
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">API key</span>
+                    <span className="mb-1 block font-medium">API түлхүүр</span>
                     <input
                       type="password"
                       value={stockKeys[s.key] ?? ''}
@@ -659,7 +656,7 @@ export function AdminAiConfig() {
                       title={state?.set ? `One minimal real search through ${s.label}` : 'Save a key first, then test'}
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                     >
-                      <Zap size={14} /> Test
+                      <Zap size={14} /> Шалгах
                     </button>
                     <button
                       onClick={() => void clearStockKey(s.key)}
@@ -686,7 +683,7 @@ export function AdminAiConfig() {
             disabled={busy || !STOCK_PROVIDERS.some((p) => (stockKeys[p.key] ?? '').trim())}
             className="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
-            Save stock keys
+            Медиа сангийн түлхүүр хадгалах
           </button>
           <span className="text-xs text-muted-foreground">
             {view.stock.available
@@ -697,26 +694,26 @@ export function AdminAiConfig() {
       </Card>
 
       <Card
-        title="Fallback — single provider & default models"
+        title="Нөөц үйлчилгээ ба үндсэн загварууд"
         right={
           view.provider.configured ? (
             <Chip tone={view.provider.source === 'db' ? 'good' : 'neutral'}>
-              fallback active · {SOURCE_LABEL[view.provider.source ?? ''] ?? view.provider.source}
+              Нөөц тохиргоо идэвхтэй · {SOURCE_LABEL[view.provider.source ?? ''] ?? view.provider.source}
             </Chip>
           ) : (
-            <Chip tone="bad">no fallback</Chip>
+            <Chip tone="bad">Нөөц тохиргоогүй</Chip>
           )
         }
       >
         <p className="mb-4 text-sm text-muted-foreground">
-          Only used by slots set to “— fall back —” above. The single override wins over the{' '}
+          Нөөц тохиргоо сонгосон загварт ашиглана. Дараах тохиргооноос давуу үйлчилнэ{' '}
           <code className="rounded bg-muted px-1">ZAI_BASE_URL</code> /{' '}
           <code className="rounded bg-muted px-1">ZAI_API_KEY</code> environment variables; model ids apply to the
           matching fallback slot. Keys are write-only — stored, never displayed again.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-sm">
-            <span className="mb-1 block font-medium">Base URL</span>
+            <span className="mb-1 block font-medium">Үндсэн хаяг</span>
             <input
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
@@ -725,7 +722,7 @@ export function AdminAiConfig() {
             />
           </label>
           <label className="text-sm">
-            <span className="mb-1 block font-medium">API key</span>
+            <span className="mb-1 block font-medium">API түлхүүр</span>
             <input
               type="password"
               value={apiKey}
@@ -753,7 +750,7 @@ export function AdminAiConfig() {
           <span>
             env: {view.provider.env.urlSet ? 'base URL set' : 'no base URL'} · {view.provider.env.keySet ? 'key set' : 'no key'}
           </span>
-          {view.provider.activeBaseUrl && <span className="break-all">active fallback: {view.provider.activeBaseUrl}</span>}
+          {view.provider.activeBaseUrl && <span className="break-all">Идэвхтэй нөөц {view.provider.activeBaseUrl}</span>}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <button
@@ -765,29 +762,28 @@ export function AdminAiConfig() {
             disabled={busy || !providerSectionReady}
             className="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
-            {baseUrl.trim() && apiKey.trim() ? 'Save fallback override' : 'Clear fallback override'}
+            {baseUrl.trim() && apiKey.trim() ? 'Нөөц тохиргоо хадгалах' : 'Нөөц тохиргоог арилгах'}
           </button>
           <button
             onClick={() => void put({ models }, 'Fallback models saved.')}
             disabled={busy}
             className="rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            Save fallback models
+            Нөөц загварыг хадгалах
           </button>
           <button
             onClick={() => void testProvider(null)}
             disabled={busy}
             className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            <Zap size={14} /> Test fallback (text slot)
+            <Zap size={14} /> Нөөц загварыг бичвэрээр шалгах
           </button>
         </div>
       </Card>
 
-      <Card title="AI features">
+      <Card title="AI боломжууд">
         <p className="mb-4 text-sm text-muted-foreground">
-          Kill switches per feature. A switched-off feature reports as unavailable everywhere (panels grey out, the
-          capabilities endpoint says no) and its API route refuses work — even with providers configured.
+          Үйлдэл бүрийг тусад нь унтрааж болно. Унтраасан үйлдэл самбар болон API-д идэвхгүй болно.
         </p>
         <ul className="divide-y">
           {FEATURE_INFO.map((f) => (
@@ -809,7 +805,7 @@ export function AdminAiConfig() {
           disabled={busy}
           className="mt-4 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
         >
-          Save features
+          Тохиргоог хадгалах
         </button>
       </Card>
     </>
