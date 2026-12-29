@@ -1,0 +1,46 @@
+name: Ranva Windows x64
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ranva-windows.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install WiX
+        shell: pwsh
+        run: dotnet tool install --global wix --version 5.0.2
+      - name: Build Windows installers
+        shell: pwsh
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          DATABASE_URL: 'postgresql://localhost:5432/ranva'
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          & ./packaging/windows/standalone/build-standalone.ps1 -Version $version
+          $dir = Get-ChildItem builds -Directory -Filter 'RanvaByRainy-*' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (!$dir) { throw 'Build output missing' }
+          foreach ($file in 'RanvaByRainySetup.exe','RanvaByRainySetup.msi') {
+            $asset = Get-Item -LiteralPath (Join-Path $dir.FullName $file)
+            if ($asset.Length -lt 1MB) { throw "Invalid installer: $file" }
+            "$((Get-FileHash $asset.FullName -Algorithm SHA256).Hash)  $file" | Add-Content (Join-Path $dir.FullName SHA256SUMS.txt)
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ranva-by-Rainy-Windows-x64
+          path: builds/RanvaByRainy-*/*
+          if-no-files-found: error
