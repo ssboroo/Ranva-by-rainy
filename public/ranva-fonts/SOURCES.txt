@@ -1,0 +1,86 @@
+PT Mono — ptmono-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptmono/PTM55FT.ttf
+
+PT Sans — ptsans-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptsans/PT_Sans-Web-Regular.ttf
+
+PT Serif — ptserif-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptserif/PT_Serif-Web-Regular.ttf
+
+PT Sans Narrow — ptsansnarrow-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ptsansnarrow/PT_Sans-Narrow-Web-Regular.ttf
+
+Rubik — rubik-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rubik/Rubik[wght].ttf
+
+Manrope — manrope-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/manrope/Manrope[wght].ttf
+
+Alice — alice-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/alice/Alice-Regular.ttf
+
+Playfair Display — playfairdisplay-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/playfairdisplay/PlayfairDisplay[wght].ttf
+
+Montserrat — montserrat-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/montserrat/Montserrat[wght].ttf
+
+Marmelad — marmelad-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/marmelad/Marmelad-Regular.ttf
+
+Caveat — caveat-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/caveat/Caveat[wght].ttf
+
+Comfortaa — comfortaa-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/comfortaa/Comfortaa[wght].ttf
+
+Lobster — lobster-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lobster/Lobster-Regular.ttf
+
+Bad Script — badscript-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/badscript/BadScript-Regular.ttf
+
+Bitter — bitter-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/bitter/Bitter[wght].ttf
+
+Nunito — nunito-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/nunito/Nunito[wght].ttf
+
+Exo 2 — exo2-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/exo2/Exo2[wght].ttf
+
+Spectral — spectral-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/spectral/Spectral-Regular.ttf
+
+Oswald — oswald-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/oswald/Oswald[wght].ttf
+
+Prata — prata-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/prata/Prata-Regular.ttf
+
+Vollkorn — vollkorn-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/vollkorn/Vollkorn[wght].ttf
+
+Noto Sans Mongolian — notosansmongolian-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosansmongolian/NotoSansMongolian-Regular.ttf
+
+Rubik Mono One — rubikmonoone-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/rubikmonoone/RubikMonoOne-Regular.ttf
+
+Onest — onest-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/onest/Onest[wght].ttf
+
+Golos Text — golostext-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/golostext/GolosText[wght].ttf
+
+Arsenal — arsenal-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/arsenal/Arsenal-Regular.ttf
+
+Commissioner — commissioner-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/commissioner/Commissioner[FLAR,VOLM,slnt,wght].ttf
+
+Fira Sans — firasans-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/firasans/FiraSans-Regular.ttf
+
+Cormorant Garamond — cormorantgaramond-OFL.txt
+https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/cormorantgaramond/CormorantGaramond[wght].ttf

@@ -1,4 +1,5 @@
 'use client'
+import { RanvaAbout } from '@/components/RanvaAbout'
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
@@ -250,6 +251,7 @@ export function Dashboard() {
   const { designs, loading, refresh, dbIssue, hasMore, loadMore } = useDesigns(activeFolder)
   const { folders, refresh: refreshFolders } = useFolders()
   const isMobile = useIsMobile()
+  const [aboutOpen, setAboutOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
 
   // v0.9: accounts — free forever, username + password
@@ -604,12 +606,12 @@ export function Dashboard() {
             <Github size={18} />
           </a>
           <button
-            onClick={goLanding}
+            onClick={() => setAboutOpen(true)}
             className="h-9 w-9 rounded-full cv-topbar-gradient text-white text-[13px] font-bold flex items-center justify-center"
             aria-label="Ranva by Rainy-ийн тухай"
             title="Ranva by Rainy-ийн тухай"
           >
-            C
+            R
           </button>
         </div>
       </nav>
@@ -746,7 +748,7 @@ export function Dashboard() {
                 <DropdownMenuItem className="gap-2" onClick={() => setHelpOpen(true)}>
                   <CircleHelp size={14} /> Тусламж ба товчлуурын хослол
                 </DropdownMenuItem>
-                <DropdownMenuItem className="gap-2" onClick={goLanding}>
+                <DropdownMenuItem className="gap-2" onClick={() => setAboutOpen(true)}>
                   <Info size={14} /> Ranva by Rainy-ийн тухай
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" asChild>
@@ -1286,6 +1288,7 @@ export function Dashboard() {
       </button>
 
       {/* ── Help & shortcuts modal ── */}
+      <RanvaAbout open={aboutOpen} onOpenChange={setAboutOpen} />
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
         <DialogContent className="rounded-[28px] sm:max-w-md bg-[#16181D] border-white/10 text-white">
           <DialogHeader>

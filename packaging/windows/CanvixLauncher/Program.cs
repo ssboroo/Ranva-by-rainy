@@ -66,7 +66,7 @@ internal sealed class MainForm : Form
     {
         Text = "Ranva by Rainy";
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(620, 265);
+        ClientSize = new Size(710, 290);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
 
@@ -90,7 +90,9 @@ internal sealed class MainForm : Form
             FlowDirection = FlowDirection.LeftToRight,
             Dock = DockStyle.Fill,
         };
-        buttons.Controls.AddRange([_startButton, _stopButton, _checkButton, _openButton]);
+        var aboutButton = new Button { Text = "Тухай", AutoSize = true };
+        aboutButton.Click += (_, _) => MessageBox.Show(this, "Ranva by Rainy\n\nИмэйл: business@rainy.studio\nTelegram: @boroobro\nУтас: 90220101\n\n© 2026 ssboroo · MIT", "Ranva by Rainy-ийн тухай", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        buttons.Controls.AddRange([_startButton, _stopButton, _checkButton, _openButton, aboutButton]);
 
         var layout = new TableLayoutPanel
         {

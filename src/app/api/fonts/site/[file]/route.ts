@@ -1,3 +1,4 @@
+import { RANVA_FONTS } from '@/lib/fonts/ranva'
 import { NextRequest, NextResponse } from 'next/server'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -21,7 +22,8 @@ const MIME_BY_EXT: Record<string, string> = {
 
 async function __canvix_get(_req: NextRequest, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params
-  const dir = process.env.CANVIX_CUSTOM_FONTS
+  const bundled = RANVA_FONTS.some(font => Object.values(font.weights).includes(file))
+  const dir = bundled ? path.join(process.cwd(), 'public', 'ranva-fonts') : process.env.CANVIX_CUSTOM_FONTS
   if (!dir || !dir.trim()) return NextResponse.json({ error: 'not configured' }, { status: 404 })
   if (!/^[A-Za-z0-9._-]+$/.test(file) || file.includes('..')) {
     return NextResponse.json({ error: 'invalid file name' }, { status: 400 })

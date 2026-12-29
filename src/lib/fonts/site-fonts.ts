@@ -23,6 +23,7 @@
 
 import { readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
+import { RANVA_FONTS } from './ranva'
 
 export interface SiteFont {
   family: string
@@ -93,6 +94,11 @@ function parseManifest(json: unknown, source: string): SiteFont[] {
 /** the site font registry (empty array when CANVIX_CUSTOM_FONTS is
  *  unset or unreadable — the app behaves exactly as before) */
 export async function getSiteFonts(): Promise<SiteFont[]> {
+  const custom = await operatorFonts()
+  return [...RANVA_FONTS, ...custom.filter(font => !RANVA_FONTS.some(b => b.family === font.family))]
+}
+
+async function operatorFonts(): Promise<SiteFont[]> {
   const dir = customFontsDir()
   if (!dir) return []
   try {

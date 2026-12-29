@@ -19,7 +19,8 @@ import { MagicLayersDialog } from './MagicLayersDialog'
 import { PresenceAvatars } from './PresenceAvatars'
 import { useCommentsStore } from '@/lib/comments-store'
 import { markAllCommentsRead } from '@/hooks/use-comments'
-import { ContextToolbar } from './PropertiesBar'
+import { RanvaAbout } from '@/components/RanvaAbout'
+import { LogoMark } from '@/components/logo'
 
 /** Canva-2026 editor topbar: 56px cyan→purple gradient, white text, File/Resize/Editing left, Preview/Share right. */
 export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; onShortcuts: () => void }) {
@@ -42,7 +43,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
   const setTool = useEditorStore((s) => s.setTool)
   const setPreviewOpen = useEditorStore((s) => s.setPreviewOpen)
   const setPanel = useEditorStore((s) => s.setPanel)
-  const selectedIds = useEditorStore((s) => s.selectedIds)
+  const [aboutOpen, setAboutOpen] = useState(false)
   const showRulers = useEditorStore((s) => s.showRulers)
   const toggleRulers = useEditorStore((s) => s.toggleRulers)
   const commentsOpen = useEditorStore((s) => s.commentsOpen)
@@ -60,21 +61,20 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
   const [saveTplOpen, setSaveTplOpen] = useState(false)
   const [magicLayersOpen, setMagicLayersOpen] = useState(false)
 
-  const item = 'h-10 px-3 rounded-xl text-white/95 hover:bg-white/15 transition-colors text-sm font-semibold flex items-center gap-1.5 select-none'
+  const item = 'h-10 px-2 shrink-0 rounded-xl text-white/95 hover:bg-white/15 transition-colors text-sm font-semibold flex items-center gap-1.5 select-none'
 
   // v0.11.6 (F3): one derivation drives the label — the top bar and the
   // Tools panel can no longer disagree about the canvas mode
   const mode = interactionMode(editingMode, tool)
 
-  // canva behaviour: an element selection replaces the topbar middle section with the context toolbar
-  const hasSelection = selectedIds.length > 0
 
   return (
-    <header className="h-14 cv-topbar-gradient flex items-center gap-1 px-2 sm:px-3 z-40 shrink-0 shadow-[0_1px_0_rgba(0,0,0,0.15)]">
+    <header style={{background:'linear-gradient(105deg,#00bdd4,#2456e8 49%,#7916db)'}} className="h-14 flex items-center gap-1 overflow-x-auto px-2 sm:px-3 z-40 shrink-0 shadow-[0_1px_0_rgba(0,0,0,0.15)]">
       <Button variant="ghost" size="icon" className="rounded-full text-white hover:bg-white/15 hover:text-white shrink-0" onClick={goDashboard} aria-label="Нүүр рүү буцах" title="Нүүр">
-        <Home size={19} />
+        <LogoMark size={32} />
       </Button>
 
+      <button onClick={() => setAboutOpen(true)} className="hidden xl:flex flex-col items-start font-bold leading-none text-white text-lg pr-4 border-r border-white/30">Ranva<span className="text-xs font-medium">by Rainy</span></button>
       {/* v0.31.4 (issue #126): the save state is a STATUS REGION in the
           shared toolbar — it used to sit inside the design-name branch,
           so selecting a layer swapped in the context toolbar and hid the
@@ -82,7 +82,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       <span
         aria-live="polite"
         data-testid="save-status"
-        className="hidden md:inline-flex items-center gap-1 text-xs text-white/85 shrink-0"
+        className="hidden 2xl:inline-flex items-center gap-1 text-xs text-white/85 shrink-0"
       >
         {saving ? (
           <>
@@ -99,14 +99,6 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         ) : null}
       </span>
 
-      {hasSelection ? (
-        /* context toolbar occupies the middle (desktop only; mobile gets
-           the bottom-sheet properties — v0.35) */
-        <div className="hidden md:flex flex-1 min-w-0 overflow-hidden">
-          <ContextToolbar />
-        </div>
-      ) : (
-        <>
       {/* File menu */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -149,6 +141,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           <DropdownMenuItem className="gap-2" onClick={onShortcuts}>
             Товчлуурын хослолууд
           </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setAboutOpen(true)}>Ranva by Rainy-ийн тухай</DropdownMenuItem>
           <DropdownMenuItem className="gap-2" asChild>
             <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer">
               <Github size={15} /> GitHub дахь эх код
@@ -158,12 +151,12 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       </DropdownMenu>
 
       {/* Magic Layers */}
-      <button className={cn(item, 'hidden sm:flex')} onClick={() => setMagicLayersOpen(true)} aria-label="Ухаалаг давхарга">
+      <button className={cn(item, 'hidden min-[1800px]:flex')} onClick={() => setMagicLayersOpen(true)} aria-label="Ухаалаг давхарга">
         <Wand2 size={13} className="text-white/80" /> Ухаалаг давхарга
       </button>
 
       {/* Magic Resize */}
-      <button className={cn(item, 'hidden md:flex')} onClick={() => setResizeOpen(true)} aria-label="Ухаалгаар хэмжээг өөрчлөх">
+      <button className={cn(item, 'hidden min-[1800px]:flex')} onClick={() => setResizeOpen(true)} aria-label="Ухаалгаар хэмжээг өөрчлөх">
         Ухаалгаар хэмжээг өөрчлөх
       </button>
 
@@ -172,7 +165,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           drawing directly, where previously only the Tools panel could */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className={item} aria-label="Засварлах горим">
+          <button className={cn(item, 'hidden sm:flex')} aria-label="Засварлах горим">
             {mode === 'viewing' ? <Eye size={13} className="text-white/80" /> : mode === 'draw' ? <Brush size={13} className="text-white/80" /> : <MousePointer2 size={13} className="text-white/80" />}
             {mode === 'viewing' ? 'Харах' : mode === 'draw' ? 'Зурах' : 'Засах'} <ChevronDown size={12} className="opacity-70" />
           </button>
@@ -190,23 +183,19 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* title — the save state lives in the shared status region
-          above (issue #126); this branch only renders when nothing
-          is selected */}
-      <div className="flex items-center gap-2 min-w-0 ml-1">
+
+      <div className="hidden sm:flex flex-1 justify-center items-center gap-2 min-w-0 ml-1">
         <input
           value={name}
           onChange={(e) => rename(e.target.value)}
           onBlur={() => void onSave()}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="text-sm font-semibold bg-transparent text-white outline-none rounded-lg px-2 py-1.5 hover:bg-white/15 focus:bg-white/20 min-w-0 w-32 sm:w-48 truncate placeholder:text-white/60"
+          className="text-sm font-semibold bg-transparent text-white outline-none rounded-lg px-2 py-1.5 hover:bg-white/15 focus:bg-white/20 min-w-0 w-full max-w-60 text-center truncate placeholder:text-white/60"
           aria-label="Дизайны нэр"
           maxLength={80}
           placeholder="Нэргүй дизайн"
         />
       </div>
-      </>
-      )}
 
       <div className="ml-auto flex items-center gap-0.5 sm:gap-1 shrink-0">
         {/* v0.5: collaborators + connection status */}
@@ -226,10 +215,10 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           )}
         </Button>
         <button className={cn(item, 'hidden sm:flex')} onClick={toggleAnimate} aria-label="Хөдөлгөөн оруулах">
-          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> Хөдөлгөөн оруулах
+          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> <span className="hidden min-[1700px]:inline">Хөдөлгөөн оруулах</span>
         </button>
         <button className={cn(item, 'hidden sm:flex')} onClick={() => setPreviewOpen(true)} aria-label="Урьдчилан харах">
-          <Play size={14} /> Урьдчилан харах
+          <Play size={14} /> <span className="hidden min-[1700px]:inline">Урьдчилан харах</span>
         </button>
         {/* v0.18 (Wave 3): present with speaker notes */}
         <button
@@ -239,7 +228,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           title="Илтгэгчийн тэмдэглэлтэй үзүүлэх"
           data-testid="present-notes-button"
         >
-          <Presentation size={14} /> Үзүүлэх
+          <Presentation size={14} /> <span className="hidden xl:inline">Үзүүлэх</span>
         </button>
         <Button size="sm" className="btn-cv-white h-10 px-4 sm:px-5 gap-1.5 font-semibold" onClick={() => setShareOpen(true)}>
           <Share2 size={15} /> <span className="hidden sm:inline">Хуваалцах</span>
@@ -249,6 +238,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         </Button>
       </div>
 
+      <RanvaAbout open={aboutOpen} onOpenChange={setAboutOpen} />
       <ExportDialog open={exportOpen} onOpenChange={setExportOpen} />
       <ResizeDialog open={resizeOpen} onOpenChange={setResizeOpen} />
       <ShareDialog open={shareOpen} onOpenChange={setShareOpen} />

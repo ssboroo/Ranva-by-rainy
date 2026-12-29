@@ -10,6 +10,8 @@ const PRESETS = [300, 200, 125, 100, 75, 50, 25, 10]
 
 /** canva-style zoom bar: −  [percent ▾]  +  fit — dropdown = 128px listbox, 40px items */
 export function ZoomControls() {
+  const pageIndex = useEditorStore((s) => s.currentPage)
+  const pageCount = useEditorStore((s) => s.pages.length)
   const zoom = useEditorStore((s) => s.zoom)
   const zoomIn = useEditorStore((s) => s.zoomIn)
   const zoomOut = useEditorStore((s) => s.zoomOut)
@@ -46,7 +48,9 @@ export function ZoomControls() {
   }
 
   return (
-    <div className="absolute bottom-3 right-3 z-30 flex items-center gap-0.5 rounded-xl bg-[#1D1F26]/95 backdrop-blur border border-white/10 shadow-xl shadow-black/40 px-1 py-1">
+    <div className="absolute bottom-1 right-3 z-30 flex items-center gap-0.5 rounded-xl bg-[#1D1F26]/95 backdrop-blur border border-white/10 shadow-xl shadow-black/40 px-1 py-1">
+      <span className="px-2 text-xs text-white/80 tabular-nums">{pageIndex + 1} / {pageCount}</span>
+      <input className="hidden lg:block w-28 accent-violet-500" aria-label="Харагдах хэмжээ" type="range" min={10} max={300} value={Math.round(zoom * 100)} onChange={e => setZoom(Number(e.target.value) / 100)} />
       <button className="h-10 w-10 rounded-xl flex items-center justify-center text-white/75 hover:bg-white/10 hover:text-white" onClick={zoomOut} aria-label="Жижигрүүлэх" title="Жижигрүүлэх">
         <ZoomOut size={16} />
       </button>

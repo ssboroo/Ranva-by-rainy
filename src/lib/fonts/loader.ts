@@ -70,6 +70,7 @@ export function subscribeFontsLoaded(onLoaded: () => void): () => void {
  */
 export function ensureFontLoaded(family: string): void {
   if (typeof document === 'undefined') return
+  if (family?.startsWith('MN ')) { void loadSiteFonts(); return }
   if (!family || PRELOADED_FONTS.has(family) || injected.has(family)) return
   // only load catalog families through the Google path — custom uploads
   // register via registerCustomFont instead
@@ -197,7 +198,13 @@ async function registerSiteWeight(family: string, weight: string, file: string):
  * clear their slot so a later call can retry. Empty array when the
  * deployment registers no site fonts (or on SSR).
  */
-export async function loadSiteFonts(): Promise<SiteFontFace[]> {
+let siteLoad: Promise<SiteFontFace[]> | undefined
+export function loadSiteFonts(): Promise<SiteFontFace[]> {
+  if (!siteLoad) siteLoad = registerSiteFonts().finally(() => { siteLoad = undefined })
+  return siteLoad
+}
+
+async function registerSiteFonts(): Promise<SiteFontFace[]> {
   if (typeof window === 'undefined') return []
   if (siteList) return siteList
   try {

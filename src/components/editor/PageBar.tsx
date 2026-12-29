@@ -53,7 +53,7 @@ export function PageBar() {
   }
 
   return (
-    <div className="absolute bottom-3 left-3 z-30 flex items-end gap-2 max-w-[calc(100%-130px)]">
+    <div className="absolute top-1.5 left-3 right-3 z-30 flex items-end gap-2">
       <div className="flex items-end gap-1.5 overflow-x-auto cv-scroll pb-1">
         {pages.map((p, i) => {
           // v0.18 (Wave 3): thumbnails honour per-page sizes
@@ -178,7 +178,7 @@ export function PageBar() {
         {resizeOpen && sizeDraft && page && (
           <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
-              Хуудас {currentPage + 1} size
+              {currentPage + 1} дугаар хуудасны хэмжээ
             </div>
             <div className="flex items-center gap-2 mb-2">
               <label className="flex items-center gap-1.5 flex-1">

@@ -43,8 +43,8 @@ export function LeftRail({ vertical = true }: { vertical?: boolean }) {
   return (
     <nav
       className={cn(
-        'bg-[#1D1F26] shrink-0 z-30 border-r border-white/[0.06]',
-        vertical ? 'w-[72px] flex flex-col items-center pt-1 gap-0.5' : 'flex items-center justify-around px-2 h-14 overflow-x-auto cv-scroll-dark'
+        'bg-[#0c0d13] shrink-0 z-30 border-r border-white/[0.06]',
+        vertical ? 'w-[88px] flex flex-col items-center py-2 gap-1 overflow-y-auto cv-scroll-dark' : 'flex items-center justify-around px-2 h-14 overflow-x-auto cv-scroll-dark'
       )}
       aria-label="Засварлах хэрэгслүүд"
     >
@@ -56,14 +56,14 @@ export function LeftRail({ vertical = true }: { vertical?: boolean }) {
               onClick={() => setPanel(p.id)}
               className={cn(
                 'flex flex-col items-center justify-center gap-1 transition-colors text-white/60 hover:text-white',
-                vertical ? 'w-[72px] h-[72px] rounded-2xl' : 'w-16 h-11 shrink-0 rounded-xl',
-                active && 'bg-[#2A2C35] text-white'
+                vertical ? 'w-[76px] h-[76px] shrink-0 rounded-xl' : 'w-16 h-11 shrink-0 rounded-xl',
+                active && 'bg-[#6339df] text-white'
               )}
               aria-label={p.label}
               aria-pressed={active}
             >
               <p.icon size={22} strokeWidth={active ? 2.2 : 1.9} />
-              <span className="text-[10px] font-medium leading-none">{p.label}</span>
+              <span className="text-[10px] md:text-[11px] font-medium leading-tight">{p.label}</span>
             </button>
           </Tip>
         )

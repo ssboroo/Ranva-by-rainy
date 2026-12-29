@@ -36,9 +36,9 @@ function addCentered(el: AnyElement) {
 
 export function addText(preset: 'heading' | 'subheading' | 'body') {
   const configs = {
-    heading: { text: 'Гарчиг нэмэх', fontSize: 96, bold: true, fontFamily: 'Montserrat' },
-    subheading: { text: 'Дэд гарчиг нэмэх', fontSize: 56, bold: true, fontFamily: 'Poppins' },
-    body: { text: 'Энд үндсэн текстээ бичнэ үү', fontSize: 32, fontFamily: 'Poppins' },
+    heading: { text: 'Гарчиг нэмэх', fontSize: 96, bold: true, fontFamily: 'MN Montserrat' },
+    subheading: { text: 'Дэд гарчиг нэмэх', fontSize: 56, bold: true, fontFamily: 'MN Manrope' },
+    body: { text: 'Энд үндсэн текстээ бичнэ үү', fontSize: 32, fontFamily: 'MN PT Sans' },
   } as const
   const c = configs[preset]
   addCentered(

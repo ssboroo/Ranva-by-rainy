@@ -27,7 +27,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
 
   const cats = useMemo(
     () =>
-      ['All', ...(site.length ? ['site'] : []), ...(custom.length ? ['custom'] : []), 'sans', 'serif', 'display', 'handwriting', 'mono'],
+      ['All', 'mn', ...(site.some(f => !f.family.startsWith('MN ')) ? ['site'] : []), ...(custom.length ? ['custom'] : []), 'sans', 'serif', 'display', 'handwriting', 'mono'],
     [site.length, custom.length],
   )
 
@@ -41,7 +41,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
     [custom]
   )
   const siteEntries = useMemo(
-    () => site.map((f) => ({ family: f.family, label: f.family, weights: Object.keys(f.weights).join(','), category: 'site' as const })),
+    () => site.map((f) => ({ family: f.family, label: f.family.replace(/^MN /, ''), weights: Object.keys(f.weights).join(','), category: f.family.startsWith('MN ') ? 'mn' as const : 'site' as const })),
     [site]
   )
   const allFonts = useMemo(() => [...siteEntries, ...customEntries, ...FONTS], [siteEntries, customEntries])
@@ -51,7 +51,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
       allFonts.filter(
         (f) =>
           (cat === 'All' || f.category === cat) &&
-          f.label.toLowerCase().includes(query.toLowerCase())
+          (f.label.toLowerCase().includes(query.toLowerCase()) || (f.category === 'mn' && ['мн','монгол','mn'].includes(query.trim().toLowerCase())))
       ),
     [query, cat, allFonts]
   )
@@ -150,7 +150,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-                  placeholder="369 үсгийн хэвээс хайх…"
+                  placeholder="Үсгийн хэв хайх…"
                   aria-label="Үсгийн хэв хайх"
                 />
                 <SlidersHorizontal size={13} className="text-white/40 shrink-0" />
@@ -166,7 +166,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                       cat === c ? 'bg-white/[0.16] text-white border-white/25' : 'bg-transparent text-white/60 border-white/12 hover:text-white'
                     )}
                   >
-                    {c}
+                    {({ All:'Бүгд', mn:'Монгол', site:'Сервер', custom:'Минийх',sans:'Сэртэнгүй',serif:'Сэртэнтэй',display:'Гарчиг',handwriting:'Гар бичмэл',mono:'Ижил өргөн' } as Record<string,string>)[c] ?? c}
                   </button>
                 ))}
               </div>
@@ -179,7 +179,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                 const customFont = isCustom ? custom.find((c) => c.family === f.family) : null
                 return (
                   <div
-                    key={f.family}
+                    key={f.category + ':' + f.family}
                     className={cn(
                       'group w-full flex items-center gap-2.5 px-3 h-[38px] text-left hover:bg-white/[0.07]',
                       value === f.family && 'bg-white/[0.09]'
@@ -193,8 +193,8 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                       className="flex items-center gap-2.5 flex-1 min-w-0 h-full"
                     >
                       <Star size={12} className={cn('shrink-0', value === f.family ? 'text-[#FFD166]' : 'text-white/20')} />
-                      <span className="text-[12px] text-white/85 truncate w-[86px] shrink-0" style={{ fontFamily: 'Inter' }}>{f.label}</span>
-                      <span className="text-[17px] text-white truncate flex-1" style={{ fontFamily: f.family }}>АаБбӨөҮү 123</span>
+                      <span className="text-[12px] text-white/85 truncate w-[105px] shrink-0" style={{ fontFamily: 'Inter' }}>{f.label}</span>
+                      <span className="text-[17px] text-white truncate flex-1" style={{ fontFamily: f.family }}>{f.family === 'MN Noto Sans Mongolian' ? 'ᠮᠣᠩᠭᠣᠯ' : 'Өглөөний үүл'}</span>
                     </button>
                     {customFont && (
                       <button

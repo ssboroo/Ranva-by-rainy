@@ -667,10 +667,17 @@ export default function Editor() {
         )}
 
         {/* canvas workspace */}
-        <main className="flex-1 relative min-w-0 min-h-0" aria-label="Зургийн талбар">
-          <CanvasStage />
-          <PageBar />
-          <ZoomControls />
+        <main className="flex flex-col flex-1 relative min-w-0 min-h-0 bg-[#0c0e14]" aria-label="Зургийн талбар">
+          {!isMobile && selectedIds.length > 0 && (
+            <div className="shrink-0 mx-auto my-2 max-w-[96%] flex items-center px-2 py-1.5 rounded-xl bg-[#20232f] text-white border border-white/10 shadow-lg z-40">
+              <ContextToolbar />
+            </div>
+          )}
+          <div className="flex-1 relative min-h-0 min-w-0"><CanvasStage /></div>
+          <div className="relative shrink-0 h-[122px] border-t border-white/10 bg-[#101118]">
+            <PageBar />
+            <ZoomControls />
+          </div>
           {/* plugin renderers for elements on the canvas (hidden iframes) */}
           <PluginServiceLayer />
         </main>

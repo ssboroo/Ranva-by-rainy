@@ -495,6 +495,11 @@ export function Landing() {
             <Logo size={24} />
             <span className="text-sm text-muted-foreground">
               © 2026 ssboroo · Ranva by Rainy · MIT лиценз
+              <span className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm">
+                <a href="mailto:business@rainy.studio">business@rainy.studio</a>
+                <a href="https://t.me/boroobro" target="_blank" rel="noreferrer">@boroobro</a>
+                <a href="tel:+97690220101">90220101</a>
+              </span>
             </span>
           </div>
           <div className="flex items-center gap-5 text-sm text-muted-foreground">
