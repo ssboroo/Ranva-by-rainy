@@ -1,6 +1,6 @@
 {
   "productName": "Ranva by Rainy Desktop",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "identifier": "studio.rainy.ranva",
   "build": {
     "frontendDist": "../dist"
@@ -31,14 +31,12 @@
   },
   "bundle": {
     "active": true,
-    "targets": [
-      "msi",
-      "nsis"
-    ],
+    "targets": "all",
     "publisher": "Rainy Studio",
     "icon": [
       "icons/icon.ico",
-      "icons/icon.png"
+      "icons/icon.png",
+      "icons/icon.icns"
     ],
     "windows": {
       "webviewInstallMode": {
@@ -46,8 +44,18 @@
         "silent": true
       },
       "nsis": {
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "icons/header.bmp",
+        "sidebarImage": "icons/side.bmp"
+      },
+      "wix": {
+        "bannerPath": "icons/banner.bmp",
+        "dialogImagePath": "icons/dialog.bmp"
       }
+    },
+    "macOS": {
+      "minimumSystemVersion": "14.0"
     }
   }
 }

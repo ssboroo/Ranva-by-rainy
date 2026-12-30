@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "ranva-desktop",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "devDependencies": {
     "@tauri-apps/cli": "^2.8.0",
     "esbuild": "^0.25.0"
