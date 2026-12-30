@@ -449,7 +449,7 @@ internal sealed class MainForm : Form
     {
         try
         {
-            using var response = await Http.GetAsync($"http://127.0.0.1:{AppPort}/api/health");
+            using var response = await Http.GetAsync($"http://127.0.0.1:{AppPort}/api/health?v=2");
             if (!response.IsSuccessStatusCode) return false;
             using var payload = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
             var root = payload.RootElement;
