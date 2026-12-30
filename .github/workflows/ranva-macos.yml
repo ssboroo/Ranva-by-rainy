@@ -1,0 +1,60 @@
+name: Ranva Mac universal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/ranva-macos.yml']
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+          cache-on-failure: true
+      - name: Build universal app
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix desktop --no-audit --no-fund
+          node desktop/build.mjs
+          cd desktop
+          npx tauri icon ../public/ranva.svg
+          npx tauri build --target universal-apple-darwin --bundles app
+      - name: Verify application and DMG
+        timeout-minutes: 5
+        run: |
+          mkdir package
+          cp -R desktop/src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app package/
+          app="package/Ranva by Rainy Desktop.app"
+          bin="$app/Contents/MacOS/ranva"
+          lipo "$bin" -verify_arch arm64 x86_64
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          ln -s /Applications package/Applications
+          hdiutil create -volname "Ranva by Rainy" -srcfolder package -format UDZO Ranva-Universal.dmg
+          hdiutil verify Ranva-Universal.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ranva-macOS-Universal
+          path: Ranva-Universal.dmg
+      - name: Check editor on macOS
+        timeout-minutes: 4
+        run: |
+          bin="package/Ranva by Rainy Desktop.app/Contents/MacOS/ranva"
+          "$bin" --verify-editor &
+          pid=$!
+          wait "$pid"
+          report="$HOME/Library/Application Support/studio.rainy.ranva/test.json"
+          cat "$report"
+          jq -e .ok "$report"
