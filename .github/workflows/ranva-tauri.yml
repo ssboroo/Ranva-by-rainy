@@ -41,7 +41,13 @@ jobs:
         shell: pwsh
         run: |
           $path = Join-Path $env:LOCALAPPDATA 'studio.rainy.ranva\test.json'
-          $app = Start-Process 'desktop\src-tauri\target\release\ranva.exe' -ArgumentList '--verify-editor' -PassThru
+          $msi = (Get-ChildItem desktop/src-tauri/target/release/bundle/msi/*.msi | Select-Object -First 1).FullName
+          $process = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
+          if ($process.ExitCode -notin 0,3010) { throw "Install failed: $($process.ExitCode)" }
+          $exe = Get-ChildItem "$env:ProgramFiles\Ranva by Rainy Desktop" -Filter '*.exe' -Recurse | Where-Object { $_.Name -notmatch 'uninstall|bootstrap' } | Select-Object -First 1
+          if (!$exe) { throw 'Ranva executable missing after MSI install' }
+          Write-Host "Installed $($exe.FullName)"
+          $app = Start-Process $exe.FullName -ArgumentList '--verify-editor' -PassThru
           if (!$app.WaitForExit(150000)) { throw 'Editor verification timeout' }
           $report = Get-Content $path -Raw
           Write-Host $report

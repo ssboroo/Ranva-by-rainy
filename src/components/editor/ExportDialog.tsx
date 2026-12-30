@@ -627,7 +627,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             <label className="flex items-center justify-between rounded-xl border border-black/10 px-4 py-3 cursor-pointer">
               <span className="text-sm font-medium">
                 {format === 'pdf' || format === 'pptx' ? 'Бүх хуудас оруулах' : 'Бүх хуудсыг татах'}
-                <span className="block text-[11px] text-muted-foreground font-normal">{format === 'pdf' || format === 'pptx' ? `${pages.length} pages in one ${format.toUpperCase()} file` : `${pages.length} files, one per page`}</span>
+                <span className="block text-[11px] text-muted-foreground font-normal">{format === 'pdf' || format === 'pptx' ? `${pages.length} хуудас нэг ${format.toUpperCase()} файлд` : `${pages.length} хуудас тусдаа файлд`}</span>
               </span>
               <input type="checkbox" checked={allPages} onChange={(e) => setAllPages(e.target.checked)} className="accent-[#00C4CC] h-4 w-4" />
             </label>
@@ -647,7 +647,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </Button>
           <Button className="btn-brand-gradient gap-2 px-6" onClick={run} disabled={busy || (format === 'gif' && gifError !== null)}>
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
-            {busy ? 'Экспортолж байна…' : format === 'gif' ? 'GIF татах' : `Download ${pageCount} ${format.toUpperCase()}`}
+            {busy ? 'Экспортолж байна…' : format === 'gif' ? 'GIF татах' : `${pageCount} ${format.toUpperCase()} татах`}
           </Button>
         </DialogFooter>
       </DialogContent>

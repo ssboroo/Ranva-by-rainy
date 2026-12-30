@@ -1,4 +1,5 @@
 'use client'
+import { desktop } from '@/lib/platform'
 
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
@@ -25,12 +26,12 @@ export function AppsPanel() {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-2.5">
-            {CANVIX_APPS.map((app) => (
+            {CANVIX_APPS.filter(a=>!desktop || a.id!=='ai').map((app) => (
               <AppCard key={app.id} app={app} onOpen={() => setOpen(app)} />
             ))}
             
           </div>
-          <InstalledApps />
+          {!desktop && <InstalledApps />}
         </>
       )}
     </PanelShell>
@@ -51,7 +52,7 @@ function AppCard({ app, onOpen }: { app: CanvixApp; onOpen: () => void }) {
     <div
       role="button"
       tabIndex={0}
-      aria-label={`Open ${app.name} app`}
+      aria-label={`${app.name} нээх`}
       onClick={handleClick}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

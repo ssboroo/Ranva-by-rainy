@@ -8,7 +8,7 @@ fn err(e:impl std::fmt::Display)->String { e.to_string() }
 
 #[tauri::command]
 fn data(state:State<Local>, bucket:String, action:String, id:String, body:String)->Result<String,String> {
-    if !matches!(bucket.as_str(),"design"|"template"|"library"|"test") { return Err("Unknown collection".into()) }
+    if !matches!(bucket.as_str(),"design"|"template"|"library"|"brand"|"test") { return Err("Unknown collection".into()) }
     let db=state.db.lock().map_err(err)?;
     match action.as_str() {
         "list" => {

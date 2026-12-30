@@ -134,7 +134,15 @@ async function local(url,opts){
     }
     return json({id})
   }
-  if(path==='/api/brand' && method==='GET')return json({kits:[]})
+  if(path==='/api/brand-kits'){
+    if(method==='GET') return json({kits:await db('brand','list')})
+    const id=method==='POST'?crypto.randomUUID():url.searchParams.get('id')
+    if(!id)return json({error:'Багцын дугаар алга.'},400)
+    if(method==='DELETE')return json(await db('brand','remove',id))
+    const doc={...input,id,updatedAt:now()}
+    await db('brand','put',id,doc)
+    return json(doc,method==='POST'?201:200)
+  }
   if(path.endsWith('/available'))return json({available:false})
   if(path.endsWith('/capabilities'))return json({available:false,features:{}})
   return json({error:'Энэ үйлдэл онлайн үйлчилгээ шаарддаг.'},503)

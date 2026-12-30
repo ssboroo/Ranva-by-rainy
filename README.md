@@ -1,5 +1,9 @@
 # Ranva by Rainy
 
+**Windows-д зориулсан [Rust + Tauri хувилбар](desktop/README.md)** · [Суулгацууд](https://github.com/ssboroo/Ranva-by-rainy/actions/workflows/ranva-tauri.yml)
+
+## Вэб хувилбар
+
 Монгол хэлээр постер, танилцуулга, сошиал нийтлэл, лого бүтээх нээлттэй эхийн график засварлагч. Next.js, React, TypeScript болон PostgreSQL ашигладаг.
 
 ## Компьютер дээр ажиллуулах

@@ -24,7 +24,23 @@ export async function verify(){
   await waitFor(()=>document.querySelector('main canvas')&&useEditorStore.getState().pages[0].elements.length,'reopen')
   const exp=await waitFor(()=>document.querySelector('button[aria-label="Татах"]'),'export')
   exp.click()
-  await waitFor(()=>document.querySelector('[role=dialog]'),'export dialog')
+  await waitFor(()=>document.querySelector('[role=dialog]'),'export dialog','PNG bytes','29 local fonts','brand kit')
+  const download=await waitFor(()=>[...document.querySelectorAll('[role=dialog] button')].find(b=>b.innerText.includes('PNG татах')),'PNG')
+  let url=''
+  const click=HTMLAnchorElement.prototype.click
+  HTMLAnchorElement.prototype.click=function(){if(this.download) url=this.href;else click.call(this)}
+  try{
+    download.click()
+    await waitFor(()=>url.startsWith('data:image/png;base64,iVBORw0KGgo')&&url.length>1024,'PNG encoder')
+  } finally { HTMLAnchorElement.prototype.click=click }
+  const {fonts}=await (await fetch('/api/fonts/site')).json()
+  if(fonts.length!==29)throw Error('Missing fonts')
+  for(const f of fonts){
+    const r=await fetch('/api/fonts/site/'+f.weights[400])
+    if(!r.ok || (await r.arrayBuffer()).byteLength<10000)throw Error(f.family)
+  }
+  const brand=await (await fetch('/api/brand-kits',{method:'POST',body:JSON.stringify({name:'Тест'})})).json()
+  if(!(await db('brand','get',brand.id))?.name)throw Error('Brand')
   report={ok:true,checks:['canvas','Mongolian text','SQLite','reopen','export dialog']}
  }catch(e){report={ok:false,error:String(e)}}
  await invoke('result',{report:JSON.stringify(report)})
