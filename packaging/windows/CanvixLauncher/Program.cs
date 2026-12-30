@@ -113,7 +113,7 @@ internal sealed class MainForm : Form
         layout.Controls.Add(_progress, 0, 4);
         Controls.Add(layout);
 
-        Load += async (_, _) => await OnLoadedAsync();
+        Shown += async (_, _) => await OnLoadedAsync();
     }
 
     private async Task OnLoadedAsync()
@@ -121,7 +121,7 @@ internal sealed class MainForm : Form
         try
         {
             EnsureEnvironmentFile();
-            await CheckForUpdateAsync(true);
+            await StartCanvixAsync();
         }
         catch (Exception ex)
         {
@@ -156,10 +156,17 @@ internal sealed class MainForm : Form
             SetStatus($"{phase} ({elapsed.Elapsed:mm\\:ss})");
             await StartApplicationAsync();
             SetStatus($"Ranva by Rainy ажиллаж байна http://127.0.0.1:{AppPort} ({elapsed.Elapsed:mm\\:ss})");
-            OpenUrl($"http://127.0.0.1:{AppPort}");
+            if (!Environment.GetCommandLineArgs().Contains("--no-browser"))
+                OpenUrl($"http://127.0.0.1:{AppPort}");
         }
         catch (Exception ex)
         {
+            try
+            {
+                var safeMessage = ex.Message.Replace(GetEnvironmentValue("POSTGRES_PASSWORD", "") is { Length: > 0 } secret ? secret : "__none__", "***");
+                File.WriteAllText(Path.Combine(_dataDirectory, "startup-error.log"), $"{DateTime.Now:u} {phase} {safeMessage}");
+            }
+            catch (Exception) { /* A log failure must not hide the startup error. */ }
             SetStatus($"Эхлүүлж чадсангүй. Зарцуулсан хугацаа {elapsed.Elapsed:mm\\:ss}: {ex.Message}");
         }
         finally
@@ -204,6 +211,7 @@ internal sealed class MainForm : Form
                 githubError = ex.Message;
             }
 
+            if (githubError != null) { SetStatus("Шинэ хувилбарын мэдээлэл одоогоор алга."); return; }
             var rows = BuildUpdateRows(release, githubError);
             var dialogMessage = rows.Any(update => update.CanUpdate)
                 ? "Шинэ хувилбарыг татаж суулгах уу?"
@@ -582,7 +590,7 @@ internal sealed class MainForm : Form
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("RanvaByRainyLauncher/0.23.2");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("RanvaByRainyLauncher/0.36.5");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return client;
     }
@@ -590,7 +598,7 @@ internal sealed class MainForm : Form
     private static Version GetCurrentVersion()
     {
         var version = Assembly.GetEntryAssembly()?.GetName().Version;
-        return version is null ? new Version(0, 23, 2) : new Version(version.Major, version.Minor, Math.Max(version.Build, 0));
+        return version is null ? new Version(0, 36, 5) : new Version(version.Major, version.Minor, Math.Max(version.Build, 0));
     }
 
     private static void OpenUrl(string url)
