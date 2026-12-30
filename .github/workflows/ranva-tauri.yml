@@ -101,19 +101,23 @@ jobs:
           cp -R desktop/src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app package/
           app="package/Ranva by Rainy Desktop.app"
           bin="$app/Contents/MacOS/ranva"
-          lipo -verify_arch arm64 x86_64 "$bin"
+          lipo "$bin" -verify_arch arm64 x86_64
           codesign --force --deep --sign - "$app"
           codesign --verify --deep --strict "$app"
           ln -s /Applications package/Applications
           hdiutil create -volname "Ranva by Rainy" -srcfolder package -format UDZO Ranva-Universal.dmg
           hdiutil verify Ranva-Universal.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ranva-macOS-Universal
+          path: Ranva-Universal.dmg
+      - name: Check editor on macOS
+        timeout-minutes: 4
+        run: |
+          bin="package/Ranva by Rainy Desktop.app/Contents/MacOS/ranva"
           "$bin" --verify-editor &
           pid=$!
           wait "$pid"
           report="$HOME/Library/Application Support/studio.rainy.ranva/test.json"
           cat "$report"
           jq -e .ok "$report"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Ranva-macOS-Universal
-          path: Ranva-Universal.dmg
