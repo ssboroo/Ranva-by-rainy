@@ -149,7 +149,7 @@ async function local(url,opts){
 }
 window.fetch=async (arg,opts={})=>{
   const url=new URL(arg instanceof Request ? arg.url : String(arg),location.href)
-  if(url.origin===location.origin && url.pathname.startsWith('/api/')){
+  if(url.protocol===location.protocol && url.host===location.host && url.pathname.startsWith('/api/')){
     try{return await local(url,opts)}catch(e){console.error(e);return json({error:String(e)},500)}
   }
   return nativeFetch(arg,opts)

@@ -1,6 +1,10 @@
-# Ranva by Rainy Desktop 0.37.0
+# Ranva by Rainy Desktop 0.38.1
 
-Windows x64 дээр ажиллах Rust, Tauri 2, SQLite хувилбар. Засварлагчийн интерфэйсийг React, TypeScript ашиглан программ дотор багцалсан. Windows-ийн WebView2 Runtime шаардлагатай. Ажиллахад Node.js, PostgreSQL, GitHub бүртгэл болон үндсэн хөтчийг нээх шаардлагагүй.
+Windows x64 болон macOS 14+ (Apple Silicon, Intel) дээр ажиллах Rust, Tauri 2, SQLite хувилбар. Засварлагчийн интерфэйсийг React, TypeScript ашиглан программ дотор багцалсан. Windows-ийн WebView2 Runtime шаардлагатай. Ажиллахад Node.js, PostgreSQL, GitHub бүртгэл болон үндсэн хөтчийг нээх шаардлагагүй.
+
+## Mac дээр суулгах
+
+DMG файлыг нээгээд Ranva by Rainy Desktop-ийг Applications руу чирнэ. Туршилтын багцад Apple Developer ID болон нотариатын баталгаажуулалт байхгүй. Төслөө нөөцлөхдөө `~/Library/Application Support/studio.rainy.ranva` хавтсыг хуулна.
 
 ## Ашиглах
 
@@ -25,6 +29,9 @@ npm install --prefix desktop
 node desktop/build.mjs
 cd desktop
 npx tauri icon ../public/ranva.svg
+cd ..
+./desktop/branding.ps1
+cd desktop
 npx tauri build --bundles nsis,msi
 ```
 

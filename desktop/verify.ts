@@ -73,6 +73,25 @@ export async function verify(){
   state().setPageBackground({type:'solid',color:'#123456'})
   await flush()
   check((await db('design','get',id)).pages[1].background.color==='#123456','persist page background')
+  const types=await import('@/lib/types')
+  const parts=[...['rect','ellipse','triangle','star','polygon'].map(t=>types.createShapeElement(t)),types.createLineElement(),types.createFrameElement('circle'),types.createStickerElement('🌧️'),types.createTableElement(),...types.CHART_KINDS.map(k=>types.createChartElement(k))]
+  for(const part of parts)state().addElement(part)
+  await flush()
+  const page=(await db('design','get',id)).pages[1]
+  for(const part of parts)check(page.elements.some(e=>e.id===part.id&&e.type===part.type),'persist '+part.type+' '+(part.kind||''))
+  const post=async (path,input)=>(await fetch(path,{method:'POST',body:JSON.stringify(input)})).json()
+  const template=await post('/api/templates/user',{name:'Туршилт',pages:[page]})
+  check((await db('template','get',template.id)).pages[0].elements.length===parts.length,'custom template')
+  const png=await (await fetch(url)).blob()
+  const media=await post('/api/media',{name:'test.png',size:png.size,mime:'image/png'})
+  const path='/api/media/'+media.id
+  for(const [offset,body] of [[0,png.slice(0,128)],[128,png.slice(128)]])
+    check((await fetch(path+'?offset='+offset,{method:'PATCH',body})).ok,'media chunk '+offset)
+  check((await fetch(path,{method:'PUT'})).ok,'media library')
+  const image=new Image()
+  image.src=window.ranvaMedia(media.id)
+  await image.decode()
+  check(image.naturalWidth>0&&image.naturalHeight>0,'local PNG decode')
   report={ok:true,checks:[...checks,'canvas','Mongolian text','SQLite','reopen','export dialog']}
  }catch(e){report={ok:false,error:String(e)}}
  await invoke('result',{report:JSON.stringify(report)})

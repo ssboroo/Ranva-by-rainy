@@ -1,6 +1,6 @@
 {
   "productName": "Ranva by Rainy Desktop",
-  "version": "0.38.0",
+  "version": "0.38.1",
   "identifier": "studio.rainy.ranva",
   "build": {
     "frontendDist": "../dist"
