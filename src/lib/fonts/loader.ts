@@ -71,6 +71,7 @@ export function subscribeFontsLoaded(onLoaded: () => void): () => void {
 export function ensureFontLoaded(family: string): void {
   if (typeof document === 'undefined') return
   if (family?.startsWith('MN ')) { void loadSiteFonts(); return }
+  if (process.env.NEXT_PUBLIC_RANVA_DESKTOP === '1') return
   if (!family || PRELOADED_FONTS.has(family) || injected.has(family)) return
   // only load catalog families through the Google path — custom uploads
   // register via registerCustomFont instead

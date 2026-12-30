@@ -47,6 +47,7 @@ export function ProjectsPanel() {
     fetch(`/api/designs/${row.id}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('failed'))))
       .then((d: DesignRecord) => {
+        if (window.ranvaOpen) return window.ranvaOpen(d)
         openEditor(d)
         toast({ title: `Opened “${d.name}”` })
       })

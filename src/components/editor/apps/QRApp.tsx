@@ -9,7 +9,7 @@ import { AppHeader, type AppPanelProps } from './registry'
 import { toast } from '@/hooks/use-toast'
 
 export function QRApp({ onClose }: AppPanelProps) {
-  const [text, setText] = useState('https://github.com/ssboroo/Ranva-by-rainy')
+  const [text, setText] = useState('https://rainy.studio')
   const [size, setSize] = useState(320)
   const [dark, setDark] = useState('#1F2226')
   const [preview, setPreview] = useState<string | null>(null)

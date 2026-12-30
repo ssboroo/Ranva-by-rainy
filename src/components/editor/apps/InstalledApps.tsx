@@ -337,14 +337,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
         </div>
 
         <div className="flex items-center gap-2 p-4 pt-0">
-          <a
-            href="https://github.com/ssboroo/Ranva-by-rainy/blob/main/docs/PLUGINS.md"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[10px] text-white/35 hover:text-white/60 flex items-center gap-1"
-          >
-            <ExternalLink size={10} /> Нэмэлт хэрхэн ажилладаг вэ?
-          </a>
+          
           <div className="flex-1" />
           <button
             onClick={() => void remove()}

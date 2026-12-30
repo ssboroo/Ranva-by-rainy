@@ -28,7 +28,7 @@ export function RanvaAbout({open, onOpenChange}: {open:boolean; onOpenChange:(v:
             </a>
           ))}
         </div>
-        <a className="text-sm text-cyan-300" href="https://github.com/ssboroo/Ranva-by-rainy/blob/main/LICENSE" target="_blank" rel="noreferrer">© 2026 ssboroo · MIT лиценз</a>
+        <span className="text-sm text-cyan-300">© 2026 ssboroo · MIT лиценз</span>
       </DialogContent>
     </Dialog>
   )

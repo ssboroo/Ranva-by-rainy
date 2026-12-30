@@ -1,4 +1,6 @@
 'use client'
+import { librarySource } from '@/lib/platform'
+
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Upload, Trash2, ImageIcon, Replace, Wallpaper, Music, Film, Loader2, Pencil } from 'lucide-react'
@@ -117,12 +119,12 @@ export function UploadsPanel() {
   const insertItem = async (item: LibraryItem) => {
     try {
       if (item.mime.startsWith('image/')) {
-        const { w, h } = await probeImageSize(`/api/media/${item.id}`)
+        const { w, h } = await probeImageSize(librarySource(item.id))
         if (hasImageSelected) {
-          replaceSelectedImage(`/api/media/${item.id}`, w, h)
+          replaceSelectedImage(librarySource(item.id), w, h)
           toast({ title: 'Зургийг солилоо' })
         } else {
-          addImageFromSrc(`/api/media/${item.id}`, w, h)
+          addImageFromSrc(librarySource(item.id), w, h)
         }
       } else if (item.mime.startsWith('audio/')) {
         await addAudioFromLibrary(item.id, item.name ?? 'Аудио')
@@ -135,13 +137,13 @@ export function UploadsPanel() {
   }
 
   const setAsBackground = async (item: LibraryItem) => {
-    const { w, h } = await probeImageSize(`/api/media/${item.id}`)
+    const { w, h } = await probeImageSize(librarySource(item.id))
     const state = useEditorStore.getState()
     const ratio = Math.max(state.width / w, state.height / h)
     const bw = Math.round(w * ratio)
     const bh = Math.round(h * ratio)
     state.addElement(
-      createImageElement(`/api/media/${item.id}`, w, h, {
+      createImageElement(librarySource(item.id), w, h, {
         x: Math.round((state.width - bw) / 2),
         y: Math.round((state.height - bh) / 2),
         width: bw,
@@ -317,7 +319,7 @@ export function UploadsPanel() {
                         aria-label={hasImageSelected ? `Replace selected image with ${item.name ?? 'file'}` : `Add ${item.name ?? 'file'} to canvas`}
                       >
                         {isImage ? (
-                          <img src={`/api/media/${item.id}`} alt={item.name ?? 'Оруулсан'} className="w-full h-full object-cover" loading="lazy" />
+                          <img src={librarySource(item.id)} alt={item.name ?? 'Оруулсан'} className="w-full h-full object-cover" loading="lazy" />
                         ) : (
                           <span className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-white/45">
                             {isAudio ? <Music size={20} strokeWidth={1.5} /> : <Film size={20} strokeWidth={1.5} />}

@@ -1,0 +1,19 @@
+[package]
+name = "ranva"
+version = "0.37.0"
+edition = "2021"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde_json = "1"
+base64 = "0.22"
+tauri-plugin-single-instance = "2"
+
+[profile.release]
+strip = true
+opt-level = "s"

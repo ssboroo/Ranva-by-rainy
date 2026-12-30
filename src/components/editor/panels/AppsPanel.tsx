@@ -28,20 +28,7 @@ export function AppsPanel() {
             {CANVIX_APPS.map((app) => (
               <AppCard key={app.id} app={app} onOpen={() => setOpen(app)} />
             ))}
-            <div className="col-span-2 mt-1 rounded-xl border border-dashed border-white/12 p-3 text-center">
-              <p className="text-[11px] text-white/40 leading-relaxed">
-                Ranva by Rainy-ийн аппууд нээлттэй.{' '}
-                <a
-                  href="https://github.com/ssboroo/Ranva-by-rainy"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[#02C0CC] hover:underline"
-                >
-                  Өөрийн аппыг бүтээх
-                </a>{' '}
-                by registering a component in <code className="text-white/60">apps/registry.tsx</code>.
-              </p>
-            </div>
+            
           </div>
           <InstalledApps />
         </>

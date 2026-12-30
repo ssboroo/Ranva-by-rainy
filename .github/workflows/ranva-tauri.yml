@@ -1,0 +1,63 @@
+name: Ranva offline desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/ranva-tauri.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build static editor
+        shell: pwsh
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm install --prefix desktop --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node desktop/build.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cd desktop
+          npx tauri icon ../public/ranva.svg
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+          cache-on-failure: true
+      - name: Build native Windows packages
+        working-directory: desktop
+        run: npx tauri build --bundles nsis,msi
+      - name: Real desktop window and SQLite verification
+        timeout-minutes: 4
+        shell: pwsh
+        run: |
+          $path = Join-Path $env:LOCALAPPDATA 'studio.rainy.ranva\test.json'
+          $app = Start-Process 'desktop\src-tauri\target\release\ranva.exe' -ArgumentList '--verify-editor' -PassThru
+          if (!$app.WaitForExit(150000)) { throw 'Editor verification timeout' }
+          $report = Get-Content $path -Raw
+          Write-Host $report
+          if (!(ConvertFrom-Json $report).ok) { throw 'Desktop verification failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ranva-Tauri-Setup-x64
+          path: desktop/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ranva-Tauri-MSI-x64
+          path: desktop/src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ranva-Tauri-Portable-x64
+          path: desktop/src-tauri/target/release/ranva.exe
+          if-no-files-found: error

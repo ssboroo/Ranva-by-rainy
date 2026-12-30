@@ -1,3 +1,4 @@
+import { librarySource } from '@/lib/platform'
 // ─────────────────────────────────────────────────────────────
 // media-client — chunked upload to the media store (v0.11).
 //
@@ -73,5 +74,5 @@ export async function uploadMediaFile(
 
 /** The element-facing src for a media id (same-origin, immutable cache). */
 export function mediaSrc(id: string): string {
-  return `/api/media/${id}`
+  return librarySource(id)
 }

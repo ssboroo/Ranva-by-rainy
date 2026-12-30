@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, ChevronDown, SlidersHorizontal, Star, Upload, Trash2 } from 'lucide-react'
+import { desktop } from '@/lib/platform'
 import { FONTS } from '@/lib/editor-utils'
 import { ensureFontLoaded, loadCustomFonts, loadSiteFonts, type CustomFont, type SiteFontFace } from '@/lib/fonts/loader'
 import { cn } from '@/lib/utils'
@@ -27,7 +28,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
 
   const cats = useMemo(
     () =>
-      ['All', 'mn', ...(site.some(f => !f.family.startsWith('MN ')) ? ['site'] : []), ...(custom.length ? ['custom'] : []), 'sans', 'serif', 'display', 'handwriting', 'mono'],
+      ['All', 'mn', ...(site.some(f => !f.family.startsWith('MN ')) ? ['site'] : []), ...(custom.length ? ['custom'] : []), ...(desktop ? [] : ['sans', 'serif', 'display', 'handwriting', 'mono'])],
     [site.length, custom.length],
   )
 
@@ -44,7 +45,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
     () => site.map((f) => ({ family: f.family, label: f.family.replace(/^MN /, ''), weights: Object.keys(f.weights).join(','), category: f.family.startsWith('MN ') ? 'mn' as const : 'site' as const })),
     [site]
   )
-  const allFonts = useMemo(() => [...siteEntries, ...customEntries, ...FONTS], [siteEntries, customEntries])
+  const allFonts = useMemo(() => [...siteEntries, ...customEntries, ...(desktop ? [] : FONTS)], [siteEntries, customEntries])
 
   const list = useMemo(
     () =>

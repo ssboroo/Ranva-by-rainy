@@ -1,4 +1,6 @@
 'use client'
+import { librarySource } from '@/lib/platform'
+
 
 import {
   createImageElement,
@@ -583,7 +585,7 @@ export function probeImageSize(src: string): Promise<{ w: number; h: number }> {
 
 /** Insert an image that already lives in the media store (library). */
 export function addImageFromLibrary(id: string, w: number, h: number) {
-  addImageFromSrc(`/api/media/${id}`, w, h)
+  addImageFromSrc(librarySource(id), w, h)
 }
 
 /**
@@ -594,7 +596,7 @@ export function addImageFromLibrary(id: string, w: number, h: number) {
 export async function addAudioFromLibrary(id: string, name: string): Promise<void> {
   const { analyzeAudioFile } = await import('@/lib/media/decode')
   const { createAudioElement } = await import('@/lib/types')
-  const blob = await fetch(`/api/media/${id}`).then((r) => {
+  const blob = await fetch(librarySource(id)).then((r) => {
     if (!r.ok) throw new Error('Media unavailable')
     return r.blob()
   })
@@ -603,7 +605,7 @@ export async function addAudioFromLibrary(id: string, name: string): Promise<voi
   const w = Math.min(520, Math.max(360, store.width * 0.55))
   const pos = placement(w, 96, store.pages[store.currentPage].elements.length)
   store.addElement(
-    createAudioElement(`/api/media/${id}`, (name || 'Audio').replace(/\.[^.]+$/, '').slice(0, 60), analysis.duration, {
+    createAudioElement(librarySource(id), (name || 'Audio').replace(/\.[^.]+$/, '').slice(0, 60), analysis.duration, {
       ...pos,
       width: Math.round(w),
       height: 96,
@@ -618,7 +620,7 @@ export async function addAudioFromLibrary(id: string, name: string): Promise<voi
 export async function addVideoFromLibrary(id: string, name: string): Promise<void> {
   const { probeVideoFile } = await import('@/lib/media/decode')
   const { createVideoElement } = await import('@/lib/types')
-  const blob = await fetch(`/api/media/${id}`).then((r) => {
+  const blob = await fetch(librarySource(id)).then((r) => {
     if (!r.ok) throw new Error('Media unavailable')
     return r.blob()
   })
@@ -629,7 +631,7 @@ export async function addVideoFromLibrary(id: string, name: string): Promise<voi
   const h = Math.round(probe.naturalWidth ? (w * probe.naturalHeight) / probe.naturalWidth : w * 0.5625)
   const pos = placement(w, h, store.pages[store.currentPage].elements.length)
   store.addElement(
-    createVideoElement(`/api/media/${id}`, probe.poster, probe.duration, probe.naturalWidth, probe.naturalHeight, {
+    createVideoElement(librarySource(id), probe.poster, probe.duration, probe.naturalWidth, probe.naturalHeight, {
       ...pos,
       width: w,
       height: h,

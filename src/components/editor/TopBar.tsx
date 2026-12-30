@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Home, MessageCircle, Play, Presentation, Share2, ChevronDown, Undo2, Redo2, Download, Cloud, Check, Loader2, Ruler, History, Languages, Wand2, Zap, MousePointer2, Brush, Eye, BookMarked } from 'lucide-react'
-import { Github } from '@/components/icons/BrandIcons'
+import { desktop } from '@/lib/platform'
 import { useAppStore } from '@/store/app-store'
 import { useEditorStore } from '@/store/editor-store'
 import { interactionMode } from '@/lib/editor-utils'
@@ -24,7 +24,8 @@ import { LogoMark } from '@/components/logo'
 
 /** Canva-2026 editor topbar: 56px cyan→purple gradient, white text, File/Resize/Editing left, Preview/Share right. */
 export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; onShortcuts: () => void }) {
-  const goDashboard = useAppStore((s) => s.goDashboard)
+  const goWebHome = useAppStore((s) => s.goDashboard)
+  const goDashboard = () => desktop ? void window.ranvaHome?.() : goWebHome()
   const name = useEditorStore((s) => s.designName)
   const rename = useEditorStore((s) => s.rename)
   const undo = useEditorStore((s) => s.undo)
@@ -142,11 +143,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             Товчлуурын хослолууд
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setAboutOpen(true)}>Ranva by Rainy-ийн тухай</DropdownMenuItem>
-          <DropdownMenuItem className="gap-2" asChild>
-            <a href="https://github.com/ssboroo/Ranva-by-rainy" target="_blank" rel="noreferrer">
-              <Github size={15} /> GitHub дахь эх код
-            </a>
-          </DropdownMenuItem>
+
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -199,21 +196,21 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
 
       <div className="ml-auto flex items-center gap-0.5 sm:gap-1 shrink-0">
         {/* v0.5: collaborators + connection status */}
-        <PresenceAvatars />
+        {!desktop && <PresenceAvatars />}
         <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={undo} disabled={!canUndo} aria-label="Буцаах" title="Буцаах (Ctrl+Z)">
           <Undo2 size={17} />
         </Button>
         <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={redo} disabled={!canRedo} aria-label="Дахин хийх" title="Дахин хийх (Ctrl+Shift+Z)">
           <Redo2 size={17} />
         </Button>
-        <Button variant="ghost" size="icon" className={cn('relative rounded-lg hover:bg-white/15 hover:text-white', commentsOpen ? 'text-white bg-white/15' : 'text-white')} onClick={() => { toggleComments(); if (!commentsOpen && designId) markAllCommentsRead(designId) }} aria-label="Сэтгэгдэл" title="Сэтгэгдэл">
+        {!desktop && <Button variant="ghost" size="icon" className={cn('relative rounded-lg hover:bg-white/15 hover:text-white', commentsOpen ? 'text-white bg-white/15' : 'text-white')} onClick={() => { toggleComments(); if (!commentsOpen && designId) markAllCommentsRead(designId) }} aria-label="Сэтгэгдэл" title="Сэтгэгдэл">
           <MessageCircle size={17} className={cn(commentsOpen && 'fill-white/20')} />
           {unreadCount > 0 && (
             <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#FF5C8A] text-white text-[9px] font-bold flex items-center justify-center">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
-        </Button>
+        </Button>}
         <button className={cn(item, 'hidden sm:flex')} onClick={toggleAnimate} aria-label="Хөдөлгөөн оруулах">
           <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> <span className="hidden min-[1700px]:inline">Хөдөлгөөн оруулах</span>
         </button>
@@ -230,9 +227,9 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         >
           <Presentation size={14} /> <span className="hidden xl:inline">Үзүүлэх</span>
         </button>
-        <Button size="sm" className="btn-cv-white h-10 px-4 sm:px-5 gap-1.5 font-semibold" onClick={() => setShareOpen(true)}>
+        {!desktop && <Button size="sm" className="btn-cv-white h-10 px-4 sm:px-5 gap-1.5 font-semibold" onClick={() => setShareOpen(true)}>
           <Share2 size={15} /> <span className="hidden sm:inline">Хуваалцах</span>
-        </Button>
+        </Button>}
         <Button size="icon" variant="ghost" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={() => setExportOpen(true)} aria-label="Татах" title="Татах">
           <Download size={17} />
         </Button>
@@ -241,7 +238,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       <RanvaAbout open={aboutOpen} onOpenChange={setAboutOpen} />
       <ExportDialog open={exportOpen} onOpenChange={setExportOpen} />
       <ResizeDialog open={resizeOpen} onOpenChange={setResizeOpen} />
-      <ShareDialog open={shareOpen} onOpenChange={setShareOpen} />
+      {!desktop && <ShareDialog open={shareOpen} onOpenChange={setShareOpen} />}
       <VersionHistoryDialog open={versionsOpen} onOpenChange={setVersionsOpen} />
       <SaveAsTemplateDialog open={saveTplOpen} onOpenChange={setSaveTplOpen} />
       <TranslateDialog open={translateOpen} onOpenChange={setTranslateOpen} />
