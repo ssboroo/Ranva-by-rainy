@@ -81,8 +81,8 @@ export async function verify(){
   for(const part of parts)check(page.elements.some(e=>e.id===part.id&&e.type===part.type),'persist '+part.type+' '+(part.kind||''))
   const post=async (path,input)=>(await fetch(path,{method:'POST',body:JSON.stringify(input)})).json()
   const template=await post('/api/templates/user',{name:'Туршилт',pages:[page]})
-  check((await db('template','get',template.id)).pages[0].elements.length===parts.length,'custom template')
-  const png=await (await fetch(url)).blob()
+  check(JSON.stringify((await db('template','get',template.id)).pages[0])===JSON.stringify(page),'custom template')
+  const png=new Blob([Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'})
   const media=await post('/api/media',{name:'test.png',size:png.size,mime:'image/png'})
   const path='/api/media/'+media.id
   for(const [offset,body] of [[0,png.slice(0,128)],[128,png.slice(128)]])
