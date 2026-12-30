@@ -30,7 +30,8 @@ internal sealed class MainForm : Form
     private const string RepositoryUrl = "https://github.com/ssboroo/Ranva-by-rainy";
     private const string LatestReleaseApiUrl = "https://api.github.com/repos/ssboroo/Ranva-by-rainy/releases/latest";
     private const string InstallerAssetName = "RanvaByRainySetup.exe";
-    private const int AppPort = 3000;
+    private const int AppPort = 38471;
+    private EditorWindow? _editor;
     private const int PostgresPort = 54321;
 
     private static readonly HttpClient Http = CreateHttpClient();
@@ -157,7 +158,26 @@ internal sealed class MainForm : Form
             await StartApplicationAsync();
             SetStatus($"Ranva by Rainy ажиллаж байна http://127.0.0.1:{AppPort} ({elapsed.Elapsed:mm\\:ss})");
             if (!Environment.GetCommandLineArgs().Contains("--no-browser"))
-                OpenUrl($"http://127.0.0.1:{AppPort}");
+            {
+                if (_editor is null || _editor.IsDisposed)
+                {
+                    _editor = new EditorWindow();
+                    _editor.FormClosed += (_, _) => { if (!IsDisposed) { Show(); Activate(); } };
+                    _editor.Show();
+                    try
+                    {
+                        await _editor.OpenAsync($"http://127.0.0.1:{AppPort}");
+                        if (Environment.GetCommandLineArgs().Contains("--verify-window"))
+                        {
+                            await _editor.VerifyDashboardAsync();
+                            File.WriteAllText(Path.Combine(_dataDirectory, "window-ready.txt"), _currentVersion.ToString(3));
+                        }
+                    }
+                    catch { _editor.Close(); throw; }
+                }
+                _editor.Activate();
+                Hide();
+            }
         }
         catch (Exception ex)
         {
@@ -430,9 +450,14 @@ internal sealed class MainForm : Form
         try
         {
             using var response = await Http.GetAsync($"http://127.0.0.1:{AppPort}/api/health");
-            return response.IsSuccessStatusCode;
+            if (!response.IsSuccessStatusCode) return false;
+            using var payload = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            var root = payload.RootElement;
+            return root.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True &&
+                root.TryGetProperty("app", out var app) && app.TryGetProperty("version", out var version) &&
+                version.GetString() == _currentVersion.ToString(3);
         }
-        catch (HttpRequestException)
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or TaskCanceledException)
         {
             return false;
         }
@@ -448,6 +473,8 @@ internal sealed class MainForm : Form
 
         if (process is not null && !process.HasExited)
         {
+            if (!string.Equals(process.MainModule?.FileName, NodePath, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Серверийн процесс өөрчлөгдсөн байна.");
             process.Kill(entireProcessTree: true);
             await process.WaitForExitAsync();
         }
@@ -590,7 +617,7 @@ internal sealed class MainForm : Form
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("RanvaByRainyLauncher/0.36.5");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("RanvaByRainyLauncher/0.36.6");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return client;
     }
@@ -598,7 +625,7 @@ internal sealed class MainForm : Form
     private static Version GetCurrentVersion()
     {
         var version = Assembly.GetEntryAssembly()?.GetName().Version;
-        return version is null ? new Version(0, 36, 5) : new Version(version.Major, version.Minor, Math.Max(version.Build, 0));
+        return version is null ? new Version(0, 36, 6) : new Version(version.Major, version.Minor, Math.Max(version.Build, 0));
     }
 
     private static void OpenUrl(string url)

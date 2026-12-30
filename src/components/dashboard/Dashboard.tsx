@@ -409,7 +409,7 @@ export function Dashboard() {
       openEditor(record)
       loadEditorDesign(record)
     } catch (error) {
-      apiErrorToast(error, 'Could not create design')
+      apiErrorToast(error, 'Дизайн үүсгэж чадсангүй')
     } finally {
       setCreating(false)
     }
@@ -789,6 +789,7 @@ export function Dashboard() {
                   return (
                     <button
                       key={preset.name}
+                      data-testid="new-blank-design"
                       onClick={() => startBlank(preset.width, preset.height, preset.name)}
                       disabled={creating}
                       className="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-[#16171D] p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
@@ -917,7 +918,7 @@ export function Dashboard() {
                   onClick={() => {
                     const first = filteredDesigns[0] ?? null
                     if (first) void openDesign(first.id)
-                    else toast({ title: 'Эхлээд дизайн нээж, Брэнд хэсгийг сонгоно уу' })
+                    else void startBlank(1920, 1080, 'Шинэ дизайн')
                   }}
                 >
                   Засварлагч нээх

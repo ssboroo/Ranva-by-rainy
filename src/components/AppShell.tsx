@@ -59,6 +59,11 @@ function DeepLinkHandler() {
  */
 export function AppShell() {
   const view = useAppStore((s) => s.view)
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('ranva') === 'desktop' && useAppStore.getState().view === 'landing') {
+      useAppStore.getState().goDashboard()
+    }
+  }, [])
 
   // v0.12.2 (H4): per-surface error boundaries — a render-time crash
   // in the editor (or dashboard) shows the recovery UI instead of a

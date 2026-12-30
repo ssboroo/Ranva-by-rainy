@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '0.36.5',
+    [string]$Version = '0.36.6',
     [string]$NodeVersion = '22.14.0',
     [string]$PostgresVersion = '17.12-1'
 )
